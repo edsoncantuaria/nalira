@@ -4,6 +4,7 @@ import '../../l10n/app_localizations.dart';
 import '../store.dart';
 import '../theme.dart';
 import '../article_widgets.dart';
+import '../lang_switch.dart';
 import '../widgets.dart';
 import 'billing.dart';
 
@@ -237,24 +238,10 @@ class _AccountScreenState extends State<AccountScreen> {
                     Expanded(child: Text(l10n.language,
                         style: const TextStyle(
                             fontSize: 14, fontWeight: FontWeight.w600))),
-                    OutlinedButton.icon(
-                      icon: const Icon(Icons.language, size: 17),
-                      label: Text(widget.state.localeCode.toUpperCase()),
-                      onPressed: () async {
-                        final picked = await pickOption<String>(
-                          context,
-                          title: l10n.language,
-                          current: widget.state.localeCode,
-                          options: const [
-                            (value: 'en', label: 'English', icon: null),
-                            (value: 'pt-BR', label: 'Português (Brasil)', icon: null),
-                            (value: 'es', label: 'Español', icon: null),
-                          ],
-                        );
-                        if (picked != null) {
-                          await widget.state.setLocale(picked);
-                        }
-                      },
+                    LangSwitch(
+                      localeCode: widget.state.localeCode,
+                      label: l10n.language,
+                      onChanged: widget.state.setLocale,
                     ),
                   ],
                 ),

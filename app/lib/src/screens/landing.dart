@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../lang_switch.dart';
 import '../store.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -199,23 +200,10 @@ class _LanguagePicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return TextButton.icon(
-      style: TextButton.styleFrom(foregroundColor: VerlaColors.tinta),
-      icon: const Icon(Icons.language, size: 16),
-      label: Text(state.localeCode.toUpperCase()),
-      onPressed: () async {
-        final picked = await pickOption<String>(
-          context,
-          title: l10n.language,
-          current: state.localeCode,
-          options: const [
-            (value: 'en', label: 'English', icon: null),
-            (value: 'pt-BR', label: 'Português (Brasil)', icon: null),
-            (value: 'es', label: 'Español', icon: null),
-          ],
-        );
-        if (picked != null) await state.setLocale(picked);
-      },
+    return LangSwitch(
+      localeCode: state.localeCode,
+      label: l10n.language,
+      onChanged: state.setLocale,
     );
   }
 }
