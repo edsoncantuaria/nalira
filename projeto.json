@@ -1,0 +1,35 @@
+{
+  "nome": "Verla",
+  "slug": "verla",
+  "descricao": "Meu leitor de notícias personalizado: eu cadastro fontes RSS/Atom validadas, sigo tópicos e leio minha edição do dia deduplicada, com favoritos, offline, resumo com link da fonte e digest por e-mail.",
+  "paleta": [
+    "#544006 campo-mostarda-torrada",
+    "#3A2C04 campo-profundo",
+    "#F7EFD8 creme",
+    "#E8B400 mostarda-viva",
+    "#EDEEF0 app-fundo",
+    "#FFFFFF superficie",
+    "#17191C tinta",
+    "#5A6068 tinta-secundaria",
+    "#D9DCE0 linha",
+    "#7A5C00 acento",
+    "#4E6B1E ok-oliva",
+    "#96500A aviso-ocre-queimado",
+    "#7E1B2E erro-vinho"
+  ],
+  "fontes": [
+    "Inter"
+  ],
+  "forma": "manchete com régua de edição (filete grosso sobre filete fino) e marcador de edição, raio 6-8 sem pílula",
+  "navegacao": "trilho estreito neutro no web largo que vira barra inferior padrão no celular, tela principal é minha edição do dia em lista estruturada",
+  "anti_padrao": [
+    "hero em 2 colunas",
+    "grade de cards iguais",
+    "sidebar padrão",
+    "pastel dominante",
+    "jornal genérico igual ao Kronel",
+    "trio clonado"
+  ],
+  "campo": "mostarda-torrada profunda matiz 55 na landing e app neutro cinza/tinta denso com mostarda só em acento fino",
+  "layout": "Forma: manchete com régua de edição e marcador, raio 6-8 sem pílula; Navegação: trilho estreito neutro no web que vira barra inferior no celular, tela principal é minha edição do dia em lista estruturada por tópico; Anti-padrão: hero em 2 colunas, grade de cards iguais, sidebar padrão, pastel dominante, jornal genérico igual ao Kronel, trio clonado; Campo: mostarda-torrada profunda matiz 55 na landing e app neutro cinza/tinta denso com mostarda só em acento fino; leitor de notícias personalizado em Flutter (Android e web) com backend Hono e node:sqlite, fontes RSS/Atom validadas e coletadas com deduplicação, tópicos, favoritos, leitura offline, resumo OpenRouter só do texto coletado com link da fonte, digest por e-mail SMTP, foto de avatar e logo de fonte, cobrança Mercado Pago/Stripe/Pix 1-12x com parcial e webhook assinado; animação-assinatura: o marcador de edição assenta sob a régua ao abrir minha edição, reduced-motion troca direto"
+}
