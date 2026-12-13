@@ -23,6 +23,7 @@ class EditionScreen extends StatefulWidget {
 class _EditionScreenState extends State<EditionScreen> {
   bool _collecting = false;
   String _search = '';
+  bool _unreadOnly = false;
 
   Future<void> _collect() async {
     final l10n = AppLocalizations.of(context);
@@ -56,9 +57,10 @@ class _EditionScreenState extends State<EditionScreen> {
   }
 
   bool _matches(Article article) =>
-      _search.isEmpty ||
-      article.title.toLowerCase().contains(_search.toLowerCase()) ||
-      article.sourceName.toLowerCase().contains(_search.toLowerCase());
+      (!_unreadOnly || !article.read) &&
+      (_search.isEmpty ||
+          article.title.toLowerCase().contains(_search.toLowerCase()) ||
+          article.sourceName.toLowerCase().contains(_search.toLowerCase()));
 
   @override
   Widget build(BuildContext context) {
@@ -101,12 +103,39 @@ class _EditionScreenState extends State<EditionScreen> {
                   ],
                 ),
                 const SizedBox(height: 14),
-                EditionRule(
-                  marker: edition == null
-                      ? l10n.editionNumber
-                      : '${l10n.unreadCount(edition.unread)} · '
-                          '${l10n.sourcesCount(edition.sources)}',
-                ),
+                if (edition == null)
+                  EditionRule(marker: l10n.editionNumber)
+                else ...[
+                  const EditionRule(),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      if (edition.unread > 0)
+                        FilterChip(
+                          label: Text(l10n.unreadCount(edition.unread)),
+                          selected: _unreadOnly,
+                          onSelected: (value) =>
+                              setState(() => _unreadOnly = value),
+                          selectedColor: VerlaColors.acento,
+                          checkmarkColor: VerlaColors.superficie,
+                          backgroundColor: VerlaColors.superficie,
+                          side: const BorderSide(color: VerlaColors.linha),
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(6)),
+                          labelStyle: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 12,
+                            color: _unreadOnly
+                                ? VerlaColors.superficie
+                                : VerlaColors.tinta,
+                          ),
+                        ),
+                      if (edition.unread > 0) const SizedBox(width: 10),
+                      Text(l10n.sourcesCount(edition.sources),
+                          style: Theme.of(context).textTheme.bodySmall),
+                    ],
+                  ),
+                ],
                 if (widget.state.editionFromCache) ...[
                   const SizedBox(height: 12),
                   Row(
