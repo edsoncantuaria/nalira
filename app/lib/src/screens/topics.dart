@@ -71,7 +71,7 @@ class _TopicsScreenState extends State<TopicsScreen> {
                                 Text(topic.topic,
                                     style: const TextStyle(
                                         fontSize: 14.5,
-                                        fontWeight: FontWeight.w700)),
+                                        fontWeight: FontWeight.w600)),
                                 Text(
                                   l10n.articlesInSource(topic.articles),
                                   style: tabular.merge(

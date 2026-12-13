@@ -41,6 +41,9 @@ class ArticleRow extends StatelessWidget {
       label: '${article.title} — ${article.sourceName}',
       child: InkWell(
         onTap: onTap,
+        hoverColor: Colors.transparent,
+        focusColor: Colors.transparent,
+        highlightColor: Colors.transparent,
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 11),
           decoration: const BoxDecoration(
@@ -50,7 +53,7 @@ class ArticleRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: 4,
+                width: 2,
                 height: 44,
                 margin: const EdgeInsets.only(right: 12, top: 2),
                 decoration: BoxDecoration(
@@ -67,10 +70,10 @@ class ArticleRow extends StatelessWidget {
                     Text(
                       article.title,
                       style: TextStyle(
-                        fontSize: 15,
+                        fontSize: 14,
                         height: 1.25,
                         fontWeight:
-                            article.read ? FontWeight.w600 : FontWeight.w800,
+                            FontWeight.w600,
                         color: article.read
                             ? VerlaColors.tintaSecundaria
                             : VerlaColors.tinta,

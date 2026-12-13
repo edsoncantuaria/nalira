@@ -82,10 +82,10 @@ class _AccountScreenState extends State<AccountScreen> {
     final next = TextEditingController();
     final confirmed = await showDialog<bool>(
       context: context,
-      barrierColor: VerlaColors.campoProfundo.withValues(alpha: 0.55),
+      barrierColor: VerlaColors.tinta.withValues(alpha: 0.45),
       builder: (context) => Dialog(
         backgroundColor: VerlaColors.superficie,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 440),
           child: Padding(
@@ -145,10 +145,10 @@ class _AccountScreenState extends State<AccountScreen> {
     final password = TextEditingController();
     final confirmed = await showDialog<bool>(
       context: context,
-      barrierColor: VerlaColors.campoProfundo.withValues(alpha: 0.55),
+      barrierColor: VerlaColors.tinta.withValues(alpha: 0.45),
       builder: (context) => Dialog(
         backgroundColor: VerlaColors.superficie,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 440),
           child: Padding(
@@ -236,7 +236,7 @@ class _AccountScreenState extends State<AccountScreen> {
                   children: [
                     Expanded(child: Text(l10n.language,
                         style: const TextStyle(
-                            fontSize: 14, fontWeight: FontWeight.w700))),
+                            fontSize: 14, fontWeight: FontWeight.w600))),
                     OutlinedButton.icon(
                       icon: const Icon(Icons.language, size: 17),
                       label: Text(widget.state.localeCode.toUpperCase()),
@@ -274,7 +274,7 @@ class _AccountScreenState extends State<AccountScreen> {
                     Expanded(
                       child: Text(l10n.digestOn,
                           style: const TextStyle(
-                              fontSize: 14, fontWeight: FontWeight.w700)),
+                              fontSize: 14, fontWeight: FontWeight.w600)),
                     ),
                     Switch(
                       value: user.digestEnabled,
@@ -288,7 +288,7 @@ class _AccountScreenState extends State<AccountScreen> {
                     Expanded(
                       child: Text(l10n.digestHour,
                           style: const TextStyle(
-                              fontSize: 14, fontWeight: FontWeight.w700)),
+                              fontSize: 14, fontWeight: FontWeight.w600)),
                     ),
                     OutlinedButton.icon(
                       icon: const Icon(Icons.schedule, size: 17),

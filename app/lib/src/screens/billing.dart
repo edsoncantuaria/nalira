@@ -121,7 +121,7 @@ class _BillingScreenState extends State<BillingScreen> {
         backgroundColor: VerlaColors.superficie,
         surfaceTintColor: Colors.transparent,
         title: Text(l10n.billingTitle,
-            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
       ),
       body: SafeArea(
         child: ListenableBuilder(
@@ -167,7 +167,7 @@ class _BillingScreenState extends State<BillingScreen> {
                         const SizedBox(height: 24),
                         Text(l10n.payWith,
                             style: const TextStyle(
-                                fontSize: 14, fontWeight: FontWeight.w700)),
+                                fontSize: 14, fontWeight: FontWeight.w600)),
                         const SizedBox(height: 8),
                         Wrap(
                           spacing: 8,
@@ -190,7 +190,7 @@ class _BillingScreenState extends State<BillingScreen> {
                               child: Text(l10n.installments,
                                   style: const TextStyle(
                                       fontSize: 14,
-                                      fontWeight: FontWeight.w700)),
+                                      fontWeight: FontWeight.w600)),
                             ),
                             OutlinedButton(
                               onPressed: () async {
@@ -222,7 +222,7 @@ class _BillingScreenState extends State<BillingScreen> {
                               child: Text(l10n.payPartNow,
                                   style: const TextStyle(
                                       fontSize: 14,
-                                      fontWeight: FontWeight.w700)),
+                                      fontWeight: FontWeight.w600)),
                             ),
                             Switch(
                               value: _payPart,
@@ -269,7 +269,7 @@ class _BillingScreenState extends State<BillingScreen> {
                             decoration: BoxDecoration(
                               color: VerlaColors.superficie,
                               border: Border.all(color: VerlaColors.linha),
-                              borderRadius: BorderRadius.circular(7),
+                              borderRadius: BorderRadius.circular(6),
                             ),
                             child: SelectableText(
                               _pixPayload!,
@@ -336,7 +336,7 @@ class _BillingScreenState extends State<BillingScreen> {
                                           '${_statusLabel(context, payment.status)}',
                                           style: const TextStyle(
                                               fontSize: 13.5,
-                                              fontWeight: FontWeight.w700),
+                                              fontWeight: FontWeight.w600),
                                         ),
                                         Text(
                                           '${money(payment.paidCents)} / '
@@ -397,7 +397,7 @@ class _PlanBox extends StatelessWidget {
           color: current ? VerlaColors.acento : VerlaColors.linha,
           width: current ? 1.6 : 1,
         ),
-        borderRadius: BorderRadius.circular(7),
+        borderRadius: BorderRadius.circular(6),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -410,7 +410,7 @@ class _PlanBox extends StatelessWidget {
                 TextSpan(
                   text: price,
                   style: tabular.copyWith(
-                    fontSize: 24, fontWeight: FontWeight.w800,
+                    fontSize: 24, fontWeight: FontWeight.w600,
                     color: VerlaColors.tinta,
                   ),
                 ),
@@ -451,7 +451,7 @@ class _Choice extends StatelessWidget {
       label: label,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(7),
+        borderRadius: BorderRadius.circular(6),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(
@@ -462,12 +462,12 @@ class _Choice extends StatelessWidget {
               color: selected ? VerlaColors.acento : VerlaColors.linha,
               width: selected ? 1.6 : 1,
             ),
-            borderRadius: BorderRadius.circular(7),
+            borderRadius: BorderRadius.circular(6),
           ),
           child: Text(
             label,
             style: TextStyle(
-              fontSize: 13.5, fontWeight: FontWeight.w700,
+              fontSize: 13.5, fontWeight: FontWeight.w600,
               color: selected ? VerlaColors.tinta : VerlaColors.tintaSecundaria,
             ),
           ),

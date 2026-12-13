@@ -101,8 +101,8 @@ class _AuthScreenState extends State<AuthScreen> {
                         const Text(
                           'Verla',
                           style: TextStyle(
-                            fontSize: 24, fontWeight: FontWeight.w900,
-                            color: VerlaColors.campo,
+                            fontSize: 18, fontWeight: FontWeight.w600,
+                            color: VerlaColors.tinta,
                           ),
                         ),
                       ],

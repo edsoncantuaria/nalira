@@ -9,8 +9,8 @@ import 'saved.dart';
 import 'sources.dart';
 import 'topics.dart';
 
-/// Navigation: a narrow rail on wide screens, the standard bottom bar on
-/// mobile. The rail is neutral ink; mustard only marks the selection.
+/// Navigation: a narrow white rail on wide screens, the standard white
+/// bottom bar on mobile. The news-red accent only marks the selection.
 class ShellScreen extends StatefulWidget {
   const ShellScreen({super.key, required this.state});
 
@@ -61,7 +61,7 @@ class _ShellScreenState extends State<ShellScreen> {
           selectedIndex: _index,
           onDestinationSelected: (i) => setState(() => _index = i),
           backgroundColor: VerlaColors.superficie,
-          indicatorColor: const Color(0xFFE3E5E8),
+          indicatorColor: Colors.transparent,
           destinations: [
             for (final d in destinations)
               NavigationDestination(icon: Icon(d.icon), label: d.label),
@@ -74,23 +74,28 @@ class _ShellScreenState extends State<ShellScreen> {
         children: [
           Container(
             width: 84,
-            color: const Color(0xFF1B1E22),
+            decoration: const BoxDecoration(
+              color: VerlaColors.superficie,
+              border: Border(right: BorderSide(color: VerlaColors.linha)),
+            ),
             child: SafeArea(
               child: Column(
                 children: [
                   const SizedBox(height: 18),
-                  const Text(
-                    'V',
-                    style: TextStyle(
-                      color: Colors.white, fontSize: 26,
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
                   Container(
-                    width: 28, height: 3,
-                    margin: const EdgeInsets.only(top: 6, bottom: 22),
-                    color: VerlaColors.mostardaViva,
+                    width: 28, height: 28,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: VerlaColors.tinta,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: const Text('Ve',
+                        style: TextStyle(
+                          color: Colors.white, fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        )),
                   ),
+                  const SizedBox(height: 22),
                   for (var i = 0; i < destinations.length; i++)
                     _RailItem(
                       icon: destinations[i].icon,
@@ -141,24 +146,26 @@ class _RailItem extends StatelessWidget {
             border: Border(
               left: BorderSide(
                 color: selected
-                    ? VerlaColors.mostardaViva
+                    ? VerlaColors.acento
                     : Colors.transparent,
-                width: 3,
+                width: 2,
               ),
             ),
           ),
           child: Column(
             children: [
               Icon(icon,
-                  size: 21,
-                  color: selected ? Colors.white : const Color(0xFF9BA1A8)),
+                  size: 18,
+                  color: selected
+                      ? VerlaColors.acento
+                      : VerlaColors.tintaSecundaria),
               const SizedBox(height: 4),
               Text(
                 label,
                 style: TextStyle(
                   fontSize: 11,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                  color: selected ? Colors.white : const Color(0xFF9BA1A8),
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                  color: selected ? VerlaColors.tinta : VerlaColors.tintaSecundaria,
                 ),
               ),
             ],

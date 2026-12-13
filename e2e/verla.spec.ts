@@ -74,7 +74,7 @@ test('my full flow: register, add source, read, summary error, pix checkout', as
   await page.getByRole('button', { name: 'Criar minha conta' }).click();
   await expectLabel(page, 'Minha edição do dia');
 
-  await page.mouse.click(42, 205); await page.waitForTimeout(1000);
+  await page.mouse.click(42, 155); await page.waitForTimeout(1000);
   await expectLabel(page, 'Minhas fontes');
   await page.getByRole('button', { name: 'Adicionar fonte' }).first().click();
   await expect(page.getByRole('textbox', { name: /Endereço do feed/ })).toBeVisible();
@@ -90,7 +90,7 @@ test('my full flow: register, add source, read, summary error, pix checkout', as
   await page.mouse.move(720, 300);
   await page.waitForTimeout(800);
 
-  await page.mouse.click(42, 140); await page.waitForTimeout(1000);
+  await page.mouse.click(42, 95); await page.waitForTimeout(1000);
   await expectLabel(page, 'Feira do centro abre');
   await clickLabel(page, 'Feira do centro abre');
   await expect(page.getByRole('button', { name: 'Resumir para mim' })).toBeVisible();
@@ -99,7 +99,7 @@ test('my full flow: register, add source, read, summary error, pix checkout', as
 
   await page.goBack();
   await page.waitForTimeout(800);
-  await page.mouse.click(42, 400); await page.waitForTimeout(1000);
+  await page.mouse.click(42, 335); await page.waitForTimeout(1000);
   await expectLabel(page, 'Minha conta');
   await page.getByRole('button', { name: /Meu plano e pagamentos/ }).click(); await page.waitForTimeout(1000);
   await expectLabel(page, 'Eu pago com');

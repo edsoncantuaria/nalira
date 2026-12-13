@@ -92,7 +92,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
         backgroundColor: VerlaColors.superficie,
         surfaceTintColor: Colors.transparent,
         title: Text(_article.sourceName,
-            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
         actions: [
           IconButton(
             tooltip: _article.favorite ? l10n.unfavorite : l10n.favorite,
@@ -137,8 +137,8 @@ class _ReaderScreenState extends State<ReaderScreen> {
                     Text(
                       _article.title,
                       style: const TextStyle(
-                        fontSize: 26, height: 1.18,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 20, height: 1.3,
+                        fontWeight: FontWeight.w600,
                         color: VerlaColors.tinta,
                       ),
                     ),
@@ -163,7 +163,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                     if (_article.imageUrl.isNotEmpty) ...[
                       const SizedBox(height: 16),
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(7),
+                        borderRadius: BorderRadius.circular(6),
                         child: Image.network(
                           _article.imageUrl, width: double.infinity,
                           height: 300, fit: BoxFit.cover,
@@ -210,7 +210,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                         decoration: BoxDecoration(
                           color: VerlaColors.superficie,
                           border: Border.all(color: VerlaColors.linha),
-                          borderRadius: BorderRadius.circular(7),
+                          borderRadius: BorderRadius.circular(6),
                         ),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -233,7 +233,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                         decoration: BoxDecoration(
                           color: VerlaColors.superficie,
                           border: Border.all(color: VerlaColors.linha),
-                          borderRadius: BorderRadius.circular(7),
+                          borderRadius: BorderRadius.circular(6),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,

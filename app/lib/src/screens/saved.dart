@@ -103,7 +103,7 @@ class _Tab extends StatelessWidget {
       label: label,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(7),
+        borderRadius: BorderRadius.circular(6),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
@@ -114,13 +114,13 @@ class _Tab extends StatelessWidget {
               color: selected ? VerlaColors.acento : VerlaColors.linha,
               width: selected ? 1.6 : 1,
             ),
-            borderRadius: BorderRadius.circular(7),
+            borderRadius: BorderRadius.circular(6),
           ),
           child: Text(
             label,
             style: TextStyle(
               fontSize: 13.5,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
               color: selected ? VerlaColors.tinta : VerlaColors.tintaSecundaria,
             ),
           ),

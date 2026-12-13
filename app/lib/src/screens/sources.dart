@@ -122,7 +122,7 @@ class _SourcesScreenState extends State<SourcesScreen> {
                                 Text(suggested.name,
                                     style: const TextStyle(
                                         fontSize: 14,
-                                        fontWeight: FontWeight.w700)),
+                                        fontWeight: FontWeight.w600)),
                                 Text(
                                   '${suggested.topic} · ${suggested.feedUrl}',
                                   overflow: TextOverflow.ellipsis,
@@ -180,7 +180,7 @@ class _SourceRow extends StatelessWidget {
                       child: Text(source.name,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                              fontSize: 14.5, fontWeight: FontWeight.w700)),
+                              fontSize: 14.5, fontWeight: FontWeight.w600)),
                     ),
                     if (source.topic.isNotEmpty) ...[
                       const SizedBox(width: 8),
@@ -370,7 +370,7 @@ class _SourceFormScreenState extends State<SourceFormScreen> {
         backgroundColor: VerlaColors.superficie,
         surfaceTintColor: Colors.transparent,
         title: Text(_editing ? l10n.editSource : l10n.addSource,
-            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
       ),
       body: SafeArea(
         child: SingleChildScrollView(

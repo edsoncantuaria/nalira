@@ -200,8 +200,8 @@ class _LeadStory extends StatelessWidget {
         Text(
           article.title,
           style: TextStyle(
-            fontSize: wide ? 27 : 22, height: 1.16,
-            fontWeight: FontWeight.w800, color: VerlaColors.tinta,
+            fontSize: wide ? 20 : 18, height: 1.25,
+            fontWeight: FontWeight.w600, color: VerlaColors.tinta,
           ),
         ),
         if (article.summary.isNotEmpty) ...[
@@ -246,11 +246,14 @@ class _LeadStory extends StatelessWidget {
       label: '${article.title} — ${article.sourceName}',
       child: InkWell(
         onTap: onTap,
+        hoverColor: Colors.transparent,
+        focusColor: Colors.transparent,
+        highlightColor: Colors.transparent,
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 16),
           decoration: const BoxDecoration(
             border: Border(
-              bottom: BorderSide(color: VerlaColors.tinta, width: 1.5),
+              bottom: BorderSide(color: VerlaColors.linha),
             ),
           ),
           child: wide && article.imageUrl.isNotEmpty
@@ -260,7 +263,7 @@ class _LeadStory extends StatelessWidget {
                     Expanded(child: text),
                     const SizedBox(width: 22),
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(7),
+                      borderRadius: BorderRadius.circular(6),
                       child: Image.network(
                         article.imageUrl, width: 260, height: 168,
                         fit: BoxFit.cover,
@@ -274,7 +277,7 @@ class _LeadStory extends StatelessWidget {
                   children: [
                     if (article.imageUrl.isNotEmpty) ...[
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(7),
+                        borderRadius: BorderRadius.circular(6),
                         child: Image.network(
                           article.imageUrl, width: double.infinity,
                           height: 190, fit: BoxFit.cover,
