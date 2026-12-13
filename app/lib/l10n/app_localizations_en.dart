@@ -13,45 +13,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'Verla';
 
   @override
-  String get landingKicker => 'My edition, from my sources';
+  String get landingKicker => 'A daily edition, from chosen sources';
 
   @override
-  String get landingHeadline =>
-      'I read the news I chose, in one edition a day.';
+  String get landingHeadline => 'Chosen news, in one edition a day.';
 
   @override
   String get landingSub =>
-      'I add the RSS and Atom feeds I trust, follow my topics, and Verla collects, deduplicates and lays out my edition — with favorites, offline reading and an e-mail digest.';
+      'Trusted RSS and Atom feeds, followed topics, and Verla collects, deduplicates and lays out the edition — with favorites, offline reading and an e-mail digest.';
 
   @override
-  String get landingStart => 'I start my edition';
+  String get landingStart => 'Start edition';
 
   @override
-  String get landingHaveAccount => 'I already have an account';
+  String get landingHaveAccount => 'Already have an account';
 
   @override
-  String get landingRule1Title => 'My sources, validated';
+  String get landingRule1Title => 'Sources, validated';
 
   @override
   String get landingRule1Body =>
-      'I paste a feed address and Verla checks it for real before I save it. No dead source enters my edition.';
+      'A feed address is checked for real before saving. No dead source enters the edition.';
 
   @override
   String get landingRule2Title => 'One story, once';
 
   @override
   String get landingRule2Body =>
-      'The same headline from two sources appears once in my edition. I spend my time reading, not skipping repeats.';
+      'The same headline from two sources appears once in the edition. Time spent reading, not skipping repeats.';
 
   @override
-  String get landingRule3Title => 'I keep what matters';
+  String get landingRule3Title => 'What matters, kept';
 
   @override
   String get landingRule3Body =>
-      'I favorite, save for offline and ask for a summary that only uses the collected text, always with the source link.';
+      'Favorites, offline reading and a summary that only uses the collected text, always with the source link.';
 
   @override
-  String get landingPlans => 'My plan';
+  String get landingPlans => 'Plan';
 
   @override
   String get planFree => 'Free';
@@ -61,7 +60,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planFreeBody =>
-      '5 sources, my daily edition, favorites and offline reading.';
+      '5 sources, daily edition, favorites and offline reading.';
 
   @override
   String get planProBody =>
@@ -71,50 +70,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String get perMonth => '/month';
 
   @override
-  String get authLoginTitle => 'I open my edition';
+  String get authLoginTitle => 'Open edition';
 
   @override
-  String get authRegisterTitle => 'I create my account';
+  String get authRegisterTitle => 'Create account';
 
   @override
-  String get authForgotTitle => 'I recover my password';
+  String get authForgotTitle => 'Reset password';
 
   @override
-  String get authResetTitle => 'I set a new password';
+  String get authResetTitle => 'Set a new password';
 
   @override
-  String get name => 'My name';
+  String get name => 'Name';
 
   @override
-  String get email => 'My e-mail';
+  String get email => 'E-mail';
 
   @override
-  String get password => 'My password';
+  String get password => 'Password';
 
   @override
-  String get newPassword => 'My new password';
+  String get newPassword => 'New password';
 
   @override
-  String get currentPassword => 'My current password';
+  String get currentPassword => 'Current password';
 
   @override
   String get login => 'Sign in';
 
   @override
-  String get register => 'Create my account';
+  String get register => 'Create account';
 
   @override
-  String get forgot => 'I forgot my password';
+  String get forgot => 'Reset password';
 
   @override
-  String get sendReset => 'Send my recovery link';
+  String get sendReset => 'Send recovery link';
 
   @override
-  String get resetDone => 'My password is set. I sign in now.';
+  String get resetDone => 'Password set. Sign in now.';
 
   @override
   String get forgotSent =>
-      'If my e-mail has an account, my recovery link is on its way.';
+      'If the e-mail has an account, the recovery link is on its way.';
 
   @override
   String get back => 'Back';
@@ -135,7 +134,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navAccount => 'Account';
 
   @override
-  String get editionTitle => 'My edition of the day';
+  String get editionTitle => 'Edition of the day';
 
   @override
   String get editionLead => 'Lead story';
@@ -154,25 +153,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collectNow => 'Collect now';
 
   @override
-  String get collecting => 'Collecting my sources…';
+  String get collecting => 'Collecting sources…';
 
   @override
   String collectedNew(int count) {
-    return '$count new stories in my edition';
+    return '$count new stories in the edition';
   }
 
   @override
-  String get editionEmptyTitle => 'My edition is empty';
+  String get editionEmptyTitle => 'Edition is empty';
 
   @override
   String get editionEmptyBody =>
-      'I add my first source and Verla collects my first edition.';
+      'Add the first source for Verla to collect the first edition.';
 
   @override
   String get addSource => 'Add a source';
 
   @override
-  String get offlineBanner => 'I am offline — showing my saved edition';
+  String get offlineBanner => 'Offline — showing the saved edition';
 
   @override
   String get read => 'Read';
@@ -196,10 +195,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openOriginal => 'Read at the source';
 
   @override
-  String get summarize => 'Summarize for me';
+  String get summarize => 'Summarize';
 
   @override
-  String get summaryTitle => 'My summary';
+  String get summaryTitle => 'Summary';
 
   @override
   String summarySource(String source) {
@@ -208,7 +207,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get summaryUnavailable =>
-      'Summaries are not configured on this server yet. I can still read the full story at the source.';
+      'Summaries are not configured on this server yet. The full story stays available at the source.';
 
   @override
   String get markRead => 'Mark as read';
@@ -217,11 +216,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get markUnread => 'Mark as unread';
 
   @override
-  String get sourcesTitle => 'My sources';
+  String get sourcesTitle => 'Sources';
 
   @override
   String get sourcesSub =>
-      'The feeds I chose feed my edition. I validate before I save.';
+      'Chosen feeds feed the edition, with validation before saving.';
 
   @override
   String get feedUrl => 'Feed address (RSS or Atom)';
@@ -233,7 +232,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sourceTopic => 'Topic';
 
   @override
-  String get validate => 'Validate my feed';
+  String get validate => 'Validate feed';
 
   @override
   String feedValid(int count, String title) {
@@ -242,13 +241,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get feedInvalid =>
-      'I could not read this feed. I check the address and try again.';
+      'This feed could not be read. Check the address and try again.';
 
   @override
-  String get saveSource => 'Save my source';
+  String get saveSource => 'Save source';
 
   @override
-  String get suggested => 'Sources I can add in one tap';
+  String get suggested => 'Sources to add in one tap';
 
   @override
   String get lastCollect => 'Last collection';
@@ -269,7 +268,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteSourceConfirm =>
-      'I remove this source and its stories from my edition.';
+      'This source and its stories leave the edition.';
 
   @override
   String get cancel => 'Cancel';
@@ -287,23 +286,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get removePhoto => 'Remove photo';
 
   @override
-  String get savedTitle => 'What I saved';
+  String get savedTitle => 'Saved';
 
   @override
-  String get savedFavorites => 'My favorites';
+  String get savedFavorites => 'Favorites';
 
   @override
-  String get savedOfflineTab => 'My offline reading';
+  String get savedOfflineTab => 'Offline reading';
 
   @override
   String get savedEmpty =>
-      'Nothing here yet. I favorite a story or save it for offline.';
+      'Nothing here yet. Favorite a story or save it for offline.';
 
   @override
-  String get topicsTitle => 'Topics I follow';
+  String get topicsTitle => 'Followed topics';
 
   @override
-  String get topicsSub => 'My lead story comes from the topics I follow first.';
+  String get topicsSub => 'The lead story comes from followed topics first.';
 
   @override
   String get following => 'Following';
@@ -312,19 +311,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get follow => 'Follow';
 
   @override
-  String get topicsEmpty => 'My topics appear when my sources have topics.';
+  String get topicsEmpty => 'Topics appear when sources have topics.';
 
   @override
-  String get accountTitle => 'My account';
+  String get accountTitle => 'Account';
 
   @override
-  String get profile => 'My profile';
+  String get profile => 'Profile';
 
   @override
-  String get avatar => 'My photo';
+  String get avatar => 'Photo';
 
   @override
-  String get language => 'My language';
+  String get language => 'Language';
 
   @override
   String get save => 'Save';
@@ -333,54 +332,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saved => 'Saved.';
 
   @override
-  String get digestTitle => 'My e-mail digest';
+  String get digestTitle => 'E-mail digest';
 
   @override
-  String get digestBody =>
-      'I receive my unread stories by e-mail at the hour I choose (UTC).';
+  String get digestBody => 'Unread stories by e-mail at the chosen hour (UTC).';
 
   @override
-  String get digestOn => 'Send my digest';
+  String get digestOn => 'Send digest';
 
   @override
   String get digestHour => 'At this hour';
 
   @override
-  String get digestSendNow => 'Send my digest now';
+  String get digestSendNow => 'Send digest now';
 
   @override
   String digestSent(int count) {
-    return 'My digest is on its way with $count stories.';
+    return 'Digest on its way with $count stories.';
   }
 
   @override
   String get smtpUnavailable =>
-      'E-mail is not configured on this server yet, so my digest cannot be sent.';
+      'E-mail is not configured on this server yet, so the digest cannot be sent.';
 
   @override
-  String get changePassword => 'Change my password';
+  String get changePassword => 'Change password';
 
   @override
-  String get passwordChanged => 'My password is changed.';
+  String get passwordChanged => 'Password changed.';
 
   @override
   String get signOut => 'Sign out';
 
   @override
-  String get deleteAccount => 'Delete my account';
+  String get deleteAccount => 'Delete account';
 
   @override
   String get deleteAccountConfirm =>
-      'I delete my account, my sources and my saved stories. This cannot be undone.';
+      'Account, sources and saved stories are deleted. This cannot be undone.';
 
   @override
-  String get billingTitle => 'My plan and payments';
+  String get billingTitle => 'Plan and payments';
 
   @override
-  String get currentPlan => 'My current plan';
+  String get currentPlan => 'Current plan';
 
   @override
-  String get payWith => 'I pay with';
+  String get payWith => 'Payment method';
 
   @override
   String get installments => 'Installments';
@@ -391,19 +389,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payPartNow => 'I pay part now';
+  String get payPartNow => 'Pay part now';
 
   @override
-  String get amountNow => 'Amount I pay now (R\$)';
+  String get amountNow => 'Amount to pay now (R\$)';
 
   @override
-  String get checkout => 'Start my payment';
+  String get checkout => 'Start payment';
 
   @override
-  String get openCheckout => 'Open my checkout';
+  String get openCheckout => 'Open checkout';
 
   @override
-  String get pixCopy => 'My Pix copy-and-paste';
+  String get pixCopy => 'Pix copy-and-paste';
 
   @override
   String get copy => 'Copy';
@@ -413,10 +411,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get providerUnavailable =>
-      'This payment method is not configured on this server yet. I choose another one.';
+      'This payment method is not configured on this server yet. Choose another one.';
 
   @override
-  String get paymentsHistory => 'My payments';
+  String get paymentsHistory => 'Payments';
 
   @override
   String get paymentPending => 'Pending';
@@ -434,26 +432,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payRemainder => 'Pay the rest with Pix';
 
   @override
-  String get noPayments => 'I have no payments yet.';
+  String get noPayments => 'No payments yet.';
 
   @override
-  String get searchStories => 'Search my stories';
+  String get searchStories => 'Search stories';
 
   @override
-  String get errorGeneric => 'Something failed. I try again.';
+  String get errorGeneric => 'Something failed. Try again.';
 
   @override
-  String get errorCredentials => 'My e-mail or password does not match.';
+  String get errorCredentials => 'E-mail or password does not match.';
 
   @override
   String get errorEmailInUse =>
-      'This e-mail already has an account. I sign in instead.';
+      'This e-mail already has an account. Sign in instead.';
 
   @override
-  String get errorShortPassword => 'My password needs at least 8 characters.';
+  String get errorShortPassword => 'Password needs at least 8 characters.';
 
   @override
-  String get errorInvalidData => 'I check the fields and try again.';
+  String get errorInvalidData => 'Check the fields and try again.';
 
   @override
   String get loading => 'Loading…';

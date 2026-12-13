@@ -1,39 +1,40 @@
 # Verla
 
-I read the news I chose, in one edition a day. Verla is my personalized
-news reader: I register the RSS and Atom feeds I trust, follow my topics,
-and Verla collects, deduplicates and lays out my edition of the day — with
-favorites, offline reading, summaries that only use the collected text
-(always with the source link) and an e-mail digest at the hour I choose.
+Chosen news, in one edition a day. Verla is a personalized news reader:
+trusted RSS and Atom feeds and followed topics, and Verla collects,
+deduplicates and lays out the edition of the day — with favorites,
+offline reading, summaries that only use the collected text (always with
+the source link) and an e-mail digest at the chosen hour.
 
-![My edition](capturas/edicao-1440.png)
+![Edition](capturas/edicao-1440.png)
 
-| Landing | My edition on mobile | Reading |
+| Landing | Edition on mobile | Reading |
 |---|---|---|
 | ![Landing](capturas/landing-390.png) | ![Edition](capturas/edicao-390.png) | ![Reading](capturas/leitura-390.png) |
 
-## What I do with it
+## What it does
 
-- I add a source by feed address; Verla validates the feed for real
-  (fetch + parse) before I save it, and I can add suggested public feeds
+- Sources are added by feed address; Verla validates the feed for real
+  (fetch + parse) before saving, and suggested public feeds can be added
   in one tap. Each source has a logo photo, a topic and a collection state.
-- The backend collects my sources on an interval and on demand,
+- The backend collects sources on an interval and on demand,
   deduplicating by canonical URL and by normalized headline across sources,
-  so the same story appears once in my edition.
-- My edition opens with the lead story from the topics I follow, then
-  sections by topic, unread markers and search over my stories.
-- I read the collected text, favorite, save for offline (the app caches my
-  edition and my saved stories), mark read/unread and open the original.
-- I ask for a summary: the server sends only the collected text to
+  so the same story appears once in the edition.
+- The edition opens with the lead story from followed topics, then
+  sections by topic, unread markers and search over stories.
+- Reading the collected text, favorites, offline saving (the app caches
+  the edition and saved stories), read/unread marking and opening the
+  original.
+- Summary on demand: the server sends only the collected text to
   OpenRouter (key and model by environment) and returns the summary with
   the source link. Without a key it fails with a clear error — it never
   invents a summary.
-- I receive an e-mail digest of my unread stories via SMTP at the hour I
-  choose, and I can send it on demand from my account.
-- My account is complete: register, sign in, password recovery by e-mail,
+- E-mail digest of unread stories via SMTP at the chosen hour, with
+  on-demand sending from the account.
+- Complete account: register, sign in, password recovery by e-mail,
   profile with photo, language (English, Português, Español), password
   change and account deletion.
-- I pay for Pro (R$ 19,90/month) with Pix, Mercado Pago or Stripe, in
+- Pro (R$ 19,90/month) with Pix, Mercado Pago or Stripe, in
   1–12 installments, paying part now and the rest later. Webhooks are
   signature-verified; the plan turns on only when fully paid.
 
@@ -59,7 +60,7 @@ flutter run                               # Android device/emulator
 
 Configuration is by environment — see `.env.example`. Providers without
 keys fail with clear, named errors instead of fake success. Optional seed
-with my account and the suggested public feeds:
+with an account and the suggested public feeds:
 
 ```bash
 cd server && SEED_EMAIL=me@example.com SEED_PASSWORD='a-strong-password' npm run seed
@@ -93,4 +94,4 @@ and keep `DB_PATH` on persistent storage.
 
 MIT — see [LICENSE](LICENSE). Inter is licensed under the SIL Open Font
 License (`app/assets/fonts/OFL.txt`). News content belongs to its sources;
-Verla stores what my feeds publish and always links back to the original.
+Verla stores what the feeds publish and always links back to the original.

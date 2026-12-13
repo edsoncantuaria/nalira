@@ -1,5 +1,5 @@
 name: verla
-description: "Verla: my personalized news reader — my sources, my topics, my edition of the day."
+description: "Verla: personalized news reader — chosen sources, followed topics, one edition a day."
 publish_to: 'none'
 version: 1.0.0+1
 

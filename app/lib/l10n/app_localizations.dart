@@ -110,43 +110,43 @@ abstract class AppLocalizations {
   /// No description provided for @landingKicker.
   ///
   /// In en, this message translates to:
-  /// **'My edition, from my sources'**
+  /// **'A daily edition, from chosen sources'**
   String get landingKicker;
 
   /// No description provided for @landingHeadline.
   ///
   /// In en, this message translates to:
-  /// **'I read the news I chose, in one edition a day.'**
+  /// **'Chosen news, in one edition a day.'**
   String get landingHeadline;
 
   /// No description provided for @landingSub.
   ///
   /// In en, this message translates to:
-  /// **'I add the RSS and Atom feeds I trust, follow my topics, and Verla collects, deduplicates and lays out my edition — with favorites, offline reading and an e-mail digest.'**
+  /// **'Trusted RSS and Atom feeds, followed topics, and Verla collects, deduplicates and lays out the edition — with favorites, offline reading and an e-mail digest.'**
   String get landingSub;
 
   /// No description provided for @landingStart.
   ///
   /// In en, this message translates to:
-  /// **'I start my edition'**
+  /// **'Start edition'**
   String get landingStart;
 
   /// No description provided for @landingHaveAccount.
   ///
   /// In en, this message translates to:
-  /// **'I already have an account'**
+  /// **'Already have an account'**
   String get landingHaveAccount;
 
   /// No description provided for @landingRule1Title.
   ///
   /// In en, this message translates to:
-  /// **'My sources, validated'**
+  /// **'Sources, validated'**
   String get landingRule1Title;
 
   /// No description provided for @landingRule1Body.
   ///
   /// In en, this message translates to:
-  /// **'I paste a feed address and Verla checks it for real before I save it. No dead source enters my edition.'**
+  /// **'A feed address is checked for real before saving. No dead source enters the edition.'**
   String get landingRule1Body;
 
   /// No description provided for @landingRule2Title.
@@ -158,25 +158,25 @@ abstract class AppLocalizations {
   /// No description provided for @landingRule2Body.
   ///
   /// In en, this message translates to:
-  /// **'The same headline from two sources appears once in my edition. I spend my time reading, not skipping repeats.'**
+  /// **'The same headline from two sources appears once in the edition. Time spent reading, not skipping repeats.'**
   String get landingRule2Body;
 
   /// No description provided for @landingRule3Title.
   ///
   /// In en, this message translates to:
-  /// **'I keep what matters'**
+  /// **'What matters, kept'**
   String get landingRule3Title;
 
   /// No description provided for @landingRule3Body.
   ///
   /// In en, this message translates to:
-  /// **'I favorite, save for offline and ask for a summary that only uses the collected text, always with the source link.'**
+  /// **'Favorites, offline reading and a summary that only uses the collected text, always with the source link.'**
   String get landingRule3Body;
 
   /// No description provided for @landingPlans.
   ///
   /// In en, this message translates to:
-  /// **'My plan'**
+  /// **'Plan'**
   String get landingPlans;
 
   /// No description provided for @planFree.
@@ -194,7 +194,7 @@ abstract class AppLocalizations {
   /// No description provided for @planFreeBody.
   ///
   /// In en, this message translates to:
-  /// **'5 sources, my daily edition, favorites and offline reading.'**
+  /// **'5 sources, daily edition, favorites and offline reading.'**
   String get planFreeBody;
 
   /// No description provided for @planProBody.
@@ -212,55 +212,55 @@ abstract class AppLocalizations {
   /// No description provided for @authLoginTitle.
   ///
   /// In en, this message translates to:
-  /// **'I open my edition'**
+  /// **'Open edition'**
   String get authLoginTitle;
 
   /// No description provided for @authRegisterTitle.
   ///
   /// In en, this message translates to:
-  /// **'I create my account'**
+  /// **'Create account'**
   String get authRegisterTitle;
 
   /// No description provided for @authForgotTitle.
   ///
   /// In en, this message translates to:
-  /// **'I recover my password'**
+  /// **'Reset password'**
   String get authForgotTitle;
 
   /// No description provided for @authResetTitle.
   ///
   /// In en, this message translates to:
-  /// **'I set a new password'**
+  /// **'Set a new password'**
   String get authResetTitle;
 
   /// No description provided for @name.
   ///
   /// In en, this message translates to:
-  /// **'My name'**
+  /// **'Name'**
   String get name;
 
   /// No description provided for @email.
   ///
   /// In en, this message translates to:
-  /// **'My e-mail'**
+  /// **'E-mail'**
   String get email;
 
   /// No description provided for @password.
   ///
   /// In en, this message translates to:
-  /// **'My password'**
+  /// **'Password'**
   String get password;
 
   /// No description provided for @newPassword.
   ///
   /// In en, this message translates to:
-  /// **'My new password'**
+  /// **'New password'**
   String get newPassword;
 
   /// No description provided for @currentPassword.
   ///
   /// In en, this message translates to:
-  /// **'My current password'**
+  /// **'Current password'**
   String get currentPassword;
 
   /// No description provided for @login.
@@ -272,31 +272,31 @@ abstract class AppLocalizations {
   /// No description provided for @register.
   ///
   /// In en, this message translates to:
-  /// **'Create my account'**
+  /// **'Create account'**
   String get register;
 
   /// No description provided for @forgot.
   ///
   /// In en, this message translates to:
-  /// **'I forgot my password'**
+  /// **'Reset password'**
   String get forgot;
 
   /// No description provided for @sendReset.
   ///
   /// In en, this message translates to:
-  /// **'Send my recovery link'**
+  /// **'Send recovery link'**
   String get sendReset;
 
   /// No description provided for @resetDone.
   ///
   /// In en, this message translates to:
-  /// **'My password is set. I sign in now.'**
+  /// **'Password set. Sign in now.'**
   String get resetDone;
 
   /// No description provided for @forgotSent.
   ///
   /// In en, this message translates to:
-  /// **'If my e-mail has an account, my recovery link is on its way.'**
+  /// **'If the e-mail has an account, the recovery link is on its way.'**
   String get forgotSent;
 
   /// No description provided for @back.
@@ -338,7 +338,7 @@ abstract class AppLocalizations {
   /// No description provided for @editionTitle.
   ///
   /// In en, this message translates to:
-  /// **'My edition of the day'**
+  /// **'Edition of the day'**
   String get editionTitle;
 
   /// No description provided for @editionLead.
@@ -368,25 +368,25 @@ abstract class AppLocalizations {
   /// No description provided for @collecting.
   ///
   /// In en, this message translates to:
-  /// **'Collecting my sources…'**
+  /// **'Collecting sources…'**
   String get collecting;
 
   /// No description provided for @collectedNew.
   ///
   /// In en, this message translates to:
-  /// **'{count} new stories in my edition'**
+  /// **'{count} new stories in the edition'**
   String collectedNew(int count);
 
   /// No description provided for @editionEmptyTitle.
   ///
   /// In en, this message translates to:
-  /// **'My edition is empty'**
+  /// **'Edition is empty'**
   String get editionEmptyTitle;
 
   /// No description provided for @editionEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'I add my first source and Verla collects my first edition.'**
+  /// **'Add the first source for Verla to collect the first edition.'**
   String get editionEmptyBody;
 
   /// No description provided for @addSource.
@@ -398,7 +398,7 @@ abstract class AppLocalizations {
   /// No description provided for @offlineBanner.
   ///
   /// In en, this message translates to:
-  /// **'I am offline — showing my saved edition'**
+  /// **'Offline — showing the saved edition'**
   String get offlineBanner;
 
   /// No description provided for @read.
@@ -446,13 +446,13 @@ abstract class AppLocalizations {
   /// No description provided for @summarize.
   ///
   /// In en, this message translates to:
-  /// **'Summarize for me'**
+  /// **'Summarize'**
   String get summarize;
 
   /// No description provided for @summaryTitle.
   ///
   /// In en, this message translates to:
-  /// **'My summary'**
+  /// **'Summary'**
   String get summaryTitle;
 
   /// No description provided for @summarySource.
@@ -464,7 +464,7 @@ abstract class AppLocalizations {
   /// No description provided for @summaryUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Summaries are not configured on this server yet. I can still read the full story at the source.'**
+  /// **'Summaries are not configured on this server yet. The full story stays available at the source.'**
   String get summaryUnavailable;
 
   /// No description provided for @markRead.
@@ -482,13 +482,13 @@ abstract class AppLocalizations {
   /// No description provided for @sourcesTitle.
   ///
   /// In en, this message translates to:
-  /// **'My sources'**
+  /// **'Sources'**
   String get sourcesTitle;
 
   /// No description provided for @sourcesSub.
   ///
   /// In en, this message translates to:
-  /// **'The feeds I chose feed my edition. I validate before I save.'**
+  /// **'Chosen feeds feed the edition, with validation before saving.'**
   String get sourcesSub;
 
   /// No description provided for @feedUrl.
@@ -512,7 +512,7 @@ abstract class AppLocalizations {
   /// No description provided for @validate.
   ///
   /// In en, this message translates to:
-  /// **'Validate my feed'**
+  /// **'Validate feed'**
   String get validate;
 
   /// No description provided for @feedValid.
@@ -524,19 +524,19 @@ abstract class AppLocalizations {
   /// No description provided for @feedInvalid.
   ///
   /// In en, this message translates to:
-  /// **'I could not read this feed. I check the address and try again.'**
+  /// **'This feed could not be read. Check the address and try again.'**
   String get feedInvalid;
 
   /// No description provided for @saveSource.
   ///
   /// In en, this message translates to:
-  /// **'Save my source'**
+  /// **'Save source'**
   String get saveSource;
 
   /// No description provided for @suggested.
   ///
   /// In en, this message translates to:
-  /// **'Sources I can add in one tap'**
+  /// **'Sources to add in one tap'**
   String get suggested;
 
   /// No description provided for @lastCollect.
@@ -572,7 +572,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteSourceConfirm.
   ///
   /// In en, this message translates to:
-  /// **'I remove this source and its stories from my edition.'**
+  /// **'This source and its stories leave the edition.'**
   String get deleteSourceConfirm;
 
   /// No description provided for @cancel.
@@ -608,37 +608,37 @@ abstract class AppLocalizations {
   /// No description provided for @savedTitle.
   ///
   /// In en, this message translates to:
-  /// **'What I saved'**
+  /// **'Saved'**
   String get savedTitle;
 
   /// No description provided for @savedFavorites.
   ///
   /// In en, this message translates to:
-  /// **'My favorites'**
+  /// **'Favorites'**
   String get savedFavorites;
 
   /// No description provided for @savedOfflineTab.
   ///
   /// In en, this message translates to:
-  /// **'My offline reading'**
+  /// **'Offline reading'**
   String get savedOfflineTab;
 
   /// No description provided for @savedEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Nothing here yet. I favorite a story or save it for offline.'**
+  /// **'Nothing here yet. Favorite a story or save it for offline.'**
   String get savedEmpty;
 
   /// No description provided for @topicsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Topics I follow'**
+  /// **'Followed topics'**
   String get topicsTitle;
 
   /// No description provided for @topicsSub.
   ///
   /// In en, this message translates to:
-  /// **'My lead story comes from the topics I follow first.'**
+  /// **'The lead story comes from followed topics first.'**
   String get topicsSub;
 
   /// No description provided for @following.
@@ -656,31 +656,31 @@ abstract class AppLocalizations {
   /// No description provided for @topicsEmpty.
   ///
   /// In en, this message translates to:
-  /// **'My topics appear when my sources have topics.'**
+  /// **'Topics appear when sources have topics.'**
   String get topicsEmpty;
 
   /// No description provided for @accountTitle.
   ///
   /// In en, this message translates to:
-  /// **'My account'**
+  /// **'Account'**
   String get accountTitle;
 
   /// No description provided for @profile.
   ///
   /// In en, this message translates to:
-  /// **'My profile'**
+  /// **'Profile'**
   String get profile;
 
   /// No description provided for @avatar.
   ///
   /// In en, this message translates to:
-  /// **'My photo'**
+  /// **'Photo'**
   String get avatar;
 
   /// No description provided for @language.
   ///
   /// In en, this message translates to:
-  /// **'My language'**
+  /// **'Language'**
   String get language;
 
   /// No description provided for @save.
@@ -698,19 +698,19 @@ abstract class AppLocalizations {
   /// No description provided for @digestTitle.
   ///
   /// In en, this message translates to:
-  /// **'My e-mail digest'**
+  /// **'E-mail digest'**
   String get digestTitle;
 
   /// No description provided for @digestBody.
   ///
   /// In en, this message translates to:
-  /// **'I receive my unread stories by e-mail at the hour I choose (UTC).'**
+  /// **'Unread stories by e-mail at the chosen hour (UTC).'**
   String get digestBody;
 
   /// No description provided for @digestOn.
   ///
   /// In en, this message translates to:
-  /// **'Send my digest'**
+  /// **'Send digest'**
   String get digestOn;
 
   /// No description provided for @digestHour.
@@ -722,31 +722,31 @@ abstract class AppLocalizations {
   /// No description provided for @digestSendNow.
   ///
   /// In en, this message translates to:
-  /// **'Send my digest now'**
+  /// **'Send digest now'**
   String get digestSendNow;
 
   /// No description provided for @digestSent.
   ///
   /// In en, this message translates to:
-  /// **'My digest is on its way with {count} stories.'**
+  /// **'Digest on its way with {count} stories.'**
   String digestSent(int count);
 
   /// No description provided for @smtpUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'E-mail is not configured on this server yet, so my digest cannot be sent.'**
+  /// **'E-mail is not configured on this server yet, so the digest cannot be sent.'**
   String get smtpUnavailable;
 
   /// No description provided for @changePassword.
   ///
   /// In en, this message translates to:
-  /// **'Change my password'**
+  /// **'Change password'**
   String get changePassword;
 
   /// No description provided for @passwordChanged.
   ///
   /// In en, this message translates to:
-  /// **'My password is changed.'**
+  /// **'Password changed.'**
   String get passwordChanged;
 
   /// No description provided for @signOut.
@@ -758,31 +758,31 @@ abstract class AppLocalizations {
   /// No description provided for @deleteAccount.
   ///
   /// In en, this message translates to:
-  /// **'Delete my account'**
+  /// **'Delete account'**
   String get deleteAccount;
 
   /// No description provided for @deleteAccountConfirm.
   ///
   /// In en, this message translates to:
-  /// **'I delete my account, my sources and my saved stories. This cannot be undone.'**
+  /// **'Account, sources and saved stories are deleted. This cannot be undone.'**
   String get deleteAccountConfirm;
 
   /// No description provided for @billingTitle.
   ///
   /// In en, this message translates to:
-  /// **'My plan and payments'**
+  /// **'Plan and payments'**
   String get billingTitle;
 
   /// No description provided for @currentPlan.
   ///
   /// In en, this message translates to:
-  /// **'My current plan'**
+  /// **'Current plan'**
   String get currentPlan;
 
   /// No description provided for @payWith.
   ///
   /// In en, this message translates to:
-  /// **'I pay with'**
+  /// **'Payment method'**
   String get payWith;
 
   /// No description provided for @installments.
@@ -800,31 +800,31 @@ abstract class AppLocalizations {
   /// No description provided for @payPartNow.
   ///
   /// In en, this message translates to:
-  /// **'I pay part now'**
+  /// **'Pay part now'**
   String get payPartNow;
 
   /// No description provided for @amountNow.
   ///
   /// In en, this message translates to:
-  /// **'Amount I pay now (R\$)'**
+  /// **'Amount to pay now (R\$)'**
   String get amountNow;
 
   /// No description provided for @checkout.
   ///
   /// In en, this message translates to:
-  /// **'Start my payment'**
+  /// **'Start payment'**
   String get checkout;
 
   /// No description provided for @openCheckout.
   ///
   /// In en, this message translates to:
-  /// **'Open my checkout'**
+  /// **'Open checkout'**
   String get openCheckout;
 
   /// No description provided for @pixCopy.
   ///
   /// In en, this message translates to:
-  /// **'My Pix copy-and-paste'**
+  /// **'Pix copy-and-paste'**
   String get pixCopy;
 
   /// No description provided for @copy.
@@ -842,13 +842,13 @@ abstract class AppLocalizations {
   /// No description provided for @providerUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'This payment method is not configured on this server yet. I choose another one.'**
+  /// **'This payment method is not configured on this server yet. Choose another one.'**
   String get providerUnavailable;
 
   /// No description provided for @paymentsHistory.
   ///
   /// In en, this message translates to:
-  /// **'My payments'**
+  /// **'Payments'**
   String get paymentsHistory;
 
   /// No description provided for @paymentPending.
@@ -884,43 +884,43 @@ abstract class AppLocalizations {
   /// No description provided for @noPayments.
   ///
   /// In en, this message translates to:
-  /// **'I have no payments yet.'**
+  /// **'No payments yet.'**
   String get noPayments;
 
   /// No description provided for @searchStories.
   ///
   /// In en, this message translates to:
-  /// **'Search my stories'**
+  /// **'Search stories'**
   String get searchStories;
 
   /// No description provided for @errorGeneric.
   ///
   /// In en, this message translates to:
-  /// **'Something failed. I try again.'**
+  /// **'Something failed. Try again.'**
   String get errorGeneric;
 
   /// No description provided for @errorCredentials.
   ///
   /// In en, this message translates to:
-  /// **'My e-mail or password does not match.'**
+  /// **'E-mail or password does not match.'**
   String get errorCredentials;
 
   /// No description provided for @errorEmailInUse.
   ///
   /// In en, this message translates to:
-  /// **'This e-mail already has an account. I sign in instead.'**
+  /// **'This e-mail already has an account. Sign in instead.'**
   String get errorEmailInUse;
 
   /// No description provided for @errorShortPassword.
   ///
   /// In en, this message translates to:
-  /// **'My password needs at least 8 characters.'**
+  /// **'Password needs at least 8 characters.'**
   String get errorShortPassword;
 
   /// No description provided for @errorInvalidData.
   ///
   /// In en, this message translates to:
-  /// **'I check the fields and try again.'**
+  /// **'Check the fields and try again.'**
   String get errorInvalidData;
 
   /// No description provided for @loading.

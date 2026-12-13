@@ -122,8 +122,8 @@ export function authRoutes(deps: AppDeps): Hono<Env> {
     try {
       await deps.mailer.send(
         email,
-        'Verla — reset my password',
-        `I asked to reset my Verla password. My link (valid for 1 hour): ${link}\nIf I did not ask, I ignore this e-mail.`,
+        'Verla — reset password',
+        `Password reset requested for a Verla account. Recovery link (valid for 1 hour): ${link}\nIf not requested, ignore this e-mail.`,
       );
     } catch (error) {
       if (error instanceof MailNotConfigured) return fail(c, 503, 'smtp_nao_configurado');

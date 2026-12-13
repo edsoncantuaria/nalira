@@ -262,7 +262,7 @@ describe('summary and digest', () => {
     const digest = await call(app, 'POST', '/api/digest/send', {}, token);
     expect(digest.status).toBe(200);
     expect(digest.data.articles).toBe(2);
-    expect(sentMail[0].subject).toContain('my edition');
+    expect(sentMail[0].subject).toContain('edition of');
     expect(sentMail[0].text).toContain('https://fonte.example.com/');
   });
 });

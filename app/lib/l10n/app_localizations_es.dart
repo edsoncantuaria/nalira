@@ -13,45 +13,44 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appName => 'Verla';
 
   @override
-  String get landingKicker => 'Mi edición, de mis fuentes';
+  String get landingKicker => 'Edición diaria, desde las fuentes elegidas';
 
   @override
-  String get landingHeadline =>
-      'Leo las noticias que elegí, en una edición al día.';
+  String get landingHeadline => 'Noticias elegidas, en una edición al día.';
 
   @override
   String get landingSub =>
-      'Registro los feeds RSS y Atom en los que confío, sigo mis temas y Verla recopila, deduplica y arma mi edición — con favoritos, lectura sin conexión y resumen por correo.';
+      'Feeds RSS y Atom de confianza, temas seguidos y Verla recopila, deduplica y arma la edición — con favoritos, lectura sin conexión y resumen por correo.';
 
   @override
-  String get landingStart => 'Empiezo mi edición';
+  String get landingStart => 'Empezar edición';
 
   @override
-  String get landingHaveAccount => 'Ya tengo cuenta';
+  String get landingHaveAccount => 'Ya tiene cuenta';
 
   @override
-  String get landingRule1Title => 'Mis fuentes, validadas';
+  String get landingRule1Title => 'Fuentes validadas';
 
   @override
   String get landingRule1Body =>
-      'Pego la dirección del feed y Verla la comprueba de verdad antes de guardarla. Ninguna fuente muerta entra en mi edición.';
+      'La dirección del feed se comprueba de verdad antes de guardarla. Ninguna fuente muerta entra en la edición.';
 
   @override
   String get landingRule2Title => 'Una nota, una vez';
 
   @override
   String get landingRule2Body =>
-      'El mismo titular de dos fuentes aparece una vez en mi edición. Gasto mi tiempo leyendo, no saltando repetidos.';
+      'El mismo titular de dos fuentes aparece una vez en la edición. Tiempo leyendo, no saltando repetidos.';
 
   @override
-  String get landingRule3Title => 'Guardo lo que importa';
+  String get landingRule3Title => 'Lo que importa, guardado';
 
   @override
   String get landingRule3Body =>
-      'Marco favoritos, guardo para leer sin conexión y pido un resumen que solo usa el texto recopilado, siempre con el enlace de la fuente.';
+      'Favoritos, lectura sin conexión y resumen que solo usa el texto recopilado, siempre con el enlace de la fuente.';
 
   @override
-  String get landingPlans => 'Mi plan';
+  String get landingPlans => 'Plan';
 
   @override
   String get planFree => 'Gratis';
@@ -61,7 +60,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get planFreeBody =>
-      '5 fuentes, mi edición diaria, favoritos y lectura sin conexión.';
+      '5 fuentes, edición diaria, favoritos y lectura sin conexión.';
 
   @override
   String get planProBody =>
@@ -71,50 +70,50 @@ class AppLocalizationsEs extends AppLocalizations {
   String get perMonth => '/mes';
 
   @override
-  String get authLoginTitle => 'Abro mi edición';
+  String get authLoginTitle => 'Abrir edición';
 
   @override
-  String get authRegisterTitle => 'Creo mi cuenta';
+  String get authRegisterTitle => 'Crear cuenta';
 
   @override
-  String get authForgotTitle => 'Recupero mi contraseña';
+  String get authForgotTitle => 'Recuperar contraseña';
 
   @override
-  String get authResetTitle => 'Defino una nueva contraseña';
+  String get authResetTitle => 'Definir nueva contraseña';
 
   @override
-  String get name => 'Mi nombre';
+  String get name => 'Nombre';
 
   @override
-  String get email => 'Mi correo';
+  String get email => 'Correo';
 
   @override
-  String get password => 'Mi contraseña';
+  String get password => 'Contraseña';
 
   @override
-  String get newPassword => 'Mi nueva contraseña';
+  String get newPassword => 'Nueva contraseña';
 
   @override
-  String get currentPassword => 'Mi contraseña actual';
+  String get currentPassword => 'Contraseña actual';
 
   @override
   String get login => 'Entrar';
 
   @override
-  String get register => 'Crear mi cuenta';
+  String get register => 'Crear cuenta';
 
   @override
-  String get forgot => 'Olvidé mi contraseña';
+  String get forgot => 'Recuperar contraseña';
 
   @override
-  String get sendReset => 'Enviar mi enlace de recuperación';
+  String get sendReset => 'Enviar enlace de recuperación';
 
   @override
-  String get resetDone => 'Mi contraseña está definida. Entro ahora.';
+  String get resetDone => 'Contraseña definida. Entrar ahora.';
 
   @override
   String get forgotSent =>
-      'Si mi correo tiene cuenta, mi enlace de recuperación va en camino.';
+      'Si el correo tiene cuenta, el enlace de recuperación va en camino.';
 
   @override
   String get back => 'Volver';
@@ -135,7 +134,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get navAccount => 'Cuenta';
 
   @override
-  String get editionTitle => 'Mi edición del día';
+  String get editionTitle => 'Edición del día';
 
   @override
   String get editionLead => 'Titular principal';
@@ -154,26 +153,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get collectNow => 'Recopilar ahora';
 
   @override
-  String get collecting => 'Recopilando mis fuentes…';
+  String get collecting => 'Recopilando fuentes…';
 
   @override
   String collectedNew(int count) {
-    return '$count notas nuevas en mi edición';
+    return '$count notas nuevas en la edición';
   }
 
   @override
-  String get editionEmptyTitle => 'Mi edición está vacía';
+  String get editionEmptyTitle => 'Edición vacía';
 
   @override
   String get editionEmptyBody =>
-      'Registro mi primera fuente y Verla recopila mi primera edición.';
+      'Registrar la primera fuente para que Verla recopile la primera edición.';
 
   @override
   String get addSource => 'Agregar fuente';
 
   @override
-  String get offlineBanner =>
-      'Estoy sin conexión — muestro mi edición guardada';
+  String get offlineBanner => 'Sin conexión — mostrando la edición guardada';
 
   @override
   String get read => 'Leída';
@@ -197,10 +195,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get openOriginal => 'Leer en la fuente';
 
   @override
-  String get summarize => 'Resumir para mí';
+  String get summarize => 'Resumir';
 
   @override
-  String get summaryTitle => 'Mi resumen';
+  String get summaryTitle => 'Resumen';
 
   @override
   String summarySource(String source) {
@@ -209,7 +207,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get summaryUnavailable =>
-      'Los resúmenes aún no están configurados en este servidor. Igual leo la nota completa en la fuente.';
+      'Los resúmenes aún no están configurados en este servidor. La nota completa sigue disponible en la fuente.';
 
   @override
   String get markRead => 'Marcar como leída';
@@ -218,11 +216,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get markUnread => 'Marcar como no leída';
 
   @override
-  String get sourcesTitle => 'Mis fuentes';
+  String get sourcesTitle => 'Fuentes';
 
   @override
   String get sourcesSub =>
-      'Los feeds que elegí alimentan mi edición. Valido antes de guardar.';
+      'Los feeds elegidos alimentan la edición, con validación antes de guardar.';
 
   @override
   String get feedUrl => 'Dirección del feed (RSS o Atom)';
@@ -234,7 +232,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sourceTopic => 'Tema';
 
   @override
-  String get validate => 'Validar mi feed';
+  String get validate => 'Validar feed';
 
   @override
   String feedValid(int count, String title) {
@@ -243,13 +241,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get feedInvalid =>
-      'No pude leer este feed. Reviso la dirección e intento de nuevo.';
+      'No se pudo leer este feed. Revisar la dirección e intentar de nuevo.';
 
   @override
-  String get saveSource => 'Guardar mi fuente';
+  String get saveSource => 'Guardar fuente';
 
   @override
-  String get suggested => 'Fuentes que agrego en un toque';
+  String get suggested => 'Fuentes para agregar en un toque';
 
   @override
   String get lastCollect => 'Última recopilación';
@@ -270,7 +268,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deleteSourceConfirm =>
-      'Quito esta fuente y sus notas de mi edición.';
+      'Esta fuente y sus notas salen de la edición.';
 
   @override
   String get cancel => 'Cancelar';
@@ -288,24 +286,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String get removePhoto => 'Quitar foto';
 
   @override
-  String get savedTitle => 'Lo que guardé';
+  String get savedTitle => 'Guardados';
 
   @override
-  String get savedFavorites => 'Mis favoritos';
+  String get savedFavorites => 'Favoritos';
 
   @override
-  String get savedOfflineTab => 'Mi lectura sin conexión';
+  String get savedOfflineTab => 'Lectura sin conexión';
 
   @override
   String get savedEmpty =>
-      'Nada aquí aún. Marco una nota como favorita o la guardo sin conexión.';
+      'Nada aquí aún. Marcar una nota como favorita o guardarla sin conexión.';
 
   @override
-  String get topicsTitle => 'Temas que sigo';
+  String get topicsTitle => 'Temas seguidos';
 
   @override
   String get topicsSub =>
-      'Mi titular principal viene primero de los temas que sigo.';
+      'El titular principal viene primero de los temas seguidos.';
 
   @override
   String get following => 'Siguiendo';
@@ -315,19 +313,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get topicsEmpty =>
-      'Mis temas aparecen cuando mis fuentes tienen temas.';
+      'Los temas aparecen cuando las fuentes tienen temas.';
 
   @override
-  String get accountTitle => 'Mi cuenta';
+  String get accountTitle => 'Cuenta';
 
   @override
-  String get profile => 'Mi perfil';
+  String get profile => 'Perfil';
 
   @override
-  String get avatar => 'Mi foto';
+  String get avatar => 'Foto';
 
   @override
-  String get language => 'Mi idioma';
+  String get language => 'Idioma';
 
   @override
   String get save => 'Guardar';
@@ -336,54 +334,53 @@ class AppLocalizationsEs extends AppLocalizations {
   String get saved => 'Guardado.';
 
   @override
-  String get digestTitle => 'Mi resumen por correo';
+  String get digestTitle => 'Resumen por correo';
 
   @override
-  String get digestBody =>
-      'Recibo mis notas sin leer por correo a la hora que elija (UTC).';
+  String get digestBody => 'Notas sin leer por correo a la hora elegida (UTC).';
 
   @override
-  String get digestOn => 'Enviar mi resumen';
+  String get digestOn => 'Enviar resumen';
 
   @override
   String get digestHour => 'A esta hora';
 
   @override
-  String get digestSendNow => 'Enviar mi resumen ahora';
+  String get digestSendNow => 'Enviar resumen ahora';
 
   @override
   String digestSent(int count) {
-    return 'Mi resumen va en camino con $count notas.';
+    return 'Resumen en camino con $count notas.';
   }
 
   @override
   String get smtpUnavailable =>
-      'El correo aún no está configurado en este servidor, así que mi resumen no puede enviarse.';
+      'El correo aún no está configurado en este servidor, así que el resumen no puede enviarse.';
 
   @override
-  String get changePassword => 'Cambiar mi contraseña';
+  String get changePassword => 'Cambiar contraseña';
 
   @override
-  String get passwordChanged => 'Mi contraseña fue cambiada.';
+  String get passwordChanged => 'Contraseña cambiada.';
 
   @override
   String get signOut => 'Salir';
 
   @override
-  String get deleteAccount => 'Eliminar mi cuenta';
+  String get deleteAccount => 'Eliminar cuenta';
 
   @override
   String get deleteAccountConfirm =>
-      'Elimino mi cuenta, mis fuentes y mis notas guardadas. No se puede deshacer.';
+      'Cuenta, fuentes y notas guardadas se eliminan. No se puede deshacer.';
 
   @override
-  String get billingTitle => 'Mi plan y pagos';
+  String get billingTitle => 'Plan y pagos';
 
   @override
-  String get currentPlan => 'Mi plan actual';
+  String get currentPlan => 'Plan actual';
 
   @override
-  String get payWith => 'Pago con';
+  String get payWith => 'Forma de pago';
 
   @override
   String get installments => 'Cuotas';
@@ -394,19 +391,19 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get payPartNow => 'Pago una parte ahora';
+  String get payPartNow => 'Pagar una parte ahora';
 
   @override
-  String get amountNow => 'Monto que pago ahora (R\$)';
+  String get amountNow => 'Monto a pagar ahora (R\$)';
 
   @override
-  String get checkout => 'Empezar mi pago';
+  String get checkout => 'Empezar pago';
 
   @override
-  String get openCheckout => 'Abrir mi checkout';
+  String get openCheckout => 'Abrir checkout';
 
   @override
-  String get pixCopy => 'Mi Pix copia y pega';
+  String get pixCopy => 'Pix copia y pega';
 
   @override
   String get copy => 'Copiar';
@@ -416,10 +413,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get providerUnavailable =>
-      'Este medio de pago aún no está configurado en este servidor. Elijo otro.';
+      'Este medio de pago aún no está configurado en este servidor. Elegir otro.';
 
   @override
-  String get paymentsHistory => 'Mis pagos';
+  String get paymentsHistory => 'Pagos';
 
   @override
   String get paymentPending => 'Pendiente';
@@ -437,27 +434,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get payRemainder => 'Pagar el resto con Pix';
 
   @override
-  String get noPayments => 'Aún no tengo pagos.';
+  String get noPayments => 'Aún no hay pagos.';
 
   @override
-  String get searchStories => 'Buscar en mis notas';
+  String get searchStories => 'Buscar en las notas';
 
   @override
-  String get errorGeneric => 'Algo falló. Intento de nuevo.';
+  String get errorGeneric => 'Algo falló. Intentar de nuevo.';
 
   @override
-  String get errorCredentials => 'Mi correo o mi contraseña no coincide.';
+  String get errorCredentials => 'Correo o contraseña no coincide.';
 
   @override
   String get errorEmailInUse =>
-      'Este correo ya tiene cuenta. Entro en lugar de registrarme.';
+      'Este correo ya tiene cuenta. Entrar en lugar de crear otra cuenta.';
 
   @override
   String get errorShortPassword =>
-      'Mi contraseña necesita al menos 8 caracteres.';
+      'La contraseña necesita al menos 8 caracteres.';
 
   @override
-  String get errorInvalidData => 'Reviso los campos e intento de nuevo.';
+  String get errorInvalidData => 'Revisar los campos e intentar de nuevo.';
 
   @override
   String get loading => 'Cargando…';
