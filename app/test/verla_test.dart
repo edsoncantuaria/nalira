@@ -55,19 +55,19 @@ void main() {
     expect(restored.offline, isTrue);
   });
 
-  testWidgets('landing shows my headline and plans in English',
+  testWidgets('landing shows headline and plans in English',
       (tester) async {
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(wrap(LandingScreen(state: AppState())));
     await tester.pumpAndSettle();
-    expect(find.textContaining('I read the news I chose'), findsOneWidget);
-    expect(find.text('I start my edition'), findsOneWidget);
+    expect(find.textContaining('Chosen news, in one edition a day'), findsOneWidget);
+    expect(find.text('Start edition'), findsOneWidget);
     expect(find.textContaining('One story, once'), findsOneWidget);
   });
 
-  testWidgets('landing speaks Portuguese in first person', (tester) async {
+  testWidgets('landing speaks Portuguese without first person', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -75,8 +75,8 @@ void main() {
       wrap(LandingScreen(state: AppState()), locale: const Locale('pt', 'BR')),
     );
     await tester.pumpAndSettle();
-    expect(find.textContaining('Eu leio as notícias'), findsOneWidget);
-    expect(find.text('Eu começo minha edição'), findsOneWidget);
+    expect(find.textContaining('Notícias escolhidas'), findsOneWidget);
+    expect(find.text('Começar edição'), findsOneWidget);
   });
 
   testWidgets('article row shows headline, source and favorite',

@@ -31,7 +31,7 @@ async function shot(name, width, height, actions) {
 
 async function login(page) {
   await page.getByText('Já tenho conta').click();
-  await page.getByText('Eu abro minha edição').waitFor({ timeout: 30_000 });
+  await page.getByText('Abrir edição').waitFor({ timeout: 30_000 });
   const fields = page.locator('input');
   await page.waitForTimeout(900);
   await fields.nth(0).fill(demo.email);

@@ -63,29 +63,29 @@ async function expectLabel(page: Page, label: string) {
   );
 }
 
-test('my full flow: register, add source, read, summary error, pix checkout', async ({ page }) => {
+test('full flow: register, add source, read, summary error, pix checkout', async ({ page }) => {
   await openApp(page);
-  await page.getByText('Eu começo minha edição').click();
-  await expect(page.getByText('Eu crio minha conta')).toBeVisible();
+  await page.getByText('Começar edição').click();
+  await expect(page.getByText('Criar conta')).toBeVisible();
   await page.waitForTimeout(900);
   await fillField(page, 0, 'Marina Duarte');
   await fillField(page, 1, `marina-e2e-${Date.now()}@exemplo.com`);
   await fillField(page, 2, 'senha-demonstracao-1');
-  await page.getByRole('button', { name: 'Criar minha conta' }).click();
-  await expectLabel(page, 'Minha edição do dia');
+  await page.getByRole('button', { name: 'Criar conta' }).click();
+  await expectLabel(page, 'Edição do dia');
 
   await page.mouse.click(42, 155); await page.waitForTimeout(1000);
-  await expectLabel(page, 'Minhas fontes');
+  await expectLabel(page, 'Fontes');
   await page.getByRole('button', { name: 'Adicionar fonte' }).first().click();
   await expect(page.getByRole('textbox', { name: /Endereço do feed/ })).toBeVisible();
   await page.waitForTimeout(500);
   await fillByLabel(page, /Endereço do feed/, `${FEED}/cidade.xml`);
-  await page.getByRole('button', { name: 'Validar meu feed' }).click();
+  await page.getByRole('button', { name: 'Validar feed' }).click();
   await page.waitForTimeout(2000);
   await page.mouse.move(720, 200);
   await expectLabel(page, 'Feed conferido');
   await fillByLabel(page, /Tópico/, 'Cidade');
-  await page.getByRole('button', { name: 'Salvar minha fonte' }).click();
+  await page.getByRole('button', { name: 'Salvar fonte' }).click();
   await page.waitForTimeout(2500);
   await page.mouse.move(720, 300);
   await page.waitForTimeout(800);
@@ -93,17 +93,17 @@ test('my full flow: register, add source, read, summary error, pix checkout', as
   await page.mouse.click(42, 95); await page.waitForTimeout(1000);
   await expectLabel(page, 'Feira do centro abre');
   await clickLabel(page, 'Feira do centro abre');
-  await expect(page.getByRole('button', { name: 'Resumir para mim' })).toBeVisible();
-  await page.getByRole('button', { name: 'Resumir para mim' }).click();
+  await expect(page.getByRole('button', { name: 'Resumir' })).toBeVisible();
+  await page.getByRole('button', { name: 'Resumir' }).click();
   await expectLabel(page, 'resumos ainda não estão configurados');
 
   await page.goBack();
   await page.waitForTimeout(800);
   await page.mouse.click(42, 335); await page.waitForTimeout(1000);
-  await expectLabel(page, 'Minha conta');
-  await page.getByRole('button', { name: /Meu plano e pagamentos/ }).click(); await page.waitForTimeout(1000);
-  await expectLabel(page, 'Eu pago com');
-  await page.getByRole('button', { name: 'Começar meu pagamento' }).click();
+  await expectLabel(page, 'Conta');
+  await page.getByRole('button', { name: /Plano e pagamentos/ }).click(); await page.waitForTimeout(1000);
+  await expectLabel(page, 'Forma de pagamento');
+  await page.getByRole('button', { name: 'Começar pagamento' }).click();
   await expect(page.getByRole('button', { name: 'Copiar' })).toBeVisible({ timeout: 30_000 });
 });
 
@@ -112,7 +112,7 @@ test('seeded edition deduplicates the repeated headline', async ({ page }) => {
   const titles = demo.articles.map((a: { title: string }) => a.title);
   expect(titles.filter((t: string) => t.startsWith('Feira do centro'))).toHaveLength(1);
   await openApp(page);
-  await page.getByText('Já tenho conta').click();
+  await page.getByText('Já tem conta').click();
   await page.waitForTimeout(500);
   await fillField(page, 0, demo.email);
   await fillField(page, 1, demo.password);
