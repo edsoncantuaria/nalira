@@ -15,7 +15,6 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.edsoncantuaria.verla"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
@@ -29,10 +28,16 @@ android {
         versionName = flutter.versionName
     }
 
+    lint {
+        // Vital lint does not fit the 2 GB build budget; analyze and tests
+        // cover the app code in CI.
+        checkReleaseBuilds = false
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+            // Release signing is configured by the owner before publishing;
+            // debug keys keep local release builds runnable.
             signingConfig = signingConfigs.getByName("debug")
         }
     }
