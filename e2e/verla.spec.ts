@@ -17,7 +17,7 @@ async function openApp(page: Page) {
     localStorage.setItem('flutter.locale', JSON.stringify('pt-BR'));
   });
   await page.goto(`${API}/?semantics=1`);
-  await expect(page.getByText('Eu leio as notícias que eu escolhi'))
+  await expect(page.getByText('Notícias escolhidas, numa edição por dia.'))
     .toBeVisible({ timeout: 30_000 });
 }
 
@@ -66,7 +66,7 @@ async function expectLabel(page: Page, label: string) {
 test('full flow: register, add source, read, summary error, pix checkout', async ({ page }) => {
   await openApp(page);
   await page.getByText('Começar edição').click();
-  await expect(page.getByText('Criar conta')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Criar conta' })).toBeVisible();
   await page.waitForTimeout(900);
   await fillField(page, 0, 'Marina Duarte');
   await fillField(page, 1, `marina-e2e-${Date.now()}@exemplo.com`);
@@ -84,7 +84,11 @@ test('full flow: register, add source, read, summary error, pix checkout', async
   await page.waitForTimeout(2000);
   await page.mouse.move(720, 200);
   await expectLabel(page, 'Feed conferido');
-  await fillByLabel(page, /Tópico/, 'Cidade');
+  await page.getByRole('textbox', { name: /Tópico/ }).click();
+  await page.waitForTimeout(800);
+  await page.getByText('Novo tópico').click();
+  await page.waitForTimeout(800);
+  await fillByLabel(page, /Novo tópico/, 'Cidade');
   await page.getByRole('button', { name: 'Salvar fonte' }).click();
   await page.waitForTimeout(2500);
   await page.mouse.move(720, 300);
@@ -105,6 +109,30 @@ test('full flow: register, add source, read, summary error, pix checkout', async
   await expectLabel(page, 'Forma de pagamento');
   await page.getByRole('button', { name: 'Começar pagamento' }).click();
   await expect(page.getByRole('button', { name: 'Copiar' })).toBeVisible({ timeout: 30_000 });
+});
+
+test('fontes: menu por linha, sugeridas recolhíveis e badge de não lidas', async ({ page }) => {
+  const demo = await seedDemo();
+  await openApp(page);
+  await page.getByText('Já tem conta').click();
+  await page.waitForTimeout(500);
+  await fillField(page, 0, demo.email);
+  await fillField(page, 1, demo.password);
+  await page.getByRole('button', { name: 'Entrar' }).click();
+  await expectLabel(page, 'Cúpula fecha acordo');
+  await expectLabel(page, 'não lidas');
+  await clickLabel(page, 'não lidas');
+  await page.waitForTimeout(900);
+  await expectLabel(page, 'Cúpula fecha acordo');
+  await page.mouse.click(42, 155); await page.waitForTimeout(1000);
+  await expectLabel(page, 'Fontes');
+  await expect(page.getByRole('button', { name: 'Mais ações' }).first()).toBeVisible();
+  await page.getByRole('button', { name: 'Mais ações' }).first().click();
+  await expectLabel(page, 'Coletar agora');
+  await expectLabel(page, 'Editar');
+  await expectLabel(page, 'Remover fonte');
+  await page.keyboard.press('Escape');
+  await expectLabel(page, 'FONTES PARA ADICIONAR NUM TOQUE');
 });
 
 test('seeded edition deduplicates the repeated headline', async ({ page }) => {
