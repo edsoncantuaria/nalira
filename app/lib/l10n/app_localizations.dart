@@ -539,6 +539,42 @@ abstract class AppLocalizations {
   /// **'Sources to add in one tap'**
   String get suggested;
 
+  /// No description provided for @sourcesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No sources yet'**
+  String get sourcesEmptyTitle;
+
+  /// No description provided for @sourcesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a first source so Verla can collect a first edition.'**
+  String get sourcesEmptyBody;
+
+  /// No description provided for @addSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Add selected'**
+  String get addSelected;
+
+  /// No description provided for @newTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'New topic'**
+  String get newTopic;
+
+  /// No description provided for @chooseTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a topic'**
+  String get chooseTopic;
+
+  /// No description provided for @moreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get moreActions;
+
   /// No description provided for @lastCollect.
   ///
   /// In en, this message translates to:

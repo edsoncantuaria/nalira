@@ -250,6 +250,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get suggested => 'Fuentes para agregar en un toque';
 
   @override
+  String get sourcesEmptyTitle => 'Aún no hay fuentes';
+
+  @override
+  String get sourcesEmptyBody =>
+      'Agrega una primera fuente para que Verla recoja una primera edición.';
+
+  @override
+  String get addSelected => 'Añadir seleccionadas';
+
+  @override
+  String get newTopic => 'Nuevo tema';
+
+  @override
+  String get chooseTopic => 'Elegir tema';
+
+  @override
+  String get moreActions => 'Más acciones';
+
+  @override
   String get lastCollect => 'Última recopilación';
 
   @override

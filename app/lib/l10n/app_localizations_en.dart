@@ -250,6 +250,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suggested => 'Sources to add in one tap';
 
   @override
+  String get sourcesEmptyTitle => 'No sources yet';
+
+  @override
+  String get sourcesEmptyBody =>
+      'Add a first source so Verla can collect a first edition.';
+
+  @override
+  String get addSelected => 'Add selected';
+
+  @override
+  String get newTopic => 'New topic';
+
+  @override
+  String get chooseTopic => 'Choose a topic';
+
+  @override
+  String get moreActions => 'More actions';
+
+  @override
   String get lastCollect => 'Last collection';
 
   @override

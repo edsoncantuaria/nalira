@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// Verla identity: neutral white and light gray surfaces, near-black ink
-/// and a thin dark news-red accent for selection, markers and focus.
+/// and a thin mustard accent for selection, markers and focus.
 /// Semantic colors always pair with icon+label.
 abstract final class VerlaColors {
   static const appFundo = Color(0xFFF7F8FA);
@@ -10,7 +10,7 @@ abstract final class VerlaColors {
   static const tinta = Color(0xFF1A1D21);
   static const tintaSecundaria = Color(0xFF5F6B7A);
   static const linha = Color(0xFFE3E6EA);
-  static const acento = Color(0xFF8C1D18);
+  static const acento = Color(0xFF7A5C00);
   static const ok = Color(0xFF1E6B45);
   static const aviso = Color(0xFF8A5A10);
   static const erro = Color(0xFFA61C2E);

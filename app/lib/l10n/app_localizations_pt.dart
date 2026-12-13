@@ -250,6 +250,25 @@ class AppLocalizationsPt extends AppLocalizations {
   String get suggested => 'Fontes para adicionar num toque';
 
   @override
+  String get sourcesEmptyTitle => 'Nenhuma fonte ainda';
+
+  @override
+  String get sourcesEmptyBody =>
+      'Adicionar a primeira fonte para a Verla coletar a primeira edição.';
+
+  @override
+  String get addSelected => 'Adicionar selecionadas';
+
+  @override
+  String get newTopic => 'Novo tópico';
+
+  @override
+  String get chooseTopic => 'Escolher tópico';
+
+  @override
+  String get moreActions => 'Mais ações';
+
+  @override
   String get lastCollect => 'Última coleta';
 
   @override
@@ -713,6 +732,25 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get suggested => 'Fontes para adicionar num toque';
+
+  @override
+  String get sourcesEmptyTitle => 'Nenhuma fonte ainda';
+
+  @override
+  String get sourcesEmptyBody =>
+      'Adicionar a primeira fonte para a Verla coletar a primeira edição.';
+
+  @override
+  String get addSelected => 'Adicionar selecionadas';
+
+  @override
+  String get newTopic => 'Novo tópico';
+
+  @override
+  String get chooseTopic => 'Escolher tópico';
+
+  @override
+  String get moreActions => 'Mais ações';
 
   @override
   String get lastCollect => 'Última coleta';
