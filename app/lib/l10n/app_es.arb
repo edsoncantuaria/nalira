@@ -1,0 +1,210 @@
+{
+  "@@locale": "es",
+  "appName": "Verla",
+  "landingKicker": "Mi edición, de mis fuentes",
+  "landingHeadline": "Leo las noticias que elegí, en una edición al día.",
+  "landingSub": "Registro los feeds RSS y Atom en los que confío, sigo mis temas y Verla recopila, deduplica y arma mi edición — con favoritos, lectura sin conexión y resumen por correo.",
+  "landingStart": "Empiezo mi edición",
+  "landingHaveAccount": "Ya tengo cuenta",
+  "landingRule1Title": "Mis fuentes, validadas",
+  "landingRule1Body": "Pego la dirección del feed y Verla la comprueba de verdad antes de guardarla. Ninguna fuente muerta entra en mi edición.",
+  "landingRule2Title": "Una nota, una vez",
+  "landingRule2Body": "El mismo titular de dos fuentes aparece una vez en mi edición. Gasto mi tiempo leyendo, no saltando repetidos.",
+  "landingRule3Title": "Guardo lo que importa",
+  "landingRule3Body": "Marco favoritos, guardo para leer sin conexión y pido un resumen que solo usa el texto recopilado, siempre con el enlace de la fuente.",
+  "landingPlans": "Mi plan",
+  "planFree": "Gratis",
+  "planPro": "Pro",
+  "planFreeBody": "5 fuentes, mi edición diaria, favoritos y lectura sin conexión.",
+  "planProBody": "100 fuentes, resúmenes con enlace de la fuente, resumen por correo y recopilación prioritaria.",
+  "perMonth": "/mes",
+  "authLoginTitle": "Abro mi edición",
+  "authRegisterTitle": "Creo mi cuenta",
+  "authForgotTitle": "Recupero mi contraseña",
+  "authResetTitle": "Defino una nueva contraseña",
+  "name": "Mi nombre",
+  "email": "Mi correo",
+  "password": "Mi contraseña",
+  "newPassword": "Mi nueva contraseña",
+  "currentPassword": "Mi contraseña actual",
+  "login": "Entrar",
+  "register": "Crear mi cuenta",
+  "forgot": "Olvidé mi contraseña",
+  "sendReset": "Enviar mi enlace de recuperación",
+  "resetDone": "Mi contraseña está definida. Entro ahora.",
+  "forgotSent": "Si mi correo tiene cuenta, mi enlace de recuperación va en camino.",
+  "back": "Volver",
+  "navEdition": "Edición",
+  "navSources": "Fuentes",
+  "navSaved": "Guardados",
+  "navTopics": "Temas",
+  "navAccount": "Cuenta",
+  "editionTitle": "Mi edición del día",
+  "editionLead": "Titular principal",
+  "unreadCount": "{count} sin leer",
+  "@unreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sourcesCount": "{count} fuentes",
+  "@sourcesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "collectNow": "Recopilar ahora",
+  "collecting": "Recopilando mis fuentes…",
+  "collectedNew": "{count} notas nuevas en mi edición",
+  "@collectedNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editionEmptyTitle": "Mi edición está vacía",
+  "editionEmptyBody": "Registro mi primera fuente y Verla recopila mi primera edición.",
+  "addSource": "Agregar fuente",
+  "offlineBanner": "Estoy sin conexión — muestro mi edición guardada",
+  "read": "Leída",
+  "unread": "Sin leer",
+  "favorite": "Favorito",
+  "unfavorite": "Quitar favorito",
+  "saveOffline": "Guardar sin conexión",
+  "savedOffline": "Guardada sin conexión",
+  "openOriginal": "Leer en la fuente",
+  "summarize": "Resumir para mí",
+  "summaryTitle": "Mi resumen",
+  "summarySource": "Resumen del texto recopilado de {source}",
+  "@summarySource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryUnavailable": "Los resúmenes aún no están configurados en este servidor. Igual leo la nota completa en la fuente.",
+  "markRead": "Marcar como leída",
+  "markUnread": "Marcar como no leída",
+  "sourcesTitle": "Mis fuentes",
+  "sourcesSub": "Los feeds que elegí alimentan mi edición. Valido antes de guardar.",
+  "feedUrl": "Dirección del feed (RSS o Atom)",
+  "sourceName": "Nombre de la fuente",
+  "sourceTopic": "Tema",
+  "validate": "Validar mi feed",
+  "feedValid": "Feed comprobado: {count} notas, la última es «{title}».",
+  "@feedValid": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedInvalid": "No pude leer este feed. Reviso la dirección e intento de nuevo.",
+  "saveSource": "Guardar mi fuente",
+  "suggested": "Fuentes que agrego en un toque",
+  "lastCollect": "Última recopilación",
+  "neverCollected": "Aún no recopilada",
+  "articlesInSource": "{count} notas",
+  "@articlesInSource": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editSource": "Editar",
+  "deleteSource": "Quitar fuente",
+  "deleteSourceConfirm": "Quito esta fuente y sus notas de mi edición.",
+  "cancel": "Cancelar",
+  "confirm": "Confirmar",
+  "logo": "Logo de la fuente",
+  "changePhoto": "Cambiar foto",
+  "removePhoto": "Quitar foto",
+  "savedTitle": "Lo que guardé",
+  "savedFavorites": "Mis favoritos",
+  "savedOfflineTab": "Mi lectura sin conexión",
+  "savedEmpty": "Nada aquí aún. Marco una nota como favorita o la guardo sin conexión.",
+  "topicsTitle": "Temas que sigo",
+  "topicsSub": "Mi titular principal viene primero de los temas que sigo.",
+  "following": "Siguiendo",
+  "follow": "Seguir",
+  "topicsEmpty": "Mis temas aparecen cuando mis fuentes tienen temas.",
+  "accountTitle": "Mi cuenta",
+  "profile": "Mi perfil",
+  "avatar": "Mi foto",
+  "language": "Mi idioma",
+  "save": "Guardar",
+  "saved": "Guardado.",
+  "digestTitle": "Mi resumen por correo",
+  "digestBody": "Recibo mis notas sin leer por correo a la hora que elija (UTC).",
+  "digestOn": "Enviar mi resumen",
+  "digestHour": "A esta hora",
+  "digestSendNow": "Enviar mi resumen ahora",
+  "digestSent": "Mi resumen va en camino con {count} notas.",
+  "@digestSent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "smtpUnavailable": "El correo aún no está configurado en este servidor, así que mi resumen no puede enviarse.",
+  "changePassword": "Cambiar mi contraseña",
+  "passwordChanged": "Mi contraseña fue cambiada.",
+  "signOut": "Salir",
+  "deleteAccount": "Eliminar mi cuenta",
+  "deleteAccountConfirm": "Elimino mi cuenta, mis fuentes y mis notas guardadas. No se puede deshacer.",
+  "billingTitle": "Mi plan y pagos",
+  "currentPlan": "Mi plan actual",
+  "payWith": "Pago con",
+  "installments": "Cuotas",
+  "installmentsValue": "{count}x",
+  "@installmentsValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payPartNow": "Pago una parte ahora",
+  "amountNow": "Monto que pago ahora (R$)",
+  "checkout": "Empezar mi pago",
+  "openCheckout": "Abrir mi checkout",
+  "pixCopy": "Mi Pix copia y pega",
+  "copy": "Copiar",
+  "copied": "Copiado.",
+  "providerUnavailable": "Este medio de pago aún no está configurado en este servidor. Elijo otro.",
+  "paymentsHistory": "Mis pagos",
+  "paymentPending": "Pendiente",
+  "paymentPartial": "Pagado en parte",
+  "paymentPaid": "Pagado",
+  "remaining": "Restante",
+  "payRemainder": "Pagar el resto con Pix",
+  "noPayments": "Aún no tengo pagos.",
+  "searchStories": "Buscar en mis notas",
+  "errorGeneric": "Algo falló. Intento de nuevo.",
+  "errorCredentials": "Mi correo o mi contraseña no coincide.",
+  "errorEmailInUse": "Este correo ya tiene cuenta. Entro en lugar de registrarme.",
+  "errorShortPassword": "Mi contraseña necesita al menos 8 caracteres.",
+  "errorInvalidData": "Reviso los campos e intento de nuevo.",
+  "loading": "Cargando…",
+  "retry": "Intentar de nuevo",
+  "editionNumber": "Edición",
+  "byAuthor": "por {author}",
+  "@byAuthor": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  }
+}
