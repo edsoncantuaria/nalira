@@ -12,8 +12,8 @@ Rules I follow in this repo:
 
 - No file over 500 lines, no `any`, no TODO, no `console.log` in server
   source, no native browser/OS controls in the app.
-- Interface copy is first person in English, Português and Español, with
-  the same ARB keys in the three files.
+- Interface copy is neutral, with no first person, in English, Português
+  and Español, with the same ARB keys in the three files.
 - Providers (OpenRouter, SMTP, Mercado Pago, Stripe, Pix) are configured
   by environment only; doubles live in tests, never as a default.
 - Screenshots in `capturas/` are regenerated with `npm run screenshots`
