@@ -6,8 +6,8 @@ import 'package:image_picker/image_picker.dart';
 import '../l10n/app_localizations.dart';
 import 'theme.dart';
 
-/// A plain section rule with an optional label: one hairline, a short
-/// accent bar and uppercase secondary text. No seal, no tile.
+/// The edition rule: a thick mustard filete over a thin hairline, with an
+/// optional uppercase marker below. No seal, no tile.
 class EditionRule extends StatelessWidget {
   const EditionRule({super.key, this.marker});
 
@@ -18,6 +18,7 @@ class EditionRule extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Container(height: 3, width: 56, color: VerlaColors.acento),
         Container(height: 1, color: VerlaColors.linha),
         if (marker != null) ...[
           const SizedBox(height: 10),
