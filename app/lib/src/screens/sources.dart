@@ -19,6 +19,9 @@ class SourcesScreen extends StatefulWidget {
 }
 
 class _SourcesScreenState extends State<SourcesScreen> {
+  bool _showSuggested = false;
+  final _selectedSuggested = <String>{};
+
   @override
   void initState() {
     super.initState();
@@ -31,16 +34,26 @@ class _SourcesScreenState extends State<SourcesScreen> {
     });
   }
 
-  Future<void> _addSuggested(SuggestedSource suggested) async {
+  Future<void> _addSelected() async {
+    final l10n = AppLocalizations.of(context);
+    final selected = widget.state.suggested
+        .where((s) => _selectedSuggested.contains(s.feedUrl))
+        .toList();
+    if (selected.isEmpty) return;
     try {
-      await widget.state.api.post('/api/sources', {
-        'feedUrl': suggested.feedUrl,
-        'name': suggested.name,
-        'topic': suggested.topic,
-      });
+      for (final suggested in selected) {
+        await widget.state.api.post('/api/sources', {
+          'feedUrl': suggested.feedUrl,
+          'name': suggested.name,
+          'topic': suggested.topic,
+        });
+      }
       await widget.state.loadSources();
       await widget.state.loadEdition();
-      if (mounted) showToast(context, AppLocalizations.of(context).saved);
+      if (mounted) {
+        setState(() => _selectedSuggested.clear());
+        showToast(context, l10n.saved);
+      }
     } on Exception catch (error) {
       if (mounted) showToast(context, errorMessage(context, error), error: true);
     }
@@ -53,6 +66,9 @@ class _SourcesScreenState extends State<SourcesScreen> {
       listenable: widget.state,
       builder: (context, _) {
         final added = widget.state.sources.map((s) => s.feedUrl).toSet();
+        final available = widget.state.suggested
+            .where((s) => !added.contains(s.feedUrl))
+            .toList();
         return Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 880),
@@ -76,12 +92,7 @@ class _SourcesScreenState extends State<SourcesScreen> {
                       ),
                     ),
                     FilledButton.icon(
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) =>
-                              SourceFormScreen(state: widget.state),
-                        ),
-                      ),
+                      onPressed: () => showSourceForm(context, widget.state),
                       icon: const Icon(Icons.add, size: 17),
                       label: Text(l10n.addSource),
                     ),
@@ -93,51 +104,110 @@ class _SourcesScreenState extends State<SourcesScreen> {
                 const SizedBox(height: 10),
                 if (widget.state.sources.isEmpty)
                   EmptyState(
-                    title: l10n.editionEmptyTitle,
-                    body: l10n.editionEmptyBody,
+                    title: l10n.sourcesEmptyTitle,
+                    body: l10n.sourcesEmptyBody,
+                    actionLabel: l10n.addSource,
+                    onAction: () => showSourceForm(context, widget.state),
                   )
                 else
                   for (final source in widget.state.sources)
                     _SourceRow(state: widget.state, source: source),
-                const SizedBox(height: 26),
-                MarkerTab(label: l10n.suggested, icon: Icons.rss_feed),
-                const SizedBox(height: 6),
-                for (final suggested in widget.state.suggested)
-                  if (!added.contains(suggested.feedUrl))
-                    Container(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      decoration: const BoxDecoration(
-                        border: Border(
-                            bottom: BorderSide(color: VerlaColors.linha)),
-                      ),
-                      child: Row(
-                        children: [
-                          PhotoAvatar(
-                              photo: '', name: suggested.name, size: 34),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(suggested.name,
-                                    style: const TextStyle(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600)),
-                                Text(
-                                  '${suggested.topic} · ${suggested.feedUrl}',
-                                  overflow: TextOverflow.ellipsis,
-                                  style: Theme.of(context).textTheme.bodySmall,
+                if (available.isNotEmpty) ...[
+                  const SizedBox(height: 26),
+                  InkWell(
+                    onTap: () => setState(
+                        () => _showSuggested = !_showSuggested),
+                    child: Row(
+                      children: [
+                        MarkerTab(label: l10n.suggested, icon: Icons.rss_feed),
+                        const Spacer(),
+                        Text(l10n.sourcesCount(available.length),
+                            style: Theme.of(context).textTheme.bodySmall),
+                        const SizedBox(width: 6),
+                        Icon(
+                          _showSuggested
+                              ? Icons.expand_less
+                              : Icons.expand_more,
+                          size: 18,
+                          color: VerlaColors.tintaSecundaria,
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (_showSuggested) ...[
+                    const SizedBox(height: 6),
+                    for (final suggested in available)
+                      InkWell(
+                        onTap: () => setState(() {
+                          if (_selectedSuggested
+                              .contains(suggested.feedUrl)) {
+                            _selectedSuggested.remove(suggested.feedUrl);
+                          } else {
+                            _selectedSuggested.add(suggested.feedUrl);
+                          }
+                        }),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          decoration: const BoxDecoration(
+                            border: Border(
+                                bottom:
+                                    BorderSide(color: VerlaColors.linha)),
+                          ),
+                          child: Row(
+                            children: [
+                              Checkbox(
+                                value: _selectedSuggested
+                                    .contains(suggested.feedUrl),
+                                activeColor: VerlaColors.acento,
+                                onChanged: (_) => setState(() {
+                                  if (_selectedSuggested
+                                      .contains(suggested.feedUrl)) {
+                                    _selectedSuggested
+                                        .remove(suggested.feedUrl);
+                                  } else {
+                                    _selectedSuggested
+                                        .add(suggested.feedUrl);
+                                  }
+                                }),
+                              ),
+                              PhotoAvatar(
+                                  photo: '', name: suggested.name, size: 34),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.start,
+                                  children: [
+                                    Text(suggested.name,
+                                        style: const TextStyle(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w600)),
+                                    Text(
+                                      '${suggested.topic} · ${suggested.feedUrl}',
+                                      overflow: TextOverflow.ellipsis,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall,
+                                    ),
+                                  ],
                                 ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
-                          OutlinedButton(
-                            onPressed: () => _addSuggested(suggested),
-                            child: Text(l10n.addSource),
-                          ),
-                        ],
+                        ),
+                      ),
+                    const SizedBox(height: 14),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton(
+                        onPressed: _selectedSuggested.isEmpty
+                            ? null
+                            : _addSelected,
+                        child: Text(l10n.addSelected),
                       ),
                     ),
+                  ],
+                ],
               ],
             ),
           ),
@@ -152,6 +222,45 @@ class _SourceRow extends StatelessWidget {
 
   final AppState state;
   final Source source;
+
+  Future<void> _collect(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
+    try {
+      final res =
+          await state.api.post('/api/sources/${source.id}/collect');
+      await state.loadSources();
+      await state.loadEdition();
+      if (context.mounted) {
+        showToast(
+            context, l10n.collectedNew((res['inserted'] as num).toInt()));
+      }
+    } on Exception catch (error) {
+      if (context.mounted) {
+        showToast(context, errorMessage(context, error), error: true);
+      }
+    }
+  }
+
+  Future<void> _delete(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await confirmModal(
+      context,
+      title: l10n.deleteSource,
+      body: l10n.deleteSourceConfirm,
+      confirmLabel: l10n.deleteSource,
+      destructive: true,
+    );
+    if (!confirmed) return;
+    try {
+      await state.api.delete('/api/sources/${source.id}');
+      await state.loadSources();
+      await state.loadEdition();
+    } on Exception catch (error) {
+      if (context.mounted) {
+        showToast(context, errorMessage(context, error), error: true);
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -212,60 +321,27 @@ class _SourceRow extends StatelessWidget {
               ],
             ),
           ),
-          IconButton(
-            tooltip: l10n.collectNow,
-            icon: const Icon(Icons.sync, size: 19),
-            onPressed: () async {
-              try {
-                final res =
-                    await state.api.post('/api/sources/${source.id}/collect');
-                await state.loadSources();
-                await state.loadEdition();
+          PopupMenuButton<String>(
+            tooltip: l10n.moreActions,
+            icon: const Icon(Icons.more_vert, size: 19),
+            onSelected: (value) async {
+              if (value == 'collect') {
+                await _collect(context);
+              } else if (value == 'edit') {
                 if (context.mounted) {
-                  showToast(context,
-                      l10n.collectedNew((res['inserted'] as num).toInt()));
+                  await showSourceForm(context, state, source: source);
                 }
-              } on Exception catch (error) {
-                if (context.mounted) {
-                  showToast(context, errorMessage(context, error),
-                      error: true);
-                }
+              } else if (value == 'delete') {
+                await _delete(context);
               }
             },
-          ),
-          IconButton(
-            tooltip: l10n.editSource,
-            icon: const Icon(Icons.edit_outlined, size: 19),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) =>
-                    SourceFormScreen(state: state, source: source),
-              ),
-            ),
-          ),
-          IconButton(
-            tooltip: l10n.deleteSource,
-            icon: const Icon(Icons.delete_outline, size: 19),
-            onPressed: () async {
-              final confirmed = await confirmModal(
-                context,
-                title: l10n.deleteSource,
-                body: l10n.deleteSourceConfirm,
-                confirmLabel: l10n.deleteSource,
-                destructive: true,
-              );
-              if (!confirmed) return;
-              try {
-                await state.api.delete('/api/sources/${source.id}');
-                await state.loadSources();
-                await state.loadEdition();
-              } on Exception catch (error) {
-                if (context.mounted) {
-                  showToast(context, errorMessage(context, error),
-                      error: true);
-                }
-              }
-            },
+            itemBuilder: (context) => [
+              PopupMenuItem(
+                  value: 'collect', child: Text(l10n.collectNow)),
+              PopupMenuItem(value: 'edit', child: Text(l10n.editSource)),
+              PopupMenuItem(
+                  value: 'delete', child: Text(l10n.deleteSource)),
+            ],
           ),
         ],
       ),
@@ -273,21 +349,41 @@ class _SourceRow extends StatelessWidget {
   }
 }
 
-class SourceFormScreen extends StatefulWidget {
-  const SourceFormScreen({super.key, required this.state, this.source});
+/// Add or edit a source in a modal, reusing the confirmation modal style.
+/// Feed validation stays inside the modal.
+Future<void> showSourceForm(BuildContext context, AppState state,
+    {Source? source}) {
+  return showDialog<void>(
+    context: context,
+    barrierColor: VerlaColors.tinta.withValues(alpha: 0.45),
+    builder: (context) => Dialog(
+      backgroundColor: VerlaColors.superficie,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 560),
+        child: _SourceForm(state: state, source: source),
+      ),
+    ),
+  );
+}
+
+class _SourceForm extends StatefulWidget {
+  const _SourceForm({required this.state, this.source});
 
   final AppState state;
   final Source? source;
 
   @override
-  State<SourceFormScreen> createState() => _SourceFormScreenState();
+  State<_SourceForm> createState() => _SourceFormState();
 }
 
-class _SourceFormScreenState extends State<SourceFormScreen> {
+class _SourceFormState extends State<_SourceForm> {
   late final _feedUrl =
       TextEditingController(text: widget.source?.feedUrl ?? '');
   late final _name = TextEditingController(text: widget.source?.name ?? '');
-  late final _topic = TextEditingController(text: widget.source?.topic ?? '');
+  final _topicDisplay = TextEditingController();
+  final _newTopic = TextEditingController();
+  bool _topicIsNew = false;
   late String _logo = widget.source?.logo ?? '';
   String? _validation;
   bool _valid = false;
@@ -295,12 +391,62 @@ class _SourceFormScreenState extends State<SourceFormScreen> {
 
   bool get _editing => widget.source != null;
 
+  List<String> get _existingTopics {
+    final topics = <String>{
+      for (final s in widget.state.sources) s.topic,
+      for (final s in widget.state.suggested) s.topic,
+    }..removeWhere((t) => t.isEmpty);
+    final sorted = topics.toList()..sort();
+    return sorted;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    final topic = widget.source?.topic ?? '';
+    if (topic.isNotEmpty && !_existingTopics.contains(topic)) {
+      _topicIsNew = true;
+      _newTopic.text = topic;
+    } else {
+      _topicDisplay.text = topic;
+    }
+  }
+
   @override
   void dispose() {
     _feedUrl.dispose();
     _name.dispose();
-    _topic.dispose();
+    _topicDisplay.dispose();
+    _newTopic.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickTopic() async {
+    final l10n = AppLocalizations.of(context);
+    final picked = await pickOption<String>(
+      context,
+      title: l10n.sourceTopic,
+      options: [
+        for (final topic in _existingTopics)
+          (value: topic, label: topic, icon: null),
+        (value: '__new__', label: l10n.newTopic, icon: Icons.add),
+      ],
+      current: _topicIsNew
+          ? '__new__'
+          : (_topicDisplay.text.isEmpty ? null : _topicDisplay.text),
+    );
+    if (picked == null) return;
+    if (picked == '__new__') {
+      setState(() {
+        _topicIsNew = true;
+        _newTopic.text = '';
+      });
+    } else {
+      setState(() {
+        _topicIsNew = false;
+        _topicDisplay.text = picked;
+      });
+    }
   }
 
   Future<void> _validate() async {
@@ -333,19 +479,21 @@ class _SourceFormScreenState extends State<SourceFormScreen> {
 
   Future<void> _save() async {
     final l10n = AppLocalizations.of(context);
+    final topic =
+        _topicIsNew ? _newTopic.text.trim() : _topicDisplay.text.trim();
     setState(() => _busy = true);
     try {
       if (_editing) {
         await widget.state.api.patch('/api/sources/${widget.source!.id}', {
           'name': _name.text.trim(),
-          'topic': _topic.text.trim(),
+          'topic': topic,
           'logo': _logo,
         });
       } else {
         await widget.state.api.post('/api/sources', {
           'feedUrl': _feedUrl.text.trim(),
           'name': _name.text.trim(),
-          'topic': _topic.text.trim(),
+          'topic': topic,
           if (_logo.startsWith('data:')) 'logo': _logo,
         });
       }
@@ -365,81 +513,97 @@ class _SourceFormScreenState extends State<SourceFormScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: VerlaColors.superficie,
-        surfaceTintColor: Colors.transparent,
-        title: Text(_editing ? l10n.editSource : l10n.addSource,
-            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
-      ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 620),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const EditionRule(),
-                    const SizedBox(height: 20),
-                    VerlaField(
-                      controller: _feedUrl, label: l10n.feedUrl,
-                      keyboardType: TextInputType.url,
-                    ),
-                    const SizedBox(height: 12),
-                    if (!_editing)
-                      OutlinedButton.icon(
-                        onPressed: _busy ? null : _validate,
-                        icon: const Icon(Icons.fact_check_outlined, size: 17),
-                        label: Text(l10n.validate),
-                      ),
-                    if (_validation != null) ...[
-                      const SizedBox(height: 12),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(
-                            _valid
-                                ? Icons.check_circle_outline
-                                : Icons.error_outline,
-                            size: 18,
-                            color: _valid ? VerlaColors.ok : VerlaColors.erro,
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(_validation!,
-                                style: const TextStyle(
-                                    fontSize: 13.5, height: 1.45)),
-                          ),
-                        ],
-                      ),
-                    ],
-                    const SizedBox(height: 18),
-                    VerlaField(controller: _name, label: l10n.sourceName),
-                    const SizedBox(height: 14),
-                    VerlaField(controller: _topic, label: l10n.sourceTopic),
-                    const SizedBox(height: 18),
-                    PhotoField(
-                      photo: _logo,
-                      name: _name.text.isEmpty ? 'V' : _name.text,
-                      label: l10n.logo,
-                      onChanged: (value) => setState(() => _logo = value),
-                    ),
-                    const SizedBox(height: 24),
-                    SizedBox(
-                      width: double.infinity,
-                      child: FilledButton(
-                        onPressed: _busy ? null : _save,
-                        child: Text(_busy ? l10n.loading : l10n.saveSource),
-                      ),
-                    ),
-                  ],
+    return SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 18, 24, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    _editing ? l10n.editSource : l10n.addSource,
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
                 ),
+                IconButton(
+                  tooltip: l10n.cancel,
+                  icon: const Icon(Icons.close, size: 20),
+                  onPressed: () => Navigator.of(context).pop(),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            const EditionRule(),
+            const SizedBox(height: 20),
+            VerlaField(
+              controller: _feedUrl, label: l10n.feedUrl,
+              keyboardType: TextInputType.url,
+            ),
+            const SizedBox(height: 12),
+            if (!_editing)
+              OutlinedButton.icon(
+                onPressed: _busy ? null : _validate,
+                icon: const Icon(Icons.fact_check_outlined, size: 17),
+                label: Text(l10n.validate),
+              ),
+            if (_validation != null) ...[
+              const SizedBox(height: 12),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    _valid
+                        ? Icons.check_circle_outline
+                        : Icons.error_outline,
+                    size: 18,
+                    color: _valid ? VerlaColors.ok : VerlaColors.erro,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(_validation!,
+                        style: const TextStyle(
+                            fontSize: 13.5, height: 1.45)),
+                  ),
+                ],
+              ),
+            ],
+            const SizedBox(height: 18),
+            VerlaField(controller: _name, label: l10n.sourceName),
+            const SizedBox(height: 14),
+            TextField(
+              controller: _topicDisplay,
+              readOnly: true,
+              onTap: _pickTopic,
+              style: const TextStyle(fontSize: 14, color: VerlaColors.tinta),
+              decoration: InputDecoration(
+                labelText: l10n.sourceTopic,
+                hintText: l10n.chooseTopic,
+                suffixIcon: const Icon(Icons.arrow_drop_down),
               ),
             ),
-          ),
+            if (_topicIsNew) ...[
+              const SizedBox(height: 14),
+              VerlaField(controller: _newTopic, label: l10n.newTopic),
+            ],
+            const SizedBox(height: 18),
+            PhotoField(
+              photo: _logo,
+              name: _name.text.isEmpty ? 'V' : _name.text,
+              label: l10n.logo,
+              onChanged: (value) => setState(() => _logo = value),
+            ),
+            const SizedBox(height: 24),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: _busy ? null : _save,
+                child: Text(_busy ? l10n.loading : l10n.saveSource),
+              ),
+            ),
+          ],
         ),
       ),
     );
