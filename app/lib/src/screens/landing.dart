@@ -8,7 +8,8 @@ import '../widgets.dart';
 import 'auth.dart';
 
 /// Landing on the toasted-mustard field: cream headline under the
-/// edition rule, promises and plans as cream sheets.
+/// edition rule, promises as a newspaper sheet in two columns split by
+/// a vertical rule, plans as cream sheets.
 class LandingScreen extends StatelessWidget {
   const LandingScreen({super.key, required this.state});
 
@@ -126,20 +127,13 @@ class LandingScreen extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 54),
-                    _Promise(
-                      number: '01',
-                      title: l10n.landingRule1Title,
-                      body: l10n.landingRule1Body,
-                    ),
-                    _Promise(
-                      number: '02',
-                      title: l10n.landingRule2Title,
-                      body: l10n.landingRule2Body,
-                    ),
-                    _Promise(
-                      number: '03',
-                      title: l10n.landingRule3Title,
-                      body: l10n.landingRule3Body,
+                    _EditionSheet(
+                      wide: wide,
+                      stories: [
+                        ('01', l10n.landingRule1Title, l10n.landingRule1Body),
+                        ('02', l10n.landingRule2Title, l10n.landingRule2Body),
+                        ('03', l10n.landingRule3Title, l10n.landingRule3Body),
+                      ],
                     ),
                     const SizedBox(height: 44),
                     EditionRule(marker: l10n.landingPlans, onField: true),
@@ -214,66 +208,105 @@ class _LanguagePicker extends StatelessWidget {
   }
 }
 
-class _Promise extends StatelessWidget {
-  const _Promise({required this.number, required this.title, required this.body});
+/// The promises as one newspaper sheet: two headline columns split by a
+/// vertical rule on wide screens, a single ruled column on the phone.
+/// No stacked cards.
+class _EditionSheet extends StatelessWidget {
+  const _EditionSheet({required this.wide, required this.stories});
 
-  final String number;
-  final String title;
-  final String body;
+  final bool wide;
+  final List<(String, String, String)> stories;
 
   @override
   Widget build(BuildContext context) {
+    const rule = Color(0xFFD8C9A3);
+    Widget story((String, String, String) item, {bool lead = false}) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            item.$1,
+            style: tabular.copyWith(
+              color: VerlaColors.acento,
+              fontWeight: FontWeight.w800,
+              fontSize: 13,
+              letterSpacing: 1.2,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            item.$2,
+            style: TextStyle(
+              color: VerlaColors.campoProfundo,
+              fontSize: lead ? 26 : 19,
+              height: 1.15,
+              fontWeight: FontWeight.w700,
+              letterSpacing: -0.3,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            item.$3,
+            style: const TextStyle(
+              color: VerlaColors.tintaSecundaria, fontSize: 13, height: 1.55,
+            ),
+          ),
+        ],
+      );
+    }
+
     return Container(
-      margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.fromLTRB(22, 20, 22, 20),
+      padding: EdgeInsets.fromLTRB(wide ? 34 : 24, 30, wide ? 34 : 24, 30),
       decoration: BoxDecoration(
         color: VerlaColors.creme,
         borderRadius: BorderRadius.circular(8),
         border: const Border(
-          left: BorderSide(color: VerlaColors.mostardaViva, width: 6),
+          top: BorderSide(color: VerlaColors.mostardaViva, width: 6),
         ),
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 28,
-            child: Text(
-              number,
-              style: tabular.copyWith(
-                color: VerlaColors.acento,
-                fontWeight: FontWeight.w800,
-                fontSize: 15,
-              ),
-            ),
-          ),
-          const SizedBox(width: 18),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    color: VerlaColors.campoProfundo, fontSize: 19,
-                    fontWeight: FontWeight.w600,
+      child: wide
+          ? IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: story(stories[0], lead: true)),
+                  Container(
+                    width: 1,
+                    margin: const EdgeInsets.symmetric(horizontal: 32),
+                    color: rule,
                   ),
-                ),
-                const SizedBox(height: 6),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 640),
-                  child: Text(
-                    body,
-                    style: const TextStyle(
-                      color: VerlaColors.tintaSecundaria, fontSize: 13, height: 1.5,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        story(stories[1]),
+                        const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 22),
+                          child: Divider(height: 1, color: rule),
+                        ),
+                        story(stories[2]),
+                      ],
                     ),
                   ),
+                ],
+              ),
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                story(stories[0], lead: true),
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 22),
+                  child: Divider(height: 1, color: rule),
                 ),
+                story(stories[1]),
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 22),
+                  child: Divider(height: 1, color: rule),
+                ),
+                story(stories[2]),
               ],
             ),
-          ),
-        ],
-      ),
     );
   }
 }

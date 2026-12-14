@@ -20,8 +20,8 @@
   "fontes": [
     "Inter"
   ],
-  "forma": "manchete com régua de edição (filete grosso sobre filete fino) e marcador de edição, raio 6-8 sem pílula",
-  "navegacao": "trilho estreito neutro no web largo que vira barra inferior padrão no celular, tela principal é edição do dia em lista estruturada",
+  "forma": "manchete com régua de edição (filete grosso sobre filete fino), marcador de edição e colunas de jornal com filetes verticais, raio 6-8 sem pílula",
+  "navegacao": "trilho estreito neutro no web largo que vira barra inferior padrão no celular, tela principal é edição do dia em 2 colunas de manchetes com filetes verticais",
   "anti_padrao": [
     "hero em 2 colunas",
     "grade de cards iguais",
@@ -31,5 +31,5 @@
     "trio clonado"
   ],
   "campo": "mostarda-torrada profunda matiz 55 na landing e app neutro cinza/tinta denso com mostarda só em acento fino",
-  "layout": "Forma: manchete com régua de edição e marcador, raio 6-8 sem pílula; Navegação: trilho estreito neutro no web que vira barra inferior no celular, tela principal é edição do dia em lista estruturada por tópico; Anti-padrão: hero em 2 colunas, grade de cards iguais, sidebar padrão, pastel dominante, jornal genérico igual ao Kronel, trio clonado; Campo: mostarda-torrada profunda matiz 55 na landing e app neutro cinza/tinta denso com mostarda só em acento fino; leitor de notícias personalizado em Flutter (Android e web) com backend Hono e node:sqlite, fontes RSS/Atom validadas e coletadas com deduplicação, tópicos, favoritos, leitura offline, resumo OpenRouter só do texto coletado com link da fonte, digest por e-mail SMTP, foto de avatar e logo de fonte, cobrança Mercado Pago/Stripe/Pix 1-12x com parcial e webhook assinado; animação-assinatura: o marcador de edição assenta sob a régua ao abrir a edição, reduced-motion troca direto"
+  "layout": "Forma: manchete com régua de edição, marcador e colunas de jornal com filetes verticais, raio 6-8 sem pílula; Navegação: trilho estreito neutro no web que vira barra inferior no celular, tela principal é edição do dia em 2 colunas de manchetes com filetes verticais por tópico; Anti-padrão: hero em 2 colunas, grade de cards iguais, sidebar padrão, pastel dominante, jornal genérico igual ao Kronel, trio clonado; Campo: mostarda-torrada profunda matiz 55 na landing e app neutro cinza/tinta denso com mostarda só em acento fino; leitor de notícias personalizado em Flutter (Android e web) com backend Hono e node:sqlite, fontes RSS/Atom validadas e coletadas com deduplicação, tópicos, favoritos, leitura offline, resumo OpenRouter só do texto coletado com link da fonte, digest por e-mail SMTP, foto de avatar e logo de fonte, cobrança Mercado Pago/Stripe/Pix 1-12x com parcial e webhook assinado; animação-assinatura: o marcador de edição assenta sob a régua ao abrir a edição, reduced-motion troca direto"
 }

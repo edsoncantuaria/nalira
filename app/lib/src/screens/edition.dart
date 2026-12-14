@@ -9,8 +9,9 @@ import '../article_widgets.dart';
 import '../widgets.dart';
 import 'reader.dart';
 
-/// My edition of the day: a dense structured list under the edition rule —
-/// lead headline first, then sections by topic. No card grid.
+/// Edition of the day as a newspaper page under the edition rule: lead
+/// headline across the top, then each topic section in two headline
+/// columns split by a vertical rule (one column on the phone).
 class EditionScreen extends StatefulWidget {
   const EditionScreen({super.key, required this.state});
 
@@ -188,12 +189,11 @@ class _EditionScreenState extends State<EditionScreen> {
                       const SizedBox(height: 22),
                       MarkerTab(label: section.topic, icon: Icons.topic_outlined),
                       const SizedBox(height: 4),
-                      for (final article in section.articles.where(_matches))
-                        ArticleRow(
-                          article: article,
-                          onTap: () => _open(article),
-                          onFavorite: () => _toggleFavorite(article),
-                        ),
+                      _ArticleColumns(
+                        articles: section.articles.where(_matches).toList(),
+                        onTap: _open,
+                        onFavorite: _toggleFavorite,
+                      ),
                     ],
                   ],
                 ],
@@ -320,6 +320,57 @@ class _LeadStory extends StatelessWidget {
                 ),
         ),
       ),
+    );
+  }
+}
+
+/// Headlines in two newspaper columns with a vertical rule between them
+/// on wide screens; a single ruled column on the phone. Reading order
+/// stays left-to-right, row by row.
+class _ArticleColumns extends StatelessWidget {
+  const _ArticleColumns({
+    required this.articles,
+    required this.onTap,
+    required this.onFavorite,
+  });
+
+  final List<Article> articles;
+  final ValueChanged<Article> onTap;
+  final ValueChanged<Article> onFavorite;
+
+  @override
+  Widget build(BuildContext context) {
+    final wide = MediaQuery.sizeOf(context).width >= 700;
+    Widget row(Article article) => ArticleRow(
+          article: article,
+          onTap: () => onTap(article),
+          onFavorite: () => onFavorite(article),
+        );
+    if (!wide) {
+      return Column(children: [for (final article in articles) row(article)]);
+    }
+    return Column(
+      children: [
+        for (var i = 0; i < articles.length; i += 2)
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: row(articles[i])),
+                Container(
+                  width: 1,
+                  margin: const EdgeInsets.symmetric(horizontal: 22),
+                  color: VerlaColors.linha,
+                ),
+                Expanded(
+                  child: i + 1 < articles.length
+                      ? row(articles[i + 1])
+                      : const SizedBox.shrink(),
+                ),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }
