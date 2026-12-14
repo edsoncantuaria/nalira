@@ -7,8 +7,8 @@ import '../theme.dart';
 import '../widgets.dart';
 import 'auth.dart';
 
-/// Neutral landing: my headline, three ruled promises and my plans as
-/// plain list rows. No card grid, no saturated field.
+/// Landing on the toasted-mustard field: cream headline under the
+/// edition rule, promises and plans as cream sheets.
 class LandingScreen extends StatelessWidget {
   const LandingScreen({super.key, required this.state});
 
@@ -27,7 +27,7 @@ class LandingScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final wide = MediaQuery.sizeOf(context).width >= 900;
     return Scaffold(
-      backgroundColor: VerlaColors.superficie,
+      backgroundColor: VerlaColors.campo,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Center(
@@ -46,12 +46,12 @@ class LandingScreen extends StatelessWidget {
                           width: 24, height: 24,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            color: VerlaColors.tinta,
+                            color: VerlaColors.mostardaViva,
                             borderRadius: BorderRadius.circular(5),
                           ),
                           child: const Text('Ve',
                               style: TextStyle(
-                                color: Colors.white, fontSize: 11,
+                                color: VerlaColors.campoProfundo, fontSize: 11,
                                 fontWeight: FontWeight.w600,
                               )),
                         ),
@@ -59,8 +59,8 @@ class LandingScreen extends StatelessWidget {
                         const Text(
                           'Verla',
                           style: TextStyle(
-                            color: VerlaColors.tinta,
-                            fontSize: 15,
+                            color: VerlaColors.creme,
+                            fontSize: 17,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -69,17 +69,18 @@ class LandingScreen extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 26),
-                    EditionRule(marker: l10n.landingKicker),
+                    EditionRule(marker: l10n.landingKicker, onField: true),
                     const SizedBox(height: 30),
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 820),
                       child: Text(
                         l10n.landingHeadline,
                         style: TextStyle(
-                          color: VerlaColors.tinta,
-                          fontSize: wide ? 36 : 28,
-                          height: 1.15,
-                          fontWeight: FontWeight.w600,
+                          color: VerlaColors.creme,
+                          fontSize: wide ? 64 : 42,
+                          height: 1.02,
+                          letterSpacing: -1.2,
+                          fontWeight: FontWeight.w800,
                         ),
                       ),
                     ),
@@ -89,8 +90,8 @@ class LandingScreen extends StatelessWidget {
                       child: Text(
                         l10n.landingSub,
                         style: const TextStyle(
-                          color: VerlaColors.tintaSecundaria,
-                          fontSize: 15,
+                          color: Color(0xFFE9DDBE),
+                          fontSize: 17,
                           height: 1.55,
                         ),
                       ),
@@ -102,7 +103,9 @@ class LandingScreen extends StatelessWidget {
                       children: [
                         FilledButton(
                           style: FilledButton.styleFrom(
-                            minimumSize: const Size(52, 44),
+                            backgroundColor: VerlaColors.mostardaViva,
+                            foregroundColor: VerlaColors.campoProfundo,
+                            minimumSize: const Size(52, 52),
                             padding:
                                 const EdgeInsets.symmetric(horizontal: 26),
                           ),
@@ -111,7 +114,9 @@ class LandingScreen extends StatelessWidget {
                         ),
                         OutlinedButton(
                           style: OutlinedButton.styleFrom(
-                            minimumSize: const Size(52, 44),
+                            foregroundColor: VerlaColors.creme,
+                            side: const BorderSide(color: VerlaColors.creme),
+                            minimumSize: const Size(52, 52),
                             padding:
                                 const EdgeInsets.symmetric(horizontal: 26),
                           ),
@@ -137,7 +142,7 @@ class LandingScreen extends StatelessWidget {
                       body: l10n.landingRule3Body,
                     ),
                     const SizedBox(height: 44),
-                    EditionRule(marker: l10n.landingPlans),
+                    EditionRule(marker: l10n.landingPlans, onField: true),
                     const SizedBox(height: 22),
                     if (wide)
                       Row(
@@ -172,12 +177,12 @@ class LandingScreen extends StatelessWidget {
                       ),
                     ],
                     const SizedBox(height: 40),
-                    const EditionRule(),
+                    const EditionRule(onField: true),
                     const SizedBox(height: 14),
                     const Text(
                       'Verla — RSS · Atom · Android · Web',
                       style: TextStyle(
-                        color: VerlaColors.tintaSecundaria, fontSize: 12,
+                        color: Color(0xFFD8C9A3), fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -204,6 +209,7 @@ class _LanguagePicker extends StatelessWidget {
       localeCode: state.localeCode,
       label: l10n.language,
       onChanged: state.setLocale,
+      onField: true,
     );
   }
 }
@@ -218,9 +224,14 @@ class _Promise extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 20),
-      decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: VerlaColors.linha)),
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.fromLTRB(22, 20, 22, 20),
+      decoration: BoxDecoration(
+        color: VerlaColors.creme,
+        borderRadius: BorderRadius.circular(8),
+        border: const Border(
+          left: BorderSide(color: VerlaColors.mostardaViva, width: 6),
+        ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -231,8 +242,8 @@ class _Promise extends StatelessWidget {
               number,
               style: tabular.copyWith(
                 color: VerlaColors.acento,
-                fontWeight: FontWeight.w600,
-                fontSize: 13,
+                fontWeight: FontWeight.w800,
+                fontSize: 15,
               ),
             ),
           ),
@@ -244,7 +255,7 @@ class _Promise extends StatelessWidget {
                 Text(
                   title,
                   style: const TextStyle(
-                    color: VerlaColors.tinta, fontSize: 16,
+                    color: VerlaColors.campoProfundo, fontSize: 19,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -285,12 +296,16 @@ class _Plan extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(0, 18, 0, 6),
+      padding: const EdgeInsets.fromLTRB(22, 20, 22, 18),
       decoration: BoxDecoration(
+        color: VerlaColors.creme,
+        borderRadius: BorderRadius.circular(8),
         border: Border(
           top: BorderSide(
-            color: highlighted ? VerlaColors.acento : VerlaColors.linha,
-            width: highlighted ? 2 : 1,
+            color: highlighted
+                ? VerlaColors.mostardaViva
+                : VerlaColors.campoProfundo,
+            width: highlighted ? 6 : 3,
           ),
         ),
       ),

@@ -12,11 +12,13 @@ class LangSwitch extends StatelessWidget {
     required this.localeCode,
     required this.label,
     required this.onChanged,
+    this.onField = false,
   });
 
   final String localeCode;
   final String label;
   final Future<void> Function(String code) onChanged;
+  final bool onField;
 
   static const _options = [
     (
@@ -55,7 +57,8 @@ class LangSwitch extends StatelessWidget {
         style: OutlinedButton.styleFrom(
           minimumSize: const Size(0, 36),
           padding: const EdgeInsets.symmetric(horizontal: 8),
-          side: const BorderSide(color: Color(0xFFC9D1D9)),
+          foregroundColor: onField ? VerlaColors.creme : VerlaColors.tinta,
+          side: BorderSide(color: onField ? VerlaColors.creme : const Color(0xFFC9D1D9)),
         ),
         onPressed: () async {
           final picked = await showModalBottomSheet<String>(
@@ -117,10 +120,10 @@ class LangSwitch extends StatelessWidget {
             const SizedBox(width: 6),
             Text(current.short),
             const SizedBox(width: 2),
-            const Icon(
+            Icon(
               Icons.expand_more,
               size: 16,
-              color: VerlaColors.tintaSecundaria,
+              color: onField ? VerlaColors.creme : VerlaColors.tintaSecundaria,
             ),
           ],
         ),

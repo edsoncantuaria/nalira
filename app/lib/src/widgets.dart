@@ -9,20 +9,21 @@ import 'theme.dart';
 /// The edition rule: a thick mustard filete over a thin hairline, with an
 /// optional uppercase marker below. No seal, no tile.
 class EditionRule extends StatelessWidget {
-  const EditionRule({super.key, this.marker});
+  const EditionRule({super.key, this.marker, this.onField = false});
 
   final String? marker;
+  final bool onField;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(height: 3, width: 56, color: VerlaColors.acento),
-        Container(height: 1, color: VerlaColors.linha),
+        Container(height: 5, width: 72, color: onField ? VerlaColors.mostardaViva : VerlaColors.acento),
+        Container(height: 1.5, color: onField ? VerlaColors.creme : VerlaColors.linha),
         if (marker != null) ...[
           const SizedBox(height: 10),
-          MarkerTab(label: marker!),
+          MarkerTab(label: marker!, onField: onField),
         ],
       ],
     );
@@ -31,17 +32,18 @@ class EditionRule extends StatelessWidget {
 
 /// The plain label that names my edition, a section or a state.
 class MarkerTab extends StatelessWidget {
-  const MarkerTab({super.key, required this.label, this.icon});
+  const MarkerTab({super.key, required this.label, this.icon, this.onField = false});
 
   final String label;
   final IconData? icon;
+  final bool onField;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(width: 2, height: 12, color: VerlaColors.acento),
+        Container(width: 3, height: 14, color: onField ? VerlaColors.mostardaViva : VerlaColors.acento),
         const SizedBox(width: 7),
         if (icon != null) ...[
           Icon(icon, size: 14, color: VerlaColors.acento),
@@ -52,11 +54,11 @@ class MarkerTab extends StatelessWidget {
             label.toUpperCase(),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
               letterSpacing: 0.8,
-              color: VerlaColors.tintaSecundaria,
+              color: onField ? VerlaColors.creme : VerlaColors.tintaSecundaria,
             ),
           ),
         ),

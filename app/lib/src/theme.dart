@@ -1,19 +1,23 @@
 import 'package:flutter/material.dart';
 
-/// Verla identity: neutral white and light gray surfaces, near-black ink
-/// and a thin mustard accent for selection, markers and focus.
+/// Verla identity: toasted-mustard field on the landing, cream edition
+/// sheets, near-black ink and the edition rule with its marker.
 /// Semantic colors always pair with icon+label.
 abstract final class VerlaColors {
-  static const appFundo = Color(0xFFF7F8FA);
+  static const appFundo = Color(0xFFEDEEF0);
   static const superficie = Color(0xFFFFFFFF);
-  static const superficieRecuada = Color(0xFFF7F8FA);
-  static const tinta = Color(0xFF1A1D21);
-  static const tintaSecundaria = Color(0xFF5F6B7A);
-  static const linha = Color(0xFFE3E6EA);
+  static const superficieRecuada = Color(0xFFF7EFD8);
+  static const tinta = Color(0xFF17191C);
+  static const tintaSecundaria = Color(0xFF5A6068);
+  static const linha = Color(0xFFD9DCE0);
   static const acento = Color(0xFF7A5C00);
-  static const ok = Color(0xFF1E6B45);
-  static const aviso = Color(0xFF8A5A10);
-  static const erro = Color(0xFFA61C2E);
+  static const campo = Color(0xFF544006);
+  static const campoProfundo = Color(0xFF3A2C04);
+  static const creme = Color(0xFFF7EFD8);
+  static const mostardaViva = Color(0xFFE8B400);
+  static const ok = Color(0xFF4E6B1E);
+  static const aviso = Color(0xFF96500A);
+  static const erro = Color(0xFF7E1B2E);
 }
 
 ThemeData verlaTheme() {
@@ -113,14 +117,14 @@ ThemeData verlaTheme() {
     ),
     dividerTheme: const DividerThemeData(color: VerlaColors.linha, thickness: 1),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: VerlaColors.superficie,
-      indicatorColor: Colors.transparent,
+      backgroundColor: VerlaColors.campo,
+      indicatorColor: VerlaColors.mostardaViva,
       iconTheme: WidgetStateProperty.resolveWith(
         (states) => IconThemeData(
           size: 20,
           color: states.contains(WidgetState.selected)
-              ? VerlaColors.acento
-              : VerlaColors.tintaSecundaria,
+              ? VerlaColors.campoProfundo
+              : VerlaColors.creme,
         ),
       ),
       labelTextStyle: WidgetStateProperty.resolveWith(
@@ -131,8 +135,8 @@ ThemeData verlaTheme() {
               ? FontWeight.w600
               : FontWeight.w500,
           color: states.contains(WidgetState.selected)
-              ? VerlaColors.tinta
-              : VerlaColors.tintaSecundaria,
+              ? VerlaColors.creme
+              : const Color(0xFFD8C9A3),
         ),
       ),
     ),
