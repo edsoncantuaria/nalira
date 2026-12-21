@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { fail, rateLimit, requireUser, type AppDeps, type Env } from './ctx.js';
 import type { Row } from './db.js';
 import { fetchFeed, type ParsedFeed } from './feed.js';
+import { buildOpml, parseOpml } from './opml.js';
 import {
   articleHash, canonicalUrl, cleanText, id, nowIso, titleHash, validImageDataUrl,
 } from './util.js';
@@ -18,7 +19,8 @@ export const SUGGESTED_SOURCES = [
 function publicSource(row: Row): Row {
   return {
     id: row.id, name: row.name, siteUrl: row.site_url, feedUrl: row.feed_url,
-    logo: row.logo, topic: row.topic, lastFetchAt: row.last_fetch_at,
+    logo: row.logo, topic: row.topic, folderId: row.folder_id ?? '',
+    lastFetchAt: row.last_fetch_at,
     lastError: row.last_error, articleCount: row.article_count, createdAt: row.created_at,
   };
 }
@@ -106,6 +108,160 @@ export function newsRoutes(deps: AppDeps): Hono<Env> {
 
   app.get('/suggested-sources', (c) => c.json({ sources: SUGGESTED_SOURCES }));
 
+  // ---- Pastas (folders grouping sources) --------------------------------
+
+  app.get('/folders', (c) => {
+    const rows = deps.db.all(
+      `SELECT f.*, (SELECT COUNT(*) FROM sources s WHERE s.folder_id = f.id) AS source_count
+       FROM folders f WHERE f.user_id = ? ORDER BY f.position, f.name`,
+      String(c.get('user').id),
+    );
+    return c.json({
+      folders: rows.map((row) => ({
+        id: row.id, name: row.name, position: row.position,
+        sourceCount: row.source_count, createdAt: row.created_at,
+      })),
+    });
+  });
+
+  app.post('/folders', async (c) => {
+    const user = c.get('user');
+    const body = await c.req.json().catch(() => ({}));
+    const name = cleanText(body.name, 60);
+    if (!name) return fail(c, 422, 'dados_invalidos');
+    if (deps.db.one('SELECT id FROM folders WHERE user_id = ? AND name = ?', String(user.id), name)) {
+      return fail(c, 409, 'pasta_duplicada');
+    }
+    const folderId = id('fld');
+    deps.db.run(
+      'INSERT INTO folders (id, user_id, name, position, created_at) VALUES (?, ?, ?, ?, ?)',
+      folderId, String(user.id), name,
+      Number(deps.db.one(
+        'SELECT COALESCE(MAX(position), 0) + 1 AS p FROM folders WHERE user_id = ?', String(user.id),
+      )?.p ?? 1),
+      nowIso(),
+    );
+    const folder = deps.db.one('SELECT * FROM folders WHERE id = ?', folderId)!;
+    return c.json({ folder: { id: folder.id, name: folder.name, position: folder.position, sourceCount: 0, createdAt: folder.created_at } }, 201);
+  });
+
+  app.patch('/folders/:id', async (c) => {
+    const user = c.get('user');
+    const folder = deps.db.one(
+      'SELECT * FROM folders WHERE id = ? AND user_id = ?', c.req.param('id'), String(user.id),
+    );
+    if (!folder) return fail(c, 404, 'pasta_nao_encontrada');
+    const body = await c.req.json().catch(() => ({}));
+    const name = cleanText(body.name, 60);
+    if (!name) return fail(c, 422, 'dados_invalidos');
+    const clash = deps.db.one(
+      'SELECT id FROM folders WHERE user_id = ? AND name = ? AND id <> ?',
+      String(user.id), name, String(folder.id),
+    );
+    if (clash) return fail(c, 409, 'pasta_duplicada');
+    deps.db.run('UPDATE folders SET name = ? WHERE id = ?', name, String(folder.id));
+    return c.json({ ok: true });
+  });
+
+  /** Removing a folder never touches the sources: they keep collecting
+   *  and stay in the reader without a folder. */
+  app.delete('/folders/:id', (c) => {
+    const user = c.get('user');
+    const folder = deps.db.one(
+      'SELECT id FROM folders WHERE id = ? AND user_id = ?', c.req.param('id'), String(user.id),
+    );
+    if (!folder) return fail(c, 404, 'pasta_nao_encontrada');
+    deps.db.run('UPDATE sources SET folder_id = NULL WHERE folder_id = ?', String(folder.id));
+    deps.db.run('DELETE FROM folders WHERE id = ?', String(folder.id));
+    return c.json({ ok: true });
+  });
+
+  // ---- OPML -------------------------------------------------------------
+
+  app.get('/sources/opml', (c) => {
+    const user = c.get('user');
+    const rows = deps.db.all(
+      `SELECT s.*, f.name AS folder_name FROM sources s
+       LEFT JOIN folders f ON f.id = s.folder_id
+       WHERE s.user_id = ? ORDER BY s.name`,
+      String(user.id),
+    );
+    const xml = buildOpml(
+      rows.map((row) => ({
+        name: String(row.name), feedUrl: String(row.feed_url),
+        siteUrl: String(row.site_url), folder: String(row.folder_name ?? ''),
+      })),
+      'Verla sources',
+    );
+    return new Response(xml, {
+      headers: {
+        'content-type': 'text/x-opml; charset=utf-8',
+        'content-disposition': 'attachment; filename="verla-fontes.opml"',
+      },
+    });
+  });
+
+  /** Import: validates every feed before saving; a broken feed fails
+   *  alone and comes back in the failed list. */
+  app.post('/sources/opml', async (c) => {
+    const user = c.get('user');
+    if (!rateLimit(`opml:${String(user.id)}`, 5, 3600_000)) {
+      return fail(c, 429, 'muitas_tentativas');
+    }
+    const body = await c.req.json().catch(() => ({}));
+    const xml = typeof body.opml === 'string' ? body.opml : '';
+    if (!xml.trim().startsWith('<?xml') && !/<opml[\s>]/i.test(xml)) {
+      return fail(c, 422, 'opml_invalido');
+    }
+    if (xml.length > 2_000_000) return fail(c, 422, 'opml_grande');
+    const entries = parseOpml(xml).slice(0, 20);
+    let imported = 0;
+    let duplicated = 0;
+    const failed: { url: string; error: string }[] = [];
+    for (const entry of entries) {
+      if (deps.db.one('SELECT id FROM sources WHERE user_id = ? AND feed_url = ?', String(user.id), entry.xmlUrl)) {
+        duplicated += 1;
+        continue;
+      }
+      try {
+        const feed = await fetchFeed(entry.xmlUrl, {
+          allowPrivate: deps.config.allowPrivateFeeds, fetchImpl: deps.fetchImpl,
+        });
+        let folderId: string | null = null;
+        const folderName = cleanText(entry.folder, 60);
+        if (folderName) {
+          const existing = deps.db.one(
+            'SELECT id FROM folders WHERE user_id = ? AND name = ?', String(user.id), folderName,
+          );
+          if (existing) folderId = String(existing.id);
+          else {
+            folderId = id('fld');
+            deps.db.run(
+              'INSERT INTO folders (id, user_id, name, position, created_at) VALUES (?, ?, ?, ?, ?)',
+              folderId, String(user.id), folderName,
+              Number(deps.db.one(
+                'SELECT COALESCE(MAX(position), 0) + 1 AS p FROM folders WHERE user_id = ?', String(user.id),
+              )?.p ?? 1),
+              nowIso(),
+            );
+          }
+        }
+        const sourceId = id('src');
+        deps.db.run(
+          `INSERT INTO sources (id, user_id, name, site_url, feed_url, logo, topic, folder_id, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          sourceId, String(user.id), cleanText(entry.title, 120) || feed.title || entry.xmlUrl,
+          feed.siteUrl || entry.htmlUrl, entry.xmlUrl, feed.logoUrl, folderName, folderId, nowIso(),
+        );
+        collectInto(deps, deps.db.one('SELECT * FROM sources WHERE id = ?', sourceId)!, feed);
+        imported += 1;
+      } catch (error) {
+        failed.push({ url: entry.xmlUrl, error: error instanceof Error ? error.message : 'feed_invalido' });
+      }
+    }
+    return c.json({ imported, duplicated, failed });
+  });
+
   app.get('/sources', (c) => {
     const rows = deps.db.all(
       'SELECT * FROM sources WHERE user_id = ? ORDER BY name', String(c.get('user').id),
@@ -160,11 +316,19 @@ export function newsRoutes(deps: AppDeps): Hono<Env> {
       if (!valid) return fail(c, 422, 'imagem_invalida');
       logo = valid;
     }
+    let folderId: string | null = null;
+    if (body.folderId) {
+      const folder = deps.db.one(
+        'SELECT id FROM folders WHERE id = ? AND user_id = ?', cleanText(body.folderId, 40), String(user.id),
+      );
+      if (!folder) return fail(c, 422, 'pasta_invalida');
+      folderId = String(folder.id);
+    }
     const sourceId = id('src');
     deps.db.run(
-      `INSERT INTO sources (id, user_id, name, site_url, feed_url, logo, topic, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      sourceId, String(user.id), name, feed.siteUrl, feedUrl, logo, topic, nowIso(),
+      `INSERT INTO sources (id, user_id, name, site_url, feed_url, logo, topic, folder_id, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      sourceId, String(user.id), name, feed.siteUrl, feedUrl, logo, topic, folderId, nowIso(),
     );
     const source = deps.db.one('SELECT * FROM sources WHERE id = ?', sourceId)!;
     const collected = collectInto(deps, source, feed);
@@ -192,9 +356,18 @@ export function newsRoutes(deps: AppDeps): Hono<Env> {
       }
     }
     if (!name) return fail(c, 422, 'dados_invalidos');
+    let folderId: string | null = body.folderId === undefined
+      ? (source.folder_id == null ? null : String(source.folder_id))
+      : cleanText(body.folderId, 40) || null;
+    if (folderId) {
+      const folder = deps.db.one(
+        'SELECT id FROM folders WHERE id = ? AND user_id = ?', folderId, String(user.id),
+      );
+      if (!folder) return fail(c, 422, 'pasta_invalida');
+    }
     deps.db.run(
-      'UPDATE sources SET name = ?, topic = ?, logo = ? WHERE id = ?',
-      name, topic, logo, String(source.id),
+      'UPDATE sources SET name = ?, topic = ?, logo = ?, folder_id = ? WHERE id = ?',
+      name, topic, logo, folderId, String(source.id),
     );
     const updated = deps.db.one('SELECT * FROM sources WHERE id = ?', String(source.id))!;
     return c.json({ source: publicSource(updated) });
@@ -252,6 +425,10 @@ export function newsRoutes(deps: AppDeps): Hono<Env> {
     const params: (string | number)[] = [String(user.id)];
     if (q.sourceId) { where.push('a.source_id = ?'); params.push(q.sourceId); }
     if (q.topic) { where.push('s.topic = ?'); params.push(q.topic); }
+    if (q.folderId) {
+      where.push('(s.folder_id = ? OR s.id IN (SELECT id FROM sources WHERE user_id = a.user_id AND folder_id = ?))');
+      params.push(q.folderId, q.folderId);
+    }
     if (q.favorite === '1') where.push('COALESCE(st.favorite, 0) = 1');
     if (q.offline === '1') where.push('COALESCE(st.offline, 0) = 1');
     if (q.unread === '1') where.push('st.read_at IS NULL');
@@ -309,6 +486,58 @@ export function newsRoutes(deps: AppDeps): Hono<Env> {
       String(article.id), String(user.id),
     )!;
     return c.json({ article: publicArticle(row, true) });
+  });
+
+  /** Marks every unread story in the scope as read. The undo endpoint
+   *  restores exactly the stories that were unread before. */
+  app.post('/articles/read-all', async (c) => {
+    const user = c.get('user');
+    if (!rateLimit(`read-all:${String(user.id)}`, 20, 3600_000)) {
+      return fail(c, 429, 'muitas_tentativas');
+    }
+    const body = await c.req.json().catch(() => ({}));
+    const where = ['a.user_id = ?', 'st.read_at IS NULL'];
+    const params: (string | number)[] = [String(user.id)];
+    if (body.sourceId) { where.push('a.source_id = ?'); params.push(cleanText(body.sourceId, 40)); }
+    if (body.topic) { where.push('s.topic = ?'); params.push(cleanText(body.topic, 60)); }
+    if (body.folderId) {
+      where.push('s.folder_id = ?');
+      params.push(cleanText(body.folderId, 40));
+    }
+    const rows = deps.db.all(
+      `SELECT a.id FROM articles a
+       JOIN sources s ON s.id = a.source_id
+       LEFT JOIN article_state st ON st.article_id = a.id AND st.user_id = a.user_id
+       WHERE ${where.join(' AND ')}`,
+      ...params,
+    );
+    const stamp = nowIso();
+    for (const row of rows) {
+      deps.db.run(
+        `INSERT INTO article_state (user_id, article_id, favorite, read_at, offline)
+         VALUES (?, ?, 0, ?, 0)
+         ON CONFLICT(user_id, article_id) DO UPDATE SET read_at = excluded.read_at`,
+        String(user.id), String(row.id), stamp,
+      );
+    }
+    return c.json({ count: rows.length, ids: rows.map((row) => String(row.id)) });
+  });
+
+  app.post('/articles/read-all/undo', async (c) => {
+    const user = c.get('user');
+    const body = await c.req.json().catch(() => ({}));
+    const ids = Array.isArray(body.ids)
+      ? body.ids.map((v: unknown) => cleanText(v, 40)).filter(Boolean).slice(0, 500)
+      : [];
+    if (!ids.length) return fail(c, 422, 'dados_invalidos');
+    for (const articleId of ids) {
+      deps.db.run(
+        `UPDATE article_state SET read_at = NULL
+         WHERE user_id = ? AND article_id = ? AND read_at IS NOT NULL`,
+        String(user.id), articleId,
+      );
+    }
+    return c.json({ count: ids.length });
   });
 
   app.get('/topics', (c) => {

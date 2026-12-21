@@ -89,6 +89,14 @@ export class Db {
         topic TEXT NOT NULL,
         PRIMARY KEY(user_id, topic)
       );
+      CREATE TABLE IF NOT EXISTS folders (
+        id TEXT PRIMARY KEY,
+        user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        name TEXT NOT NULL,
+        position INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL,
+        UNIQUE(user_id, name)
+      );
       CREATE TABLE IF NOT EXISTS summaries (
         article_id TEXT PRIMARY KEY REFERENCES articles(id) ON DELETE CASCADE,
         model TEXT NOT NULL,
@@ -116,6 +124,11 @@ export class Db {
         received_at TEXT NOT NULL
       );
     `);
+    // Older databases gain the folder column without losing their sources.
+    const columns = this.all('PRAGMA table_info(sources)').map((row) => String(row.name));
+    if (!columns.includes('folder_id')) {
+      this.raw.exec('ALTER TABLE sources ADD COLUMN folder_id TEXT REFERENCES folders(id) ON DELETE SET NULL');
+    }
   }
 
   one(sql: string, ...params: (string | number | null)[]): Row | undefined {

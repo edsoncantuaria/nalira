@@ -366,3 +366,104 @@ describe('billing', () => {
     expect(good.status).toBe(200);
   });
 });
+
+describe('pastas, OPML, marcar todos, relatorio e exportacao', () => {
+  async function leitorComFontes() {
+    const app = createApp(makeDeps());
+    const registered = await call(app, 'POST', '/api/auth/register', {
+      name: 'Lia', email: 'lia@exemplo.com', password: 'senha-forte-1',
+    });
+    const token = registered.data.token as string;
+    await call(app, 'POST', '/api/sources', { feedUrl: `${feedBase}/cidade.xml`, topic: 'Cidade' }, token);
+    const articles = await call(app, 'GET', '/api/articles', undefined, token);
+    return { app, token, articles: articles.data.articles as { id: string }[] };
+  }
+
+  it('pastas agrupam fontes e a exclusao preserva as fontes', async () => {
+    const { app, token } = await leitorComFontes();
+    const created = await call(app, 'POST', '/api/folders', { name: 'Rotina da manhã' }, token);
+    expect(created.status).toBe(201);
+    const folderId = created.data.folder.id as string;
+    const dup = await call(app, 'POST', '/api/folders', { name: 'Rotina da manhã' }, token);
+    expect(dup.status).toBe(409);
+
+    const sources = await call(app, 'GET', '/api/sources', undefined, token);
+    const sourceId = sources.data.sources[0].id as string;
+    const moved = await call(app, 'PATCH', `/api/sources/${sourceId}`, { folderId }, token);
+    expect(moved.data.source.folderId).toBe(folderId);
+
+    const listed = await call(app, 'GET', '/api/folders', undefined, token);
+    expect(listed.data.folders[0].sourceCount).toBe(1);
+
+    const inFolder = await call(app, 'GET', `/api/articles?folderId=${folderId}`, undefined, token);
+    expect(inFolder.data.articles.length).toBeGreaterThan(0);
+
+    const removed = await call(app, 'DELETE', `/api/folders/${folderId}`, undefined, token);
+    expect(removed.status).toBe(200);
+    const after = await call(app, 'GET', '/api/sources', undefined, token);
+    expect(after.data.sources[0].folderId).toBe('');
+    expect(after.data.sources.length).toBe(1);
+  });
+
+  it('marcar todos como lidos volta com desfazer', async () => {
+    const { app, token, articles } = await leitorComFontes();
+    expect(articles.length).toBe(2);
+    const markAll = await call(app, 'POST', '/api/articles/read-all', {}, token);
+    expect(markAll.data.count).toBe(2);
+    expect(markAll.data.ids.length).toBe(2);
+    const edition = await call(app, 'GET', '/api/edition', undefined, token);
+    expect(edition.data.unread).toBe(0);
+
+    const undo = await call(app, 'POST', '/api/articles/read-all/undo',
+      { ids: markAll.data.ids }, token);
+    expect(undo.data.count).toBe(2);
+    const editionAfter = await call(app, 'GET', '/api/edition', undefined, token);
+    expect(editionAfter.data.unread).toBe(2);
+  });
+
+  it('OPML exporta e importa de volta com validacao de feed', async () => {
+    const { app, token } = await leitorComFontes();
+    const exportRes = await app.request('/api/sources/opml', {
+      headers: { authorization: `Bearer ${token}` },
+    });
+    expect(exportRes.status).toBe(200);
+    const xml = await exportRes.text();
+    expect(xml).toContain('<opml');
+    expect(xml).toContain('xmlUrl=');
+    expect(xml).toContain('fonte.example.com');
+
+    const importRes = await call(app, 'POST', '/api/sources/opml', { opml: xml }, token);
+    expect(importRes.status).toBe(200);
+    expect(importRes.data.duplicated).toBe(1);
+
+    const bad = await call(app, 'POST', '/api/sources/opml', { opml: 'isso nao e opml' }, token);
+    expect(bad.status).toBe(422);
+
+    const fresh = await call(app, 'POST', '/api/auth/register', {
+      name: 'Nina', email: 'nina@exemplo.com', password: 'senha-forte-1',
+    });
+    const imported = await call(app, 'POST', '/api/sources/opml', { opml: xml }, fresh.data.token);
+    expect(imported.data.imported).toBe(1);
+    const sources = await call(app, 'GET', '/api/sources', undefined, fresh.data.token);
+    expect(sources.data.sources[0].feedUrl).toContain('cidade.xml');
+    expect(sources.data.sources[0].name).toBe('Jornal da Cidade');
+  });
+
+  it('relatorio de leitura e exportacao completa ficam no proprio leitor', async () => {
+    const { app, token, articles } = await leitorComFontes();
+    await call(app, 'PATCH', `/api/articles/${articles[0].id}/state`,
+      { favorite: true, read: true }, token);
+    const stats = await call(app, 'GET', '/api/stats', undefined, token);
+    expect(stats.data.articles).toBe(2);
+    expect(stats.data.read).toBe(1);
+    expect(stats.data.favorites).toBe(1);
+    expect(stats.data.last7).toHaveLength(7);
+    expect(stats.data.topics.length).toBeGreaterThan(0);
+
+    const exported = await call(app, 'GET', '/api/export', undefined, token);
+    expect(exported.data.profile.email).toBe('lia@exemplo.com');
+    expect(exported.data.sources).toHaveLength(1);
+    expect(exported.data.articles).toHaveLength(2);
+    expect(exported.data.articles[0].readAt ?? exported.data.articles[1].readAt).toBeTruthy();
+  });
+});

@@ -7,6 +7,7 @@ import { billingRoutes, webhookRoutes } from './billing.js';
 import type { AppDeps, Env } from './ctx.js';
 import { digestRoutes } from './digest.js';
 import { newsRoutes } from './news.js';
+import { statsRoutes } from './stats.js';
 import { summaryRoutes } from './summary.js';
 
 const MIME: Record<string, string> = {
@@ -34,6 +35,7 @@ export function createApp(deps: AppDeps): Hono<Env> {
   app.route('/api', summaryRoutes(deps));
   app.route('/api', digestRoutes(deps));
   app.route('/api', billingRoutes(deps));
+  app.route('/api', statsRoutes(deps));
 
   // Serves the Flutter web build when present (same origin in production).
   const webRoot = process.env.WEB_ROOT ?? join(process.cwd(), '..', 'app', 'build', 'web');
