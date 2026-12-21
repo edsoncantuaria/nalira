@@ -1,35 +1,35 @@
 {
   "nome": "Verla",
   "slug": "verla",
-  "descricao": "Leitor de notícias personalizado: fontes RSS/Atom validadas, tópicos seguidos e edição do dia deduplicada, com favoritos, offline, resumo com link da fonte e digest por e-mail.",
+  "descricao": "Leitor de notícias personalizado: fontes RSS/Atom validadas com pastas e tópicos seguidos, edição do dia deduplicada num rio de artigos, leitura limpa, favoritos, offline, resumo só do texto coletado com link da fonte e digest por e-mail na hora escolhida.",
   "paleta": [
-    "#544006 campo-mostarda-torrada",
-    "#3A2C04 campo-profundo",
-    "#F7EFD8 creme",
-    "#E8B400 mostarda-viva",
-    "#EDEEF0 app-fundo",
-    "#FFFFFF superficie",
-    "#17191C tinta",
-    "#5A6068 tinta-secundaria",
-    "#D9DCE0 linha",
-    "#7A5C00 acento",
-    "#4E6B1E ok-oliva",
-    "#96500A aviso-ocre-queimado",
-    "#7E1B2E erro-vinho"
+    "#232946 indigo-profundo (coluna de fontes/pastas)",
+    "#1B2036 indigo-fundo",
+    "#EEF0F4 papel-frio (rio e landing)",
+    "#FCFCFE leitura",
+    "#1B1E2A tinta",
+    "#4A5065 tinta-secundaria",
+    "#D5D9E2 linha",
+    "#B3402A vermelho-editorial (acao primaria, foco, nao-lida)",
+    "#1E6B3A ok (sucesso/pago)",
+    "#8F5E00 aviso",
+    "#8E2A18 erro (distinto do acento por tom mais escuro + icone + rotulo)"
   ],
   "fontes": [
-    "Inter"
+    "Lora 500/600 (manchetes e texto de leitura)",
+    "Mulish 400/500/600 (interface)"
   ],
-  "forma": "manchete com régua de edição (filete grosso sobre filete fino), marcador de edição e colunas de jornal com filetes verticais, raio 6-8 sem pílula",
-  "navegacao": "trilho estreito neutro no web largo que vira barra inferior padrão no celular, tela principal é edição do dia em 2 colunas de manchetes com filetes verticais",
+  "forma": "rio de artigos em linhas retas com divisor hairline, marcador de nao-lida quadrado 6px vermelho-editorial, raio max 6px sem pilula, sem filete duplo de jornal e sem colunas de manchetes",
+  "navegacao": "coluna de fontes/pastas/tropicos indigo profundo colapsavel para so-icones no web (destinos Edicao/Fontes/Favoritos/Busca/Conta + arvore pastas, topicos e fontes sob Edicao) que vira barra inferior de 5 destinos no celular; sem numeracao nem contador em menu/aba",
   "anti_padrao": [
-    "hero em 2 colunas",
+    "colunas de jornal com filetes verticais",
+    "creme + Inter",
+    "hero centralizado com gradiente",
     "grade de cards iguais",
-    "sidebar padrão",
-    "pastel dominante",
-    "jornal genérico igual ao Kronel",
-    "trio clonado"
+    "sidebar clara padrao",
+    "pilula e raio grande",
+    "contador/numeros no menu"
   ],
-  "campo": "mostarda-torrada profunda matiz 55 na landing e app neutro cinza/tinta denso com mostarda só em acento fino",
-  "layout": "Forma: manchete com régua de edição, marcador e colunas de jornal com filetes verticais, raio 6-8 sem pílula; Navegação: trilho estreito neutro no web que vira barra inferior no celular, tela principal é edição do dia em 2 colunas de manchetes com filetes verticais por tópico; Anti-padrão: hero em 2 colunas, grade de cards iguais, sidebar padrão, pastel dominante, jornal genérico igual ao Kronel, trio clonado; Campo: mostarda-torrada profunda matiz 55 na landing e app neutro cinza/tinta denso com mostarda só em acento fino; leitor de notícias personalizado em Flutter (Android e web) com backend Hono e node:sqlite, fontes RSS/Atom validadas e coletadas com deduplicação, tópicos, favoritos, leitura offline, resumo OpenRouter só do texto coletado com link da fonte, digest por e-mail SMTP, foto de avatar e logo de fonte, cobrança Mercado Pago/Stripe/Pix 1-12x com parcial e webhook assinado; animação-assinatura: o marcador de edição assenta sob a régua ao abrir a edição, reduced-motion troca direto"
+  "campo": "papel frio #EEF0F4 dominante na landing e no rio de artigos; indigo profundo #232946 restrito a coluna de fontes/pastas e a faixas pontuais; leitura #FCFCFE; vermelho editorial #B3402A contido em acao, foco e nao-lida",
+  "layout": "Forma: rio de artigos em linhas com divisor hairline e marcador de nao-lida quadrado 6px, raio max 6px sem pilula, sem filete de jornal; Navegacao: coluna de fontes/pastas indigo colapsavel para so-icones (tooltip proprio, estado persistido) com Edicao/Fontes/Favoritos/Busca/Conta e arvore de pastas, topicos e fontes, barra inferior de 5 destinos no celular, leitura lado a lado no desktop e pilha no celular; Anti-padrao: colunas de jornal com filetes, creme+Inter, hero centralizado, grade de cards iguais, sidebar clara, pilula, contadores no menu; Campo: papel frio dominante com indigo restrito a coluna de fontes e vermelho editorial contido; leitor de noticias personalizado em Flutter (Android, web, iOS) com backend Hono e node:sqlite, fontes RSS/Atom validadas com pastas e topicos seguidos, coleta com deduplicacao por URL canonica e manchete normalizada, edicao do dia como rio de artigos, leitura limpa em Lora, favoritos, offline, OPML importar/exportar, marcar todos lidos com desfazer, atalhos de teclado no web, relatorio de leitura e exportacao de dados, resumo OpenRouter so do texto coletado com link da fonte, digest por e-mail SMTP, foto de avatar e logo de fonte, cobranca Mercado Pago/Stripe/Pix 1-12x com parcial e webhook assinado; animacao-assinatura: o marcador de nao-lida acende e a linha do rio assenta ao abrir a materia, reduced-motion troca direto"
 }

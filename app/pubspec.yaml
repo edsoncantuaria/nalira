@@ -29,21 +29,24 @@ flutter:
   uses-material-design: true
   generate: true
   assets:
-    - assets/fonts/OFL.txt
+    - assets/fonts/OFL-lora.txt
+    - assets/fonts/OFL-mulish.txt
     - assets/flags/br.svg
     - assets/flags/us.svg
     - assets/flags/es.svg
     - assets/flags/LICENSE-flag-icons.txt
   fonts:
-    - family: Inter
+    - family: Lora
       fonts:
-        - asset: assets/fonts/Inter-Regular.ttf
-          weight: 400
-        - asset: assets/fonts/Inter-Medium.ttf
+        - asset: assets/fonts/lora-500.ttf
           weight: 500
-        - asset: assets/fonts/Inter-SemiBold.ttf
+        - asset: assets/fonts/lora-600.ttf
           weight: 600
-        - asset: assets/fonts/Inter-Bold.ttf
-          weight: 700
-        - asset: assets/fonts/Inter-ExtraBold.ttf
-          weight: 800
+    - family: Mulish
+      fonts:
+        - asset: assets/fonts/mulish-400.ttf
+          weight: 400
+        - asset: assets/fonts/mulish-500.ttf
+          weight: 500
+        - asset: assets/fonts/mulish-600.ttf
+          weight: 600

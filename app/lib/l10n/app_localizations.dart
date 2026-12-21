@@ -982,6 +982,654 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'by {author}'**
   String byAuthor(String author);
+
+  /// No description provided for @verlaConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get verlaConfirm;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get markAllRead;
+
+  /// No description provided for @markedAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories marked as read'**
+  String get markedAllRead;
+
+  /// No description provided for @scopeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filtered river: pasta, topic or source'**
+  String get scopeSubtitle;
+
+  /// No description provided for @closeReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Close reading'**
+  String get closeReading;
+
+  /// No description provided for @navSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get navSearch;
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search stories'**
+  String get searchTitle;
+
+  /// No description provided for @searchSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Search every collected story, with topic, source and unread filters.'**
+  String get searchSub;
+
+  /// No description provided for @filterUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get filterUnread;
+
+  /// No description provided for @filterTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic'**
+  String get filterTopic;
+
+  /// No description provided for @filterSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get filterSource;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @searchResults.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} results'**
+  String searchResults(int count);
+
+  /// No description provided for @searchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No story matches this search.'**
+  String get searchEmpty;
+
+  /// No description provided for @expandColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand sources column'**
+  String get expandColumn;
+
+  /// No description provided for @collapseColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse sources column'**
+  String get collapseColumn;
+
+  /// No description provided for @folders.
+  ///
+  /// In en, this message translates to:
+  /// **'Pastas'**
+  String get folders;
+
+  /// No description provided for @newFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'New pasta'**
+  String get newFolder;
+
+  /// No description provided for @foldersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No pasta yet. Group related sources into a pasta.'**
+  String get foldersEmpty;
+
+  /// No description provided for @foldersTreeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No pasta yet'**
+  String get foldersTreeEmpty;
+
+  /// No description provided for @folderName.
+  ///
+  /// In en, this message translates to:
+  /// **'Pasta name'**
+  String get folderName;
+
+  /// No description provided for @folder.
+  ///
+  /// In en, this message translates to:
+  /// **'Pasta'**
+  String get folder;
+
+  /// No description provided for @noFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'No pasta'**
+  String get noFolder;
+
+  /// No description provided for @saveFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Save pasta'**
+  String get saveFolder;
+
+  /// No description provided for @renameFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename pasta'**
+  String get renameFolder;
+
+  /// No description provided for @deleteFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete pasta'**
+  String get deleteFolder;
+
+  /// No description provided for @folderDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Pasta deleted. The sources stay in the reader.'**
+  String get folderDeleted;
+
+  /// No description provided for @deleteFolderConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the pasta {name}? The sources inside keep collecting and stay in the reader.'**
+  String deleteFolderConfirm(String name);
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @sourcesInFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sources'**
+  String sourcesInFolder(int count);
+
+  /// No description provided for @moveToFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to pasta'**
+  String get moveToFolder;
+
+  /// No description provided for @mySources.
+  ///
+  /// In en, this message translates to:
+  /// **'My sources'**
+  String get mySources;
+
+  /// No description provided for @topicsFollowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Followed topics'**
+  String get topicsFollowed;
+
+  /// No description provided for @topicsFollowedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow a topic on the sources screen to lift it in the edition.'**
+  String get topicsFollowedEmpty;
+
+  /// No description provided for @sourcesTreeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No source yet. Add one to start the edition.'**
+  String get sourcesTreeEmpty;
+
+  /// No description provided for @sourceDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Source removed. The collected stories of other sources stay.'**
+  String get sourceDeleted;
+
+  /// No description provided for @opmlExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export OPML'**
+  String get opmlExport;
+
+  /// No description provided for @opmlImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import OPML'**
+  String get opmlImport;
+
+  /// No description provided for @opmlExported.
+  ///
+  /// In en, this message translates to:
+  /// **'OPML saved as {filename}'**
+  String opmlExported(String filename);
+
+  /// No description provided for @opmlImported.
+  ///
+  /// In en, this message translates to:
+  /// **'OPML imported: {imported} sources, {duplicated} already existed.'**
+  String opmlImported(int imported, int duplicated);
+
+  /// No description provided for @opmlPasteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the OPML'**
+  String get opmlPasteTitle;
+
+  /// No description provided for @opmlPasteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the content of the OPML file to import the feeds listed there.'**
+  String get opmlPasteBody;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading report'**
+  String get reportTitle;
+
+  /// No description provided for @reportUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The reading report appears after the first collection.'**
+  String get reportUnavailable;
+
+  /// No description provided for @reportRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get reportRead;
+
+  /// No description provided for @reportUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get reportUnread;
+
+  /// No description provided for @reportFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get reportFavorites;
+
+  /// No description provided for @reportOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get reportOffline;
+
+  /// No description provided for @reportLast7.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get reportLast7;
+
+  /// No description provided for @reportCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected'**
+  String get reportCollected;
+
+  /// No description provided for @reportReadLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get reportReadLabel;
+
+  /// No description provided for @exportData.
+  ///
+  /// In en, this message translates to:
+  /// **'Export data'**
+  String get exportData;
+
+  /// No description provided for @exportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Data exported as {filename}'**
+  String exportDone(String filename);
+
+  /// No description provided for @landingLimitNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Summaries and the e-mail digest need environment keys; without them the feature says so, it never fakes.'**
+  String get landingLimitNote;
+
+  /// No description provided for @landingHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get landingHowTitle;
+
+  /// No description provided for @landingStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose sources and pastas'**
+  String get landingStep1Title;
+
+  /// No description provided for @landingStep1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'A feed address is validated for real before saving. Pastas group related sources; topics lift stories in the edition.'**
+  String get landingStep1Body;
+
+  /// No description provided for @landingStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection with deduplication'**
+  String get landingStep2Title;
+
+  /// No description provided for @landingStep2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The same headline from two sources appears once, by canonical URL and normalized title.'**
+  String get landingStep2Body;
+
+  /// No description provided for @landingStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean reading, favorites, offline'**
+  String get landingStep3Title;
+
+  /// No description provided for @landingStep3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The collected text opens without the source page clutter; favorites and offline saving stay on the device too.'**
+  String get landingStep3Body;
+
+  /// No description provided for @landingStep4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Digest at the chosen hour'**
+  String get landingStep4Title;
+
+  /// No description provided for @landingStep4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The unread stories of the day go by e-mail at the hour chosen in the account.'**
+  String get landingStep4Body;
+
+  /// No description provided for @landingProofKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Live proof of the interface'**
+  String get landingProofKicker;
+
+  /// No description provided for @proofReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart the proof'**
+  String get proofReset;
+
+  /// No description provided for @proofTopicsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the topics and the edition assembles'**
+  String get proofTopicsTitle;
+
+  /// No description provided for @proofTopicsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The proof uses labeled example stories to show the real flow: topics, deduplication, reading and digest.'**
+  String get proofTopicsBody;
+
+  /// No description provided for @proofTopicsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Example topics'**
+  String get proofTopicsLabel;
+
+  /// No description provided for @proofTopicCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get proofTopicCity;
+
+  /// No description provided for @proofTopicWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'World'**
+  String get proofTopicWorld;
+
+  /// No description provided for @proofTopicTech.
+  ///
+  /// In en, this message translates to:
+  /// **'Tech'**
+  String get proofTopicTech;
+
+  /// No description provided for @proofAssemble.
+  ///
+  /// In en, this message translates to:
+  /// **'Assemble edition'**
+  String get proofAssemble;
+
+  /// No description provided for @proofAssembleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The same rule as the real reader: what enters once, does not repeat.'**
+  String get proofAssembleNote;
+
+  /// No description provided for @proofEditionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Edition of the day'**
+  String get proofEditionLabel;
+
+  /// No description provided for @proofEditionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deduplicated edition, newest first'**
+  String get proofEditionTitle;
+
+  /// No description provided for @proofDuplicateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Same headline via two sources — shown once.'**
+  String get proofDuplicateNote;
+
+  /// No description provided for @proofEditionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a story to open the clean reading.'**
+  String get proofEditionNote;
+
+  /// No description provided for @proofStory1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Summit closes climate deal after a night of negotiation'**
+  String get proofStory1Title;
+
+  /// No description provided for @proofStory1Source.
+  ///
+  /// In en, this message translates to:
+  /// **'Fio do Mundo'**
+  String get proofStory1Source;
+
+  /// No description provided for @proofStory2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Central market opens on Saturday with regional producers'**
+  String get proofStory2Title;
+
+  /// No description provided for @proofStory2Source.
+  ///
+  /// In en, this message translates to:
+  /// **'Jornal da Cidade'**
+  String get proofStory2Source;
+
+  /// No description provided for @proofStory3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Public library extends hours and opens a reading room'**
+  String get proofStory3Title;
+
+  /// No description provided for @proofStory3Source.
+  ///
+  /// In en, this message translates to:
+  /// **'Jornal da Cidade'**
+  String get proofStory3Source;
+
+  /// No description provided for @proofStory4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Feed readers grow again as social feeds tire people out'**
+  String get proofStory4Title;
+
+  /// No description provided for @proofStory4Source.
+  ///
+  /// In en, this message translates to:
+  /// **'Circuito'**
+  String get proofStory4Source;
+
+  /// No description provided for @proofReadingKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean reading'**
+  String get proofReadingKicker;
+
+  /// No description provided for @proofReadingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The collected text opens in clean reading, without the crowded source page. The optional summary uses only this text and always returns the source link.'**
+  String get proofReadingBody;
+
+  /// No description provided for @proofFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite'**
+  String get proofFavorite;
+
+  /// No description provided for @proofOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Save offline'**
+  String get proofOffline;
+
+  /// No description provided for @proofBackEdition.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the edition'**
+  String get proofBackEdition;
+
+  /// No description provided for @proofDigestNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the digest'**
+  String get proofDigestNext;
+
+  /// No description provided for @proofDigestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail digest'**
+  String get proofDigestTitle;
+
+  /// No description provided for @proofDigestHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the hour of the digest'**
+  String get proofDigestHeading;
+
+  /// No description provided for @proofDigestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'At the chosen hour, the unread stories of the day go by e-mail, with the source of each one.'**
+  String get proofDigestBody;
+
+  /// No description provided for @proofDigestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Digest set for {hour}:00. At that hour, the unread stories go to the e-mail.'**
+  String proofDigestSent(String hour);
+
+  /// No description provided for @proofBackReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to reading'**
+  String get proofBackReading;
+
+  /// No description provided for @landingFaq.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions'**
+  String get landingFaq;
+
+  /// No description provided for @faq1Q.
+  ///
+  /// In en, this message translates to:
+  /// **'Does the summary invent anything?'**
+  String get faq1Q;
+
+  /// No description provided for @faq1A.
+  ///
+  /// In en, this message translates to:
+  /// **'No. The summary is sent only when an OpenRouter key is configured, and it uses only the collected text. Without the key the button says so, honestly.'**
+  String get faq1A;
+
+  /// No description provided for @faq2Q.
+  ///
+  /// In en, this message translates to:
+  /// **'Can sources come from another reader?'**
+  String get faq2Q;
+
+  /// No description provided for @faq2A.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Sources import from OPML and export back to OPML, with every feed validated on import.'**
+  String get faq2A;
+
+  /// No description provided for @faq3Q.
+  ///
+  /// In en, this message translates to:
+  /// **'How much does Pro cost?'**
+  String get faq3Q;
+
+  /// No description provided for @faq3A.
+  ///
+  /// In en, this message translates to:
+  /// **'R\$ 19.90 a month, with Pix, Mercado Pago or Stripe, in 1 to 12 installments. Part can be paid now and the rest later; the plan turns on only when fully paid.'**
+  String get faq3A;
+
+  /// No description provided for @faq4Q.
+  ///
+  /// In en, this message translates to:
+  /// **'Where does the reading happen?'**
+  String get faq4Q;
+
+  /// No description provided for @faq4A.
+  ///
+  /// In en, this message translates to:
+  /// **'On Android, on the web and on iOS. The edition caches for offline reading, and every account state (sources, pastas, favorites, read marks) syncs on sign-in.'**
+  String get faq4A;
+
+  /// No description provided for @landingFooterNote.
+  ///
+  /// In en, this message translates to:
+  /// **'News content belongs to its sources; Verla stores what the feeds publish and always links back to the original. Domains and payment providers are configured by environment at deploy time.'**
+  String get landingFooterNote;
+
+  /// No description provided for @planNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment providers are configured by environment at deploy; a provider without a key fails with a clear error.'**
+  String get planNote;
 }
 
 class _AppLocalizationsDelegate
