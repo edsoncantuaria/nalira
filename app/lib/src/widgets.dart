@@ -6,8 +6,8 @@ import 'package:image_picker/image_picker.dart';
 import '../l10n/app_localizations.dart';
 import 'theme.dart';
 
-/// The edition rule: a thick mustard filete over a thin hairline, with an
-/// optional uppercase marker below. No seal, no tile.
+/// The section marker: a 6px editorial-red square with a small-caps label.
+/// No double rule, no newspaper filete.
 class EditionRule extends StatelessWidget {
   const EditionRule({super.key, this.marker, this.onField = false});
 
@@ -16,38 +16,32 @@ class EditionRule extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(height: 5, width: 72, color: onField ? VerlaColors.mostardaViva : VerlaColors.acento),
-        Container(height: 1.5, color: onField ? VerlaColors.creme : VerlaColors.linha),
-        if (marker != null) ...[
-          const SizedBox(height: 10),
-          MarkerTab(label: marker!, onField: onField),
-        ],
-      ],
-    );
+    if (marker == null) return Container(height: 1, color: onField ? VerlaColors.indigoLinha : VerlaColors.linha);
+    return MarkerTab(label: marker!, onField: onField);
   }
 }
 
-/// The plain label that names my edition, a section or a state.
+/// The plain label that names my edition, a section or a state: a small
+/// red square followed by small caps in the interface font.
 class MarkerTab extends StatelessWidget {
-  const MarkerTab({super.key, required this.label, this.icon, this.onField = false});
+  const MarkerTab({super.key, required this.label, this.icon, this.onField = false, this.color});
 
   final String label;
   final IconData? icon;
   final bool onField;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
+    final mark = color ?? (onField ? VerlaColors.acento : VerlaColors.acento);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(width: 3, height: 14, color: onField ? VerlaColors.mostardaViva : VerlaColors.acento),
-        const SizedBox(width: 7),
+        Container(width: 6, height: 6, decoration: BoxDecoration(color: mark, borderRadius: BorderRadius.circular(1.5))),
+        const SizedBox(width: 8),
         if (icon != null) ...[
-          Icon(icon, size: 14, color: VerlaColors.acento),
-          const SizedBox(width: 5),
+          Icon(icon, size: 15, color: onField ? VerlaColors.indigoTexto : VerlaColors.tintaSecundaria),
+          const SizedBox(width: 6),
         ],
         Flexible(
           child: Text(
@@ -55,13 +49,50 @@ class MarkerTab extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
+              fontFamily: 'Mulish',
               fontSize: 11,
               fontWeight: FontWeight.w600,
-              letterSpacing: 0.8,
-              color: onField ? VerlaColors.creme : VerlaColors.tintaSecundaria,
+              letterSpacing: 0.7,
+              color: onField ? VerlaColors.indigoTexto : VerlaColors.tintaSecundaria,
             ),
           ),
         ),
+      ],
+    );
+  }
+}
+
+/// Small-caps label over the indigo column (sources/pastas navigation).
+class ColumnLabel extends StatelessWidget {
+  const ColumnLabel({
+    super.key,
+    required this.label,
+    this.icon,
+    this.action,
+    this.actionLabel,
+    this.onAction,
+  });
+
+  final String label;
+  final IconData? icon;
+  final IconData? action;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: MarkerTab(label: label, icon: icon, onField: true),
+        ),
+        if (action != null && onAction != null)
+          IconButton(
+            tooltip: actionLabel ?? '',
+            visualDensity: VisualDensity.compact,
+            icon: Icon(action, size: 16, color: VerlaColors.indigoTexto),
+            onPressed: onAction,
+          ),
       ],
     );
   }
@@ -76,6 +107,7 @@ class VerlaField extends StatelessWidget {
     this.keyboardType,
     this.autofillHints,
     this.onSubmitted,
+    this.errorText,
   });
 
   final TextEditingController controller;
@@ -84,6 +116,7 @@ class VerlaField extends StatelessWidget {
   final TextInputType? keyboardType;
   final List<String>? autofillHints;
   final ValueChanged<String>? onSubmitted;
+  final String? errorText;
 
   @override
   Widget build(BuildContext context) {
@@ -93,14 +126,21 @@ class VerlaField extends StatelessWidget {
       keyboardType: keyboardType,
       autofillHints: autofillHints,
       onSubmitted: onSubmitted,
-      style: const TextStyle(fontSize: 14, color: VerlaColors.tinta),
-      decoration: InputDecoration(labelText: label),
+      style: const TextStyle(fontFamily: 'Mulish', fontSize: 14, color: VerlaColors.tinta),
+      decoration: InputDecoration(labelText: label, errorText: errorText),
     );
   }
 }
 
-/// Own toast: a marker bar over the content, never the platform snackbar.
-void showToast(BuildContext context, String message, {bool error = false}) {
+/// Own toast: a plain surface with the red marker bar on the left and an
+/// optional action (undo). Never the platform snackbar.
+void showToast(
+  BuildContext context,
+  String message, {
+  bool error = false,
+  String? actionLabel,
+  VoidCallback? onAction,
+}) {
   final overlay = Overlay.of(context);
   late OverlayEntry entry;
   entry = OverlayEntry(
@@ -111,29 +151,42 @@ void showToast(BuildContext context, String message, {bool error = false}) {
       child: Material(
         color: Colors.transparent,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+          padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
           decoration: BoxDecoration(
-            color: VerlaColors.superficie,
+            color: VerlaColors.tinta,
             borderRadius: BorderRadius.circular(6),
-            border: const Border(
-              left: BorderSide(color: VerlaColors.acento, width: 2),
-              top: BorderSide(color: VerlaColors.linha),
-              right: BorderSide(color: VerlaColors.linha),
-              bottom: BorderSide(color: VerlaColors.linha),
+            border: Border(
+              left: BorderSide(color: error ? VerlaColors.erro : VerlaColors.acento, width: 3),
             ),
           ),
           child: Row(
             children: [
               Icon(error ? Icons.error_outline : Icons.check_circle_outline,
-                  color: error ? VerlaColors.erro : VerlaColors.acento, size: 18),
+                  color: error ? const Color(0xFFF2A493) : const Color(0xFFE7C9C1), size: 18),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(message,
                     style: const TextStyle(
-                        color: VerlaColors.tinta,
+                        color: VerlaColors.leitura,
+                        fontFamily: 'Mulish',
                         fontSize: 13,
-                        fontWeight: FontWeight.w600)),
+                        fontWeight: FontWeight.w500)),
               ),
+              if (actionLabel != null && onAction != null) ...[
+                const SizedBox(width: 8),
+                TextButton(
+                  style: TextButton.styleFrom(
+                    foregroundColor: const Color(0xFFF2A493),
+                    minimumSize: const Size(0, 36),
+                  ),
+                  onPressed: () {
+                    entry.remove();
+                    onAction();
+                  },
+                  child: Text(actionLabel),
+                ),
+                const SizedBox(width: 4),
+              ],
             ],
           ),
         ),
@@ -141,10 +194,12 @@ void showToast(BuildContext context, String message, {bool error = false}) {
     ),
   );
   overlay.insert(entry);
-  Future<void>.delayed(const Duration(seconds: 4), entry.remove);
+  Future<void>.delayed(const Duration(seconds: 5), () {
+    if (entry.mounted) entry.remove();
+  });
 }
 
-/// Own confirmation modal with the edition rule on top.
+/// Own confirmation modal.
 Future<bool> confirmModal(
   BuildContext context, {
   required String title,
@@ -155,20 +210,19 @@ Future<bool> confirmModal(
   final l10n = AppLocalizations.of(context);
   final result = await showDialog<bool>(
     context: context,
-    barrierColor: VerlaColors.tinta.withValues(alpha: 0.45),
     builder: (context) => Dialog(
-      backgroundColor: VerlaColors.superficie,
+      backgroundColor: VerlaColors.leitura,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 440),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 20, 24, 20),
+          padding: const EdgeInsets.fromLTRB(24, 22, 24, 20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const EditionRule(),
-              const SizedBox(height: 16),
+              MarkerTab(label: l10n.verlaConfirm, icon: Icons.help_outline),
+              const SizedBox(height: 14),
               Text(title, style: Theme.of(context).textTheme.headlineMedium),
               const SizedBox(height: 8),
               Text(body, style: Theme.of(context).textTheme.bodyMedium),
@@ -183,8 +237,7 @@ Future<bool> confirmModal(
                   const SizedBox(width: 8),
                   FilledButton(
                     style: destructive
-                        ? FilledButton.styleFrom(
-                            backgroundColor: VerlaColors.erro)
+                        ? FilledButton.styleFrom(backgroundColor: VerlaColors.erro)
                         : null,
                     onPressed: () => Navigator.pop(context, true),
                     child: Text(confirmLabel),
@@ -209,19 +262,17 @@ Future<T?> pickOption<T>(
 }) {
   return showModalBottomSheet<T>(
     context: context,
-    backgroundColor: VerlaColors.superficie,
+    backgroundColor: VerlaColors.leitura,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(6)),
     ),
     builder: (context) => SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const EditionRule(),
-            const SizedBox(height: 14),
             Text(title, style: Theme.of(context).textTheme.headlineMedium),
             const SizedBox(height: 8),
             Flexible(
@@ -233,9 +284,10 @@ Future<T?> pickOption<T>(
                       minTileHeight: 44,
                       leading: option.icon == null
                           ? null
-                          : Icon(option.icon, color: VerlaColors.acento),
+                          : Icon(option.icon, color: VerlaColors.tintaSecundaria, size: 20),
                       title: Text(option.label,
                           style: const TextStyle(
+                              fontFamily: 'Mulish',
                               fontWeight: FontWeight.w600, fontSize: 14)),
                       trailing: option.value == current
                           ? const Icon(Icons.check, color: VerlaColors.acento)
@@ -252,14 +304,14 @@ Future<T?> pickOption<T>(
   );
 }
 
-/// Photo with a dignified empty state: the initial letter on the marker.
+/// Photo with a dignified empty state: the initial letter on the tint.
 class PhotoAvatar extends StatelessWidget {
   const PhotoAvatar({
     super.key,
     required this.photo,
     required this.name,
     this.size = 44,
-    this.radius = 7,
+    this.radius = 6,
   });
 
   final String photo;
@@ -274,13 +326,14 @@ class PhotoAvatar extends StatelessWidget {
           height: size,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: VerlaColors.appFundo,
+            color: VerlaColors.indigo.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(radius),
           ),
           child: Text(
             name.isEmpty ? 'V' : name.characters.first.toUpperCase(),
             style: TextStyle(
-              color: VerlaColors.tintaSecundaria,
+              fontFamily: 'Lora',
+              color: VerlaColors.indigo,
               fontWeight: FontWeight.w600,
               fontSize: size * 0.42,
             ),
@@ -340,6 +393,7 @@ class PhotoField extends StatelessWidget {
             children: [
               Text(label,
                   style: const TextStyle(
+                      fontFamily: 'Mulish',
                       fontWeight: FontWeight.w600, fontSize: 13)),
               Wrap(
                 spacing: 4,

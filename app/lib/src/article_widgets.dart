@@ -20,18 +20,21 @@ String relativeTime(BuildContext context, DateTime when) {
   return locale == 'pt' ? 'há $d d' : locale == 'es' ? 'hace $d d' : '$d d ago';
 }
 
-/// One ruled story row — a headline with its source marker, never a card.
+/// One river row: headline in Lora, the 6px red square for unread,
+/// source with logo and time, favorite and offline states.
 class ArticleRow extends StatelessWidget {
   const ArticleRow({
     super.key,
     required this.article,
     required this.onTap,
     required this.onFavorite,
+    this.selected = false,
   });
 
   final Article article;
   final VoidCallback onTap;
   final VoidCallback onFavorite;
+  final bool selected;
 
   @override
   Widget build(BuildContext context) {
@@ -41,27 +44,27 @@ class ArticleRow extends StatelessWidget {
       label: '${article.title} — ${article.sourceName}',
       child: InkWell(
         onTap: onTap,
-        hoverColor: Colors.transparent,
-        focusColor: Colors.transparent,
-        highlightColor: Colors.transparent,
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 11),
-          decoration: const BoxDecoration(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+          decoration: BoxDecoration(
             border: Border(bottom: BorderSide(color: VerlaColors.linha)),
+            color: selected ? VerlaColors.acentoSuave : Colors.transparent,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: 2,
-                height: 44,
-                margin: const EdgeInsets.only(right: 12, top: 2),
-                decoration: BoxDecoration(
-                  color: article.read
-                      ? VerlaColors.linha
-                      : VerlaColors.acento,
-                  borderRadius: BorderRadius.circular(2),
-                ),
+              SizedBox(
+                width: 14,
+                child: article.read
+                    ? const SizedBox(width: 6)
+                    : Container(
+                        width: 6, height: 6,
+                        margin: const EdgeInsets.only(top: 7),
+                        decoration: BoxDecoration(
+                          color: VerlaColors.acento,
+                          borderRadius: BorderRadius.circular(1.5),
+                        ),
+                      ),
               ),
               Expanded(
                 child: Column(
@@ -70,23 +73,36 @@ class ArticleRow extends StatelessWidget {
                     Text(
                       article.title,
                       style: TextStyle(
-                        fontSize: 14,
-                        height: 1.25,
-                        fontWeight:
-                            FontWeight.w600,
+                        fontFamily: 'Lora',
+                        fontSize: 15.5,
+                        height: 1.3,
+                        fontWeight: FontWeight.w600,
                         color: article.read
                             ? VerlaColors.tintaSecundaria
                             : VerlaColors.tinta,
                       ),
                     ),
+                    if (article.summary.isNotEmpty) ...[
+                      const SizedBox(height: 3),
+                      Text(
+                        article.summary,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontFamily: 'Mulish',
+                          fontSize: 12.5,
+                          color: VerlaColors.tintaSecundaria,
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 5),
                     Row(
                       children: [
                         PhotoAvatar(
                             photo: article.sourceLogo,
                             name: article.sourceName,
-                            size: 18,
-                            radius: 4),
+                            size: 16,
+                            radius: 3),
                         const SizedBox(width: 6),
                         Flexible(
                           child: Text(
@@ -110,6 +126,7 @@ class ArticleRow extends StatelessWidget {
                 tooltip: article.favorite ? l10n.unfavorite : l10n.favorite,
                 icon: Icon(
                   article.favorite ? Icons.star : Icons.star_border,
+                  size: 19,
                   color: article.favorite
                       ? VerlaColors.acento
                       : VerlaColors.tintaSecundaria,
@@ -145,8 +162,8 @@ class EmptyState extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const EditionRule(marker: 'Verla'),
-          const SizedBox(height: 18),
+          MarkerTab(label: 'Verla'),
+          const SizedBox(height: 16),
           Text(title, style: Theme.of(context).textTheme.headlineMedium),
           const SizedBox(height: 8),
           Text(body, style: Theme.of(context).textTheme.bodyMedium),

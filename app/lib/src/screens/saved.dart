@@ -108,7 +108,7 @@ class _Tab extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
             color: selected
-                ? VerlaColors.superficieRecuada
+                ? VerlaColors.acentoSuave
                 : VerlaColors.superficie,
             border: Border.all(
               color: selected ? VerlaColors.acento : VerlaColors.linha,

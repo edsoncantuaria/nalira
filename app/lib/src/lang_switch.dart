@@ -57,8 +57,11 @@ class LangSwitch extends StatelessWidget {
         style: OutlinedButton.styleFrom(
           minimumSize: const Size(0, 36),
           padding: const EdgeInsets.symmetric(horizontal: 8),
-          foregroundColor: onField ? VerlaColors.creme : VerlaColors.tinta,
-          side: BorderSide(color: onField ? VerlaColors.creme : const Color(0xFFC9D1D9)),
+          foregroundColor: onField ? VerlaColors.leitura : VerlaColors.tinta,
+          side: BorderSide(
+              color: onField
+                  ? VerlaColors.leitura.withValues(alpha: 0.5)
+                  : const Color(0xFFC9D1D9)),
         ),
         onPressed: () async {
           final picked = await showModalBottomSheet<String>(
@@ -118,12 +121,18 @@ class LangSwitch extends StatelessWidget {
           children: [
             FlagIcon(asset: current.asset),
             const SizedBox(width: 6),
-            Text(current.short),
+            Flexible(
+              child: Text(
+                current.short,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
+              ),
+            ),
             const SizedBox(width: 2),
             Icon(
               Icons.expand_more,
               size: 16,
-              color: onField ? VerlaColors.creme : VerlaColors.tintaSecundaria,
+              color: onField ? VerlaColors.leitura : VerlaColors.tintaSecundaria,
             ),
           ],
         ),

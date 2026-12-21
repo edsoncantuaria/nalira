@@ -212,5 +212,165 @@
         "type": "String"
       }
     }
-  }
+  },
+  "verlaConfirm": "Confirm",
+  "undo": "Undo",
+  "markAllRead": "Mark all as read",
+  "markedAllRead": "Stories marked as read",
+  "scopeSubtitle": "Filtered river: pasta, topic or source",
+  "closeReading": "Close reading",
+  "navSearch": "Search",
+  "searchTitle": "Search stories",
+  "searchSub": "Search every collected story, with topic, source and unread filters.",
+  "filterUnread": "Unread",
+  "filterTopic": "Topic",
+  "filterSource": "Source",
+  "filterAll": "All",
+  "searchResults": "{count} results",
+  "@searchResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchEmpty": "No story matches this search.",
+  "expandColumn": "Expand sources column",
+  "collapseColumn": "Collapse sources column",
+  "folders": "Pastas",
+  "newFolder": "New pasta",
+  "foldersEmpty": "No pasta yet. Group related sources into a pasta.",
+  "foldersTreeEmpty": "No pasta yet",
+  "folderName": "Pasta name",
+  "folder": "Pasta",
+  "noFolder": "No pasta",
+  "saveFolder": "Save pasta",
+  "renameFolder": "Rename pasta",
+  "deleteFolder": "Delete pasta",
+  "folderDeleted": "Pasta deleted. The sources stay in the reader.",
+  "deleteFolderConfirm": "Delete the pasta {name}? The sources inside keep collecting and stay in the reader.",
+  "@deleteFolderConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "delete": "Delete",
+  "sourcesInFolder": "{count} sources",
+  "@sourcesInFolder": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moveToFolder": "Move to pasta",
+  "mySources": "My sources",
+  "topicsFollowed": "Followed topics",
+  "topicsFollowedEmpty": "Follow a topic on the sources screen to lift it in the edition.",
+  "sourcesTreeEmpty": "No source yet. Add one to start the edition.",
+  "sourceDeleted": "Source removed. The collected stories of other sources stay.",
+  "opmlExport": "Export OPML",
+  "opmlImport": "Import OPML",
+  "opmlExported": "OPML saved as {filename}",
+  "@opmlExported": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "opmlImported": "OPML imported: {imported} sources, {duplicated} already existed.",
+  "@opmlImported": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "duplicated": {
+        "type": "int"
+      }
+    }
+  },
+  "opmlPasteTitle": "Paste the OPML",
+  "opmlPasteBody": "Paste the content of the OPML file to import the feeds listed there.",
+  "reportTitle": "Reading report",
+  "reportUnavailable": "The reading report appears after the first collection.",
+  "reportRead": "Read",
+  "reportUnread": "Unread",
+  "reportFavorites": "Favorites",
+  "reportOffline": "Offline",
+  "reportLast7": "Last 7 days",
+  "reportCollected": "Collected",
+  "reportReadLabel": "Read",
+  "exportData": "Export data",
+  "exportDone": "Data exported as {filename}",
+  "@exportDone": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "landingLimitNote": "Summaries and the e-mail digest need environment keys; without them the feature says so, it never fakes.",
+  "landingHowTitle": "How it works",
+  "landingStep1Title": "Choose sources and pastas",
+  "landingStep1Body": "A feed address is validated for real before saving. Pastas group related sources; topics lift stories in the edition.",
+  "landingStep2Title": "Collection with deduplication",
+  "landingStep2Body": "The same headline from two sources appears once, by canonical URL and normalized title.",
+  "landingStep3Title": "Clean reading, favorites, offline",
+  "landingStep3Body": "The collected text opens without the source page clutter; favorites and offline saving stay on the device too.",
+  "landingStep4Title": "Digest at the chosen hour",
+  "landingStep4Body": "The unread stories of the day go by e-mail at the hour chosen in the account.",
+  "landingProofKicker": "Live proof of the interface",
+  "proofReset": "Restart the proof",
+  "proofTopicsTitle": "Pick the topics and the edition assembles",
+  "proofTopicsBody": "The proof uses labeled example stories to show the real flow: topics, deduplication, reading and digest.",
+  "proofTopicsLabel": "Example topics",
+  "proofTopicCity": "City",
+  "proofTopicWorld": "World",
+  "proofTopicTech": "Tech",
+  "proofAssemble": "Assemble edition",
+  "proofAssembleNote": "The same rule as the real reader: what enters once, does not repeat.",
+  "proofEditionLabel": "Edition of the day",
+  "proofEditionTitle": "Deduplicated edition, newest first",
+  "proofDuplicateNote": "Same headline via two sources — shown once.",
+  "proofEditionNote": "Tap a story to open the clean reading.",
+  "proofStory1Title": "Summit closes climate deal after a night of negotiation",
+  "proofStory1Source": "Fio do Mundo",
+  "proofStory2Title": "Central market opens on Saturday with regional producers",
+  "proofStory2Source": "Jornal da Cidade",
+  "proofStory3Title": "Public library extends hours and opens a reading room",
+  "proofStory3Source": "Jornal da Cidade",
+  "proofStory4Title": "Feed readers grow again as social feeds tire people out",
+  "proofStory4Source": "Circuito",
+  "proofReadingKicker": "Clean reading",
+  "proofReadingBody": "The collected text opens in clean reading, without the crowded source page. The optional summary uses only this text and always returns the source link.",
+  "proofFavorite": "Favorite",
+  "proofOffline": "Save offline",
+  "proofBackEdition": "Back to the edition",
+  "proofDigestNext": "Set the digest",
+  "proofDigestTitle": "E-mail digest",
+  "proofDigestHeading": "Choose the hour of the digest",
+  "proofDigestBody": "At the chosen hour, the unread stories of the day go by e-mail, with the source of each one.",
+  "proofDigestSent": "Digest set for {hour}:00. At that hour, the unread stories go to the e-mail.",
+  "@proofDigestSent": {
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      }
+    }
+  },
+  "proofBackReading": "Back to reading",
+  "landingFaq": "Questions",
+  "faq1Q": "Does the summary invent anything?",
+  "faq1A": "No. The summary is sent only when an OpenRouter key is configured, and it uses only the collected text. Without the key the button says so, honestly.",
+  "faq2Q": "Can sources come from another reader?",
+  "faq2A": "Yes. Sources import from OPML and export back to OPML, with every feed validated on import.",
+  "faq3Q": "How much does Pro cost?",
+  "faq3A": "R$ 19.90 a month, with Pix, Mercado Pago or Stripe, in 1 to 12 installments. Part can be paid now and the rest later; the plan turns on only when fully paid.",
+  "faq4Q": "Where does the reading happen?",
+  "faq4A": "On Android, on the web and on iOS. The edition caches for offline reading, and every account state (sources, pastas, favorites, read marks) syncs on sign-in.",
+  "landingFooterNote": "News content belongs to its sources; Verla stores what the feeds publish and always links back to the original. Domains and payment providers are configured by environment at deploy time.",
+  "planNote": "Payment providers are configured by environment at deploy; a provider without a key fails with a clear error."
 }

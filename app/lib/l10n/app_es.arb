@@ -212,5 +212,165 @@
         "type": "String"
       }
     }
-  }
+  },
+  "verlaConfirm": "Confirmar",
+  "undo": "Deshacer",
+  "markAllRead": "Marcar todo como leído",
+  "markedAllRead": "Historias marcadas como leídas",
+  "scopeSubtitle": "Río filtrado: carpeta, tema o fuente",
+  "closeReading": "Cerrar lectura",
+  "navSearch": "Búsqueda",
+  "searchTitle": "Buscar historias",
+  "searchSub": "Busca en todas las historias recogidas, con filtros de tema, fuente y no leídas.",
+  "filterUnread": "No leídas",
+  "filterTopic": "Tema",
+  "filterSource": "Fuente",
+  "filterAll": "Todas",
+  "searchResults": "{count} resultados",
+  "@searchResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchEmpty": "Ninguna historia coincide con esta búsqueda.",
+  "expandColumn": "Abrir columna de fuentes",
+  "collapseColumn": "Contraer columna de fuentes",
+  "folders": "Carpetas",
+  "newFolder": "Nueva carpeta",
+  "foldersEmpty": "Aún no hay carpetas. Agrupa fuentes relacionadas en una carpeta.",
+  "foldersTreeEmpty": "Aún no hay carpetas",
+  "folderName": "Nombre de la carpeta",
+  "folder": "Carpeta",
+  "noFolder": "Sin carpeta",
+  "saveFolder": "Guardar carpeta",
+  "renameFolder": "Renombrar carpeta",
+  "deleteFolder": "Eliminar carpeta",
+  "folderDeleted": "Carpeta eliminada. Las fuentes siguen en el lector.",
+  "deleteFolderConfirm": "¿Eliminar la carpeta {name}? Las fuentes dentro siguen recogiendo y quedan en el lector.",
+  "@deleteFolderConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "delete": "Eliminar",
+  "sourcesInFolder": "{count} fuentes",
+  "@sourcesInFolder": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moveToFolder": "Mover a carpeta",
+  "mySources": "Mis fuentes",
+  "topicsFollowed": "Temas seguidos",
+  "topicsFollowedEmpty": "Sigue un tema en la pantalla de fuentes para subirlo en la edición.",
+  "sourcesTreeEmpty": "Aún no hay fuentes. Añade una para empezar la edición.",
+  "sourceDeleted": "Fuente eliminada. Las historias de las otras fuentes siguen.",
+  "opmlExport": "Exportar OPML",
+  "opmlImport": "Importar OPML",
+  "opmlExported": "OPML guardado como {filename}",
+  "@opmlExported": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "opmlImported": "OPML importado: {imported} fuentes, {duplicated} ya existían.",
+  "@opmlImported": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "duplicated": {
+        "type": "int"
+      }
+    }
+  },
+  "opmlPasteTitle": "Pegar el OPML",
+  "opmlPasteBody": "Pega el contenido del archivo OPML para importar los feeds listados en él.",
+  "reportTitle": "Informe de lectura",
+  "reportUnavailable": "El informe de lectura aparece después de la primera recogida.",
+  "reportRead": "Leídas",
+  "reportUnread": "No leídas",
+  "reportFavorites": "Favoritas",
+  "reportOffline": "Sin conexión",
+  "reportLast7": "Últimos 7 días",
+  "reportCollected": "Recogidas",
+  "reportReadLabel": "Leídas",
+  "exportData": "Exportar datos",
+  "exportDone": "Datos exportados como {filename}",
+  "@exportDone": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "landingLimitNote": "El resumen y el digest por correo dependen de claves de entorno; sin ellas, la función avisa — nunca finge.",
+  "landingHowTitle": "Cómo funciona",
+  "landingStep1Title": "Elegir fuentes y carpetas",
+  "landingStep1Body": "La dirección del feed se comprueba de verdad antes de guardar. Las carpetas agrupan fuentes relacionadas; los temas suben historias en la edición.",
+  "landingStep2Title": "Recogida con deduplicación",
+  "landingStep2Body": "El mismo titular de dos fuentes aparece una vez, por URL canónica y título normalizado.",
+  "landingStep3Title": "Lectura limpia, favoritas, sin conexión",
+  "landingStep3Body": "El texto recogido se abre sin el desorden de la página de la fuente; favoritas y lectura sin conexión quedan en el aparato también.",
+  "landingStep4Title": "Digest a la hora elegida",
+  "landingStep4Body": "Las historias no leídas del día van por correo a la hora elegida en la cuenta.",
+  "landingProofKicker": "Prueba viva de la interfaz",
+  "proofReset": "Reiniciar la prueba",
+  "proofTopicsTitle": "Elige los temas y la edición se arma",
+  "proofTopicsBody": "La prueba usa historias de ejemplo etiquetadas para mostrar el flujo real: temas, deduplicación, lectura y digest.",
+  "proofTopicsLabel": "Temas de ejemplo",
+  "proofTopicCity": "Ciudad",
+  "proofTopicWorld": "Mundo",
+  "proofTopicTech": "Tecnología",
+  "proofAssemble": "Armar edición",
+  "proofAssembleNote": "La misma regla del lector real: lo que entra una vez, no se repite.",
+  "proofEditionLabel": "Edición del día",
+  "proofEditionTitle": "Edición deduplicada, de lo más nuevo a lo más viejo",
+  "proofDuplicateNote": "Titular igual por dos fuentes — aparece una vez.",
+  "proofEditionNote": "Toca una historia para abrir la lectura limpia.",
+  "proofStory1Title": "La cumbre cierra el acuerdo climático tras una noche de negociación",
+  "proofStory1Source": "Fio do Mundo",
+  "proofStory2Title": "La feria del centro abre el sábado con productores de la región",
+  "proofStory2Source": "Jornal da Cidade",
+  "proofStory3Title": "La biblioteca pública amplía horario y abre sala de lectura",
+  "proofStory3Source": "Jornal da Cidade",
+  "proofStory4Title": "Los lectores de feeds vuelven a crecer con la fatia de las redes",
+  "proofStory4Source": "Circuito",
+  "proofReadingKicker": "Lectura limpia",
+  "proofReadingBody": "El texto recogido se abre en lectura limpia, sin la página llena de la fuente. El resumen opcional usa solo este texto y siempre devuelve el enlace del original.",
+  "proofFavorite": "Favorita",
+  "proofOffline": "Guardar sin conexión",
+  "proofBackEdition": "Volver a la edición",
+  "proofDigestNext": "Marcar el digest",
+  "proofDigestTitle": "Digest por correo",
+  "proofDigestHeading": "Elegir la hora del digest",
+  "proofDigestBody": "A la hora elegida, las historias no leídas del día van por correo, con la fuente de cada una.",
+  "proofDigestSent": "Digest marcado para las {hour}:00. A esa hora, las no leídas del día van al correo.",
+  "@proofDigestSent": {
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      }
+    }
+  },
+  "proofBackReading": "Volver a la lectura",
+  "landingFaq": "Preguntas",
+  "faq1Q": "¿El resumen inventa algo?",
+  "faq1A": "No. El resumen solo sale con una clave OpenRouter configurada, y usa solo el texto recogido. Sin la clave, el botón avisa con claridad.",
+  "faq2Q": "¿Las fuentes pueden venir de otro lector?",
+  "faq2A": "Sí. Las fuentes se importan de OPML y se exportan de vuelta a OPML, con cada feed comprobado en la importación.",
+  "faq3Q": "¿Cuánto cuesta Pro?",
+  "faq3A": "R$ 19,90 al mes, con Pix, Mercado Pago o Stripe, en 1 a 12 cuotas. Una parte se puede pagar ahora y el resto después; el plan solo se activa cuando está totalmente pagado.",
+  "faq4Q": "¿Dónde se lee?",
+  "faq4A": "En Android, en la web y en iOS. La edición queda en caché para lectura sin conexión, y todo el estado de la cuenta (fuentes, carpetas, favoritas, leídas) se sincroniza al entrar.",
+  "landingFooterNote": "El contenido de las noticias es de las fuentes; Verla guarda lo que los feeds publican y siempre enlaza el original. Dominios y proveedores de pago se configuran por entorno en el despliegue.",
+  "planNote": "Los proveedores de pago se configuran por entorno en el despliegue; un proveedor sin clave falla con un error claro."
 }

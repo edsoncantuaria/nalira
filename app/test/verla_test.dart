@@ -64,7 +64,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Chosen news, in one edition a day'), findsOneWidget);
     expect(find.text('Start edition'), findsOneWidget);
-    expect(find.textContaining('One story, once'), findsOneWidget);
+    expect(find.textContaining('Pick the topics and the edition assembles'), findsOneWidget);
   });
 
   testWidgets('landing speaks Portuguese without first person', (tester) async {

@@ -8,7 +8,8 @@ import 'api.dart';
 import 'models.dart';
 
 /// App state: session, locale, my edition (with an offline cache of the
-/// last edition and of every story I saved), sources, topics and payments.
+/// last edition and of every story I saved), sources, pastas, topics,
+/// payments, the river scope and the article open in the reading pane.
 class AppState extends ChangeNotifier {
   AppState({Api? api}) : api = api ?? Api();
 
@@ -21,6 +22,7 @@ class AppState extends ChangeNotifier {
   bool editionFromCache = false;
   List<Source> sources = [];
   List<SuggestedSource> suggested = [];
+  List<Folder> folders = [];
   List<TopicInfo> topics = [];
   List<Article> favorites = [];
   List<Article> offlineArticles = [];
@@ -28,6 +30,11 @@ class AppState extends ChangeNotifier {
   Map<String, bool> providers = {};
   bool loading = false;
   String? resetToken;
+  Scope scope = const Scope.edition();
+  List<Article>? scopeArticles;
+  Article? reading;
+  bool columnCollapsed = false;
+  ReadingStats? stats;
 
   bool get signedIn => user != null;
 
@@ -35,6 +42,7 @@ class AppState extends ChangeNotifier {
     resetToken = Uri.base.queryParameters['reset'];
     final prefs = await SharedPreferences.getInstance();
     localeCode = prefs.getString('locale') ?? 'en';
+    columnCollapsed = prefs.getBool('column_collapsed') ?? false;
     try {
       final token = await _secure.read(key: 'verla_token');
       if (token != null && token.isNotEmpty) {
@@ -81,8 +89,12 @@ class AppState extends ChangeNotifier {
     user = null;
     edition = null;
     sources = [];
+    folders = [];
     favorites = [];
     offlineArticles = [];
+    stats = null;
+    reading = null;
+    scope = const Scope.edition();
     notifyListeners();
   }
 
@@ -135,6 +147,153 @@ class AppState extends ChangeNotifier {
           .toList();
     }
     notifyListeners();
+  }
+
+  Future<void> loadFolders() async {
+    final res = await api.get('/api/folders');
+    folders = (res['folders'] as List<dynamic>)
+        .map((f) => Folder.fromJson(f as Json))
+        .toList();
+    notifyListeners();
+  }
+
+  Future<void> createFolder(String name) async {
+    await api.post('/api/folders', {'name': name});
+    await loadFolders();
+  }
+
+  Future<void> renameFolder(String id, String name) async {
+    await api.patch('/api/folders/$id', {'name': name});
+    await loadFolders();
+  }
+
+  Future<void> deleteFolder(String id) async {
+    await api.delete('/api/folders/$id');
+    if (scope.type == 'folder' && scope.id == id) {
+      scope = const Scope.edition();
+    }
+    await loadFolders();
+    await loadSources();
+    await loadEdition();
+  }
+
+  Future<void> setSourceFolder(String sourceId, String folderId) async {
+    await api.patch('/api/sources/$sourceId', {'folderId': folderId});
+    await loadSources();
+    await loadFolders();
+  }
+
+  Future<void> setScope(Scope value) async {
+    scope = value;
+    scopeArticles = null;
+    reading = null;
+    notifyListeners();
+    if (value.isEdition) return;
+    await reloadScope();
+  }
+
+  /// Reloads the scoped river (pasta, topic or source).
+  Future<void> reloadScope() async {
+    final s = scope;
+    if (s.isEdition) return;
+    final params = <String>[
+      'limit=60',
+      if (s.type == 'source') 'sourceId=${s.id}',
+      if (s.type == 'topic') 'topic=${Uri.encodeQueryComponent(s.label)}',
+      if (s.type == 'folder') 'folderId=${s.id}',
+    ];
+    try {
+      final res = await api.get('/api/articles?${params.join('&')}');
+      scopeArticles = (res['articles'] as List<dynamic>)
+          .map((a) => Article.fromJson(a as Json))
+          .toList();
+    } on Exception {
+      scopeArticles = [];
+    }
+    notifyListeners();
+  }
+
+  void openReader(Article article) {
+    reading = article;
+    notifyListeners();
+  }
+
+  void closeReader() {
+    reading = null;
+    notifyListeners();
+  }
+
+  Future<void> setColumnCollapsed(bool value) async {
+    columnCollapsed = value;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('column_collapsed', value);
+    notifyListeners();
+  }
+
+  /// Marks every unread story in the current scope read and returns the
+  /// ids that were unread (for the undo action).
+  Future<List<String>> markAllRead() async {
+    final body = <String, dynamic>{
+      if (scope.type == 'source') 'sourceId': scope.id,
+      if (scope.type == 'topic') 'topic': scope.label,
+      if (scope.type == 'folder') 'folderId': scope.id,
+    };
+    final res = await api.post('/api/articles/read-all', body);
+    await loadEdition();
+    return (res['ids'] as List<dynamic>).map((v) => v as String).toList();
+  }
+
+  Future<void> undoReadAll(List<String> ids) async {
+    await api.post('/api/articles/read-all/undo', {'ids': ids});
+    await loadEdition();
+  }
+
+  /// Search across the collected stories on the server.
+  Future<List<Article>> searchArticles(
+    String query, {
+    String topic = '',
+    String sourceId = '',
+    bool unreadOnly = false,
+  }) async {
+    final params = <String>[
+      'search=${Uri.encodeQueryComponent(query)}',
+      'limit=60',
+      if (topic.isNotEmpty) 'topic=${Uri.encodeQueryComponent(topic)}',
+      if (sourceId.isNotEmpty) 'sourceId=$sourceId',
+      if (unreadOnly) 'unread=1',
+    ];
+    final res = await api.get('/api/articles?${params.join('&')}');
+    return (res['articles'] as List<dynamic>)
+        .map((a) => Article.fromJson(a as Json))
+        .toList();
+  }
+
+  Future<void> loadStats() async {
+    final res = await api.get('/api/stats');
+    stats = ReadingStats.fromJson(res);
+    notifyListeners();
+  }
+
+  /// OPML of my sources (server build); the caller downloads or imports.
+  Future<String> exportOpml() async {
+    final res = await api.getRaw('/api/sources/opml');
+    return res;
+  }
+
+  Future<({int imported, int duplicated, List<String> failed})> importOpml(
+      String xml) async {
+    final res = await api.post('/api/sources/opml', {'opml': xml});
+    await loadSources();
+    await loadFolders();
+    await loadEdition();
+    return (
+      imported: (res['imported'] as num).toInt(),
+      duplicated: (res['duplicated'] as num).toInt(),
+      failed: (res['failed'] as List<dynamic>)
+          .map((f) => ((f as Json)['url'] ?? '').toString())
+          .where((u) => u.isNotEmpty)
+          .toList(),
+    );
   }
 
   Future<void> loadTopics() async {

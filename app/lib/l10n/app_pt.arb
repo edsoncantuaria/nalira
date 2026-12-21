@@ -1,0 +1,376 @@
+{
+  "@@locale": "pt",
+  "appName": "Verla",
+  "landingKicker": "Edição diária, a partir das fontes escolhidas",
+  "landingHeadline": "Notícias escolhidas, numa edição por dia.",
+  "landingSub": "Feeds RSS e Atom de confiança, tópicos seguidos e a Verla coleta, deduplica e monta a edição — com favoritos, leitura offline e resumo por e-mail.",
+  "landingStart": "Começar edição",
+  "landingHaveAccount": "Já tem conta",
+  "landingRule1Title": "Fontes validadas",
+  "landingRule1Body": "O endereço do feed é conferido de verdade antes de salvar. Fonte morta não entra na edição.",
+  "landingRule2Title": "Uma matéria, uma vez",
+  "landingRule2Body": "A mesma manchete de duas fontes aparece uma vez na edição. Tempo gasto lendo, não pulando repetição.",
+  "landingRule3Title": "O que importa, guardado",
+  "landingRule3Body": "Favoritos, leitura offline e resumo que só usa o texto coletado, sempre com o link da fonte.",
+  "landingPlans": "Plano",
+  "planFree": "Grátis",
+  "planPro": "Pro",
+  "planFreeBody": "5 fontes, edição diária, favoritos e leitura offline.",
+  "planProBody": "100 fontes, resumos com link da fonte, resumo por e-mail e coleta prioritária.",
+  "perMonth": "/mês",
+  "authLoginTitle": "Abrir edição",
+  "authRegisterTitle": "Criar conta",
+  "authForgotTitle": "Recuperar senha",
+  "authResetTitle": "Definir nova senha",
+  "name": "Nome",
+  "email": "E-mail",
+  "password": "Senha",
+  "newPassword": "Nova senha",
+  "currentPassword": "Senha atual",
+  "login": "Entrar",
+  "register": "Criar conta",
+  "forgot": "Recuperar senha",
+  "sendReset": "Enviar link de recuperação",
+  "resetDone": "Senha definida. Entrar agora.",
+  "forgotSent": "Se o e-mail tiver conta, o link de recuperação está a caminho.",
+  "back": "Voltar",
+  "navEdition": "Edição",
+  "navSources": "Fontes",
+  "navSaved": "Salvos",
+  "navTopics": "Tópicos",
+  "navAccount": "Conta",
+  "editionTitle": "Edição do dia",
+  "editionLead": "Manchete",
+  "unreadCount": "{count} não lidas",
+  "@unreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sourcesCount": "{count} fontes",
+  "@sourcesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "collectNow": "Coletar agora",
+  "collecting": "Coletando fontes…",
+  "collectedNew": "{count} matérias novas na edição",
+  "@collectedNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editionEmptyTitle": "Edição vazia",
+  "editionEmptyBody": "Cadastrar a primeira fonte para a Verla coletar a primeira edição.",
+  "addSource": "Adicionar fonte",
+  "offlineBanner": "Sem conexão — mostrando a edição salva",
+  "read": "Lida",
+  "unread": "Não lida",
+  "favorite": "Favoritar",
+  "unfavorite": "Remover favorito",
+  "saveOffline": "Salvar offline",
+  "savedOffline": "Salva offline",
+  "openOriginal": "Ler na fonte",
+  "summarize": "Resumir",
+  "summaryTitle": "Resumo",
+  "summarySource": "Resumo do texto coletado de {source}",
+  "@summarySource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryUnavailable": "Os resumos ainda não estão configurados neste servidor. A matéria completa continua disponível na fonte.",
+  "markRead": "Marcar como lida",
+  "markUnread": "Marcar como não lida",
+  "sourcesTitle": "Fontes",
+  "sourcesSub": "Os feeds escolhidos alimentam a edição, com validação antes de salvar.",
+  "feedUrl": "Endereço do feed (RSS ou Atom)",
+  "sourceName": "Nome da fonte",
+  "sourceTopic": "Tópico",
+  "validate": "Validar feed",
+  "feedValid": "Feed conferido: {count} matérias, a última é “{title}”.",
+  "@feedValid": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedInvalid": "Não foi possível ler este feed. Conferir o endereço e tentar de novo.",
+  "saveSource": "Salvar fonte",
+  "suggested": "Fontes para adicionar num toque",
+  "sourcesEmptyTitle": "Nenhuma fonte ainda",
+  "sourcesEmptyBody": "Adicionar a primeira fonte para a Verla coletar a primeira edição.",
+  "addSelected": "Adicionar selecionadas",
+  "newTopic": "Novo tópico",
+  "chooseTopic": "Escolher tópico",
+  "moreActions": "Mais ações",
+  "lastCollect": "Última coleta",
+  "neverCollected": "Ainda não coletada",
+  "articlesInSource": "{count} matérias",
+  "@articlesInSource": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editSource": "Editar",
+  "deleteSource": "Remover fonte",
+  "deleteSourceConfirm": "Esta fonte e as matérias dela saem da edição.",
+  "cancel": "Cancelar",
+  "confirm": "Confirmar",
+  "logo": "Logo da fonte",
+  "changePhoto": "Trocar foto",
+  "removePhoto": "Remover foto",
+  "savedTitle": "Salvos",
+  "savedFavorites": "Favoritos",
+  "savedOfflineTab": "Leitura offline",
+  "savedEmpty": "Nada aqui ainda. Favoritar uma matéria ou salvar para offline.",
+  "topicsTitle": "Tópicos seguidos",
+  "topicsSub": "A manchete vem primeiro dos tópicos seguidos.",
+  "following": "Seguindo",
+  "follow": "Seguir",
+  "topicsEmpty": "Tópicos aparecem quando as fontes têm tópicos.",
+  "accountTitle": "Conta",
+  "profile": "Perfil",
+  "avatar": "Foto",
+  "language": "Idioma",
+  "save": "Salvar",
+  "saved": "Salvo.",
+  "digestTitle": "Resumo por e-mail",
+  "digestBody": "Matérias não lidas por e-mail na hora escolhida (UTC).",
+  "digestOn": "Enviar resumo",
+  "digestHour": "Nesta hora",
+  "digestSendNow": "Enviar resumo agora",
+  "digestSent": "Resumo a caminho com {count} matérias.",
+  "@digestSent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "smtpUnavailable": "O e-mail ainda não está configurado neste servidor, então o resumo não pode ser enviado.",
+  "changePassword": "Trocar senha",
+  "passwordChanged": "Senha trocada.",
+  "signOut": "Sair",
+  "deleteAccount": "Excluir conta",
+  "deleteAccountConfirm": "Conta, fontes e matérias salvas são excluídas. Não dá para desfazer.",
+  "billingTitle": "Plano e pagamentos",
+  "currentPlan": "Plano atual",
+  "payWith": "Forma de pagamento",
+  "installments": "Parcelas",
+  "installmentsValue": "{count}x",
+  "@installmentsValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payPartNow": "Pagar uma parte agora",
+  "amountNow": "Valor a pagar agora (R$)",
+  "checkout": "Começar pagamento",
+  "openCheckout": "Abrir checkout",
+  "pixCopy": "Pix copia e cola",
+  "copy": "Copiar",
+  "copied": "Copiado.",
+  "providerUnavailable": "Este meio de pagamento ainda não está configurado neste servidor. Escolher outro.",
+  "paymentsHistory": "Pagamentos",
+  "paymentPending": "Pendente",
+  "paymentPartial": "Pago em parte",
+  "paymentPaid": "Pago",
+  "remaining": "Restante",
+  "payRemainder": "Pagar o resto com Pix",
+  "noPayments": "Ainda não há pagamentos.",
+  "searchStories": "Buscar nas matérias",
+  "errorGeneric": "Algo falhou. Tentar de novo.",
+  "errorCredentials": "E-mail ou senha não confere.",
+  "errorEmailInUse": "Este e-mail já tem conta. Entrar em vez de cadastrar.",
+  "errorShortPassword": "A senha precisa de pelo menos 8 caracteres.",
+  "errorInvalidData": "Conferir os campos e tentar de novo.",
+  "loading": "Carregando…",
+  "retry": "Tentar de novo",
+  "editionNumber": "Edição",
+  "byAuthor": "por {author}",
+  "@byAuthor": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "verlaConfirm": "Confirmar",
+  "undo": "Desfazer",
+  "markAllRead": "Marcar tudo como lido",
+  "markedAllRead": "Matérias marcadas como lidas",
+  "scopeSubtitle": "Rio filtrado: pasta, tópico ou fonte",
+  "closeReading": "Fechar leitura",
+  "navSearch": "Busca",
+  "searchTitle": "Buscar matérias",
+  "searchSub": "Busca em todas as matérias coletadas, com filtros de tópico, fonte e não lidas.",
+  "filterUnread": "Não lidas",
+  "filterTopic": "Tópico",
+  "filterSource": "Fonte",
+  "filterAll": "Todas",
+  "searchResults": "{count} resultados",
+  "@searchResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchEmpty": "Nenhuma matéria combina com essa busca.",
+  "expandColumn": "Abrir coluna de fontes",
+  "collapseColumn": "Recolher coluna de fontes",
+  "folders": "Pastas",
+  "newFolder": "Nova pasta",
+  "foldersEmpty": "Nenhuma pasta ainda. Agrupe fontes relacionadas numa pasta.",
+  "foldersTreeEmpty": "Nenhuma pasta ainda",
+  "folderName": "Nome da pasta",
+  "folder": "Pasta",
+  "noFolder": "Sem pasta",
+  "saveFolder": "Salvar pasta",
+  "renameFolder": "Renomear pasta",
+  "deleteFolder": "Excluir pasta",
+  "folderDeleted": "Pasta excluída. As fontes continuam no leitor.",
+  "deleteFolderConfirm": "Excluir a pasta {name}? As fontes dentro dela continuam coletando e ficam no leitor.",
+  "@deleteFolderConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "delete": "Excluir",
+  "sourcesInFolder": "{count} fontes",
+  "@sourcesInFolder": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moveToFolder": "Mover para pasta",
+  "mySources": "Minhas fontes",
+  "topicsFollowed": "Tópicos seguidos",
+  "topicsFollowedEmpty": "Siga um tópico na tela de fontes para subi-lo na edição.",
+  "sourcesTreeEmpty": "Nenhuma fonte ainda. Adicione uma para começar a edição.",
+  "sourceDeleted": "Fonte removida. As matérias das outras fontes continuam.",
+  "opmlExport": "Exportar OPML",
+  "opmlImport": "Importar OPML",
+  "opmlExported": "OPML salvo como {filename}",
+  "@opmlExported": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "opmlImported": "OPML importado: {imported} fontes, {duplicated} já existiam.",
+  "@opmlImported": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "duplicated": {
+        "type": "int"
+      }
+    }
+  },
+  "opmlPasteTitle": "Colar o OPML",
+  "opmlPasteBody": "Cole o conteúdo do arquivo OPML para importar os feeds listados nele.",
+  "reportTitle": "Relatório de leitura",
+  "reportUnavailable": "O relatório de leitura aparece depois da primeira coleta.",
+  "reportRead": "Lidas",
+  "reportUnread": "Não lidas",
+  "reportFavorites": "Favoritas",
+  "reportOffline": "Offline",
+  "reportLast7": "Últimos 7 dias",
+  "reportCollected": "Coletadas",
+  "reportReadLabel": "Lidas",
+  "exportData": "Exportar dados",
+  "exportDone": "Dados exportados como {filename}",
+  "@exportDone": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "landingLimitNote": "Resumo e digest por e-mail dependem de chaves de ambiente; sem elas, a função avisa — nunca finge.",
+  "landingHowTitle": "Como funciona",
+  "landingStep1Title": "Escolher fontes e pastas",
+  "landingStep1Body": "O endereço do feed é conferido de verdade antes de salvar. Pastas agrupam fontes relacionadas; tópicos sobem matérias na edição.",
+  "landingStep2Title": "Coleta com deduplicação",
+  "landingStep2Body": "A mesma manchete vinda de duas fontes aparece uma vez, por URL canônica e título normalizado.",
+  "landingStep3Title": "Leitura limpa, favoritos, offline",
+  "landingStep3Body": "O texto coletado abre sem a bagunça da página da fonte; favoritos e leitura offline ficam salvos no aparelho também.",
+  "landingStep4Title": "Digest na hora escolhida",
+  "landingStep4Body": "As matérias não lidas do dia vão por e-mail na hora escolhida na conta.",
+  "landingProofKicker": "Prova viva da interface",
+  "proofReset": "Recomeçar a prova",
+  "proofTopicsTitle": "Escolha os tópicos e a edição se monta",
+  "proofTopicsBody": "A prova usa matérias de exemplo rotuladas para mostrar o fluxo real: tópicos, deduplicação, leitura e digest.",
+  "proofTopicsLabel": "Tópicos de exemplo",
+  "proofTopicCity": "Cidade",
+  "proofTopicWorld": "Mundo",
+  "proofTopicTech": "Tecnologia",
+  "proofAssemble": "Montar edição",
+  "proofAssembleNote": "A mesma regra do leitor real: o que entra uma vez, não repete.",
+  "proofEditionLabel": "Edição do dia",
+  "proofEditionTitle": "Edição deduplicada, do mais novo para o mais antigo",
+  "proofDuplicateNote": "Manchete igual por duas fontes — aparece uma vez.",
+  "proofEditionNote": "Toque numa matéria para abrir a leitura limpa.",
+  "proofStory1Title": "Cúpula fecha acordo do clima após noite de negociação",
+  "proofStory1Source": "Fio do Mundo",
+  "proofStory2Title": "Feira do centro abre no sábado com produtores da região",
+  "proofStory2Source": "Jornal da Cidade",
+  "proofStory3Title": "Biblioteca pública amplia horário e abre sala de leitura",
+  "proofStory3Source": "Jornal da Cidade",
+  "proofStory4Title": "Leitores de feed voltam a crescer com a fadiga das redes",
+  "proofStory4Source": "Circuito",
+  "proofReadingKicker": "Leitura limpa",
+  "proofReadingBody": "O texto coletado abre na leitura limpa, sem a página cheia da fonte. O resumo opcional usa só este texto e sempre devolve o link do original.",
+  "proofFavorite": "Favoritar",
+  "proofOffline": "Salvar offline",
+  "proofBackEdition": "Voltar à edição",
+  "proofDigestNext": "Marcar o digest",
+  "proofDigestTitle": "Digest por e-mail",
+  "proofDigestHeading": "Escolher a hora do digest",
+  "proofDigestBody": "Na hora escolhida, as matérias não lidas do dia vão por e-mail, com a fonte de cada uma.",
+  "proofDigestSent": "Digest marcado para as {hour}:00. Nessa hora, as não lidas do dia vão para o e-mail.",
+  "@proofDigestSent": {
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      }
+    }
+  },
+  "proofBackReading": "Voltar à leitura",
+  "landingFaq": "Perguntas",
+  "faq1Q": "O resumo inventa alguma coisa?",
+  "faq1A": "Não. O resumo só sai com uma chave OpenRouter configurada, e usa só o texto coletado. Sem a chave, o botão avisa com clareza.",
+  "faq2Q": "As fontes podem vir de outro leitor?",
+  "faq2A": "Sim. As fontes importam de OPML e exportam de volta para OPML, com cada feed conferido na importação.",
+  "faq3Q": "Quanto custa o Pro?",
+  "faq3A": "R$ 19,90 por mês, com Pix, Mercado Pago ou Stripe, em 1 a 12 parcelas. Uma parte pode ser paga agora e o resto depois; o plano só liga quando está totalmente pago.",
+  "faq4Q": "Onde a leitura acontece?",
+  "faq4A": "No Android, na web e no iOS. A edição fica em cache para leitura offline, e todo o estado da conta (fontes, pastas, favoritos, lidas) sincroniza ao entrar.",
+  "landingFooterNote": "O conteúdo das notícias é das fontes; a Verla guarda o que os feeds publicam e sempre linka o original. Domínios e provedores de pagamento são configurados por ambiente no deploy.",
+  "planNote": "Os provedores de pagamento são configurados por ambiente no deploy; provedor sem chave falha com erro claro."
+}

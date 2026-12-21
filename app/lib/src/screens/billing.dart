@@ -226,7 +226,7 @@ class _BillingScreenState extends State<BillingScreen> {
                             ),
                             Switch(
                               value: _payPart,
-                              activeThumbColor: VerlaColors.acento,
+                              
                               onChanged: (value) =>
                                   setState(() => _payPart = value),
                             ),
@@ -456,7 +456,7 @@ class _Choice extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(
             color: selected
-                ? VerlaColors.superficieRecuada
+                ? VerlaColors.acentoSuave
                 : VerlaColors.superficie,
             border: Border.all(
               color: selected ? VerlaColors.acento : VerlaColors.linha,

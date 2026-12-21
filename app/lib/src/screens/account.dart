@@ -1,15 +1,19 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../models.dart';
 import '../store.dart';
 import '../theme.dart';
 import '../article_widgets.dart';
+import '../download.dart';
 import '../lang_switch.dart';
 import '../widgets.dart';
 import 'billing.dart';
 
-/// My account: profile with photo, language, e-mail digest, password,
-/// plan entry and account deletion.
+/// My account: profile with photo, language, e-mail digest, reading
+/// report, data export, plan entry and account deletion.
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key, required this.state});
 
@@ -26,9 +30,36 @@ class _AccountScreenState extends State<AccountScreen> {
   bool _busy = false;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      try {
+        await widget.state.loadStats();
+      } on Exception {
+        // The report stays empty; the rest of the account still works.
+      }
+    });
+  }
+
+  @override
   void dispose() {
     _name.dispose();
     super.dispose();
+  }
+
+  Future<void> _exportData() async {
+    final l10n = AppLocalizations.of(context);
+    try {
+      final res = await widget.state.api.get('/api/export');
+      final saved = await downloadFile(
+        'verla-dados.json',
+        const JsonEncoder.withIndent('  ').convert(res),
+        mime: 'application/json',
+      );
+      if (mounted) showToast(context, l10n.exportDone(saved ?? 'verla-dados.json'));
+    } on Exception catch (error) {
+      if (mounted) showToast(context, errorMessage(context, error), error: true);
+    }
   }
 
   Future<void> _saveProfile() async {
@@ -251,6 +282,42 @@ class _AccountScreenState extends State<AccountScreen> {
                   child: Text(l10n.save),
                 ),
                 const SizedBox(height: 30),
+                MarkerTab(label: l10n.reportTitle, icon: Icons.insights_outlined),
+                const SizedBox(height: 12),
+                _ReadingReport(stats: widget.state.stats),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    OutlinedButton.icon(
+                      onPressed: _exportData,
+                      icon: const Icon(Icons.data_object, size: 17),
+                      label: Text(l10n.exportData),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () async {
+                        try {
+                          final xml = await widget.state.exportOpml();
+                          final saved = await downloadFile(
+                              'verla-fontes.opml', xml, mime: 'text/x-opml');
+                          if (mounted) {
+                            showToast(context,
+                                l10n.opmlExported(saved ?? 'verla-fontes.opml'));
+                          }
+                        } on Exception catch (error) {
+                          if (mounted) {
+                            showToast(context, errorMessage(context, error),
+                                error: true);
+                          }
+                        }
+                      },
+                      icon: const Icon(Icons.file_download_outlined, size: 17),
+                      label: Text(l10n.opmlExport),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 30),
                 MarkerTab(label: l10n.digestTitle, icon: Icons.mail_outline),
                 const SizedBox(height: 10),
                 Text(l10n.digestBody,
@@ -265,7 +332,6 @@ class _AccountScreenState extends State<AccountScreen> {
                     ),
                     Switch(
                       value: user.digestEnabled,
-                      activeThumbColor: VerlaColors.acento,
                       onChanged: (value) => _setDigest(enabled: value),
                     ),
                   ],
@@ -352,6 +418,165 @@ class _AccountScreenState extends State<AccountScreen> {
           ),
         );
       },
+    );
+  }
+}
+
+/// The reading report: totals and the last seven days of collected and
+/// read stories, drawn with plain bars.
+class _ReadingReport extends StatelessWidget {
+  const _ReadingReport({required this.stats});
+
+  final ReadingStats? stats;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final s = stats;
+    if (s == null) {
+      return Text(l10n.reportUnavailable,
+          style: Theme.of(context).textTheme.bodySmall);
+    }
+    final maxDay = [
+      for (final day in s.last7) day.collected,
+    ].fold<int>(1, (a, b) => a > b ? a : b);
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: VerlaColors.leitura,
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: VerlaColors.linha),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              _stat(context, l10n.reportRead, s.read, s.articles),
+              _stat(context, l10n.reportUnread, s.unread, s.articles),
+              _stat(context, l10n.reportFavorites, s.favorites, s.articles),
+              _stat(context, l10n.reportOffline, s.offline, s.articles),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Text(l10n.reportLast7, style: Theme.of(context).textTheme.bodySmall),
+          const SizedBox(height: 8),
+          SizedBox(
+            height: 64,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                for (final day in s.last7) ...[
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Expanded(
+                          child: Align(
+                            alignment: Alignment.bottomCenter,
+                            child: Container(
+                              width: 14,
+                              height: maxDay == 0
+                                  ? 2
+                                  : 6 + 54 * day.collected / maxDay,
+                              color: VerlaColors.indigo
+                                  .withValues(alpha: 0.35),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Container(
+                          width: 14,
+                          height: day.read == 0 ? 2 : (6 + 54 * day.read / maxDay).clamp(4.0, 56.0),
+                          color: VerlaColors.acento,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              _legend(context, VerlaColors.indigo.withValues(alpha: 0.35), l10n.reportCollected),
+              const SizedBox(width: 14),
+              _legend(context, VerlaColors.acento, l10n.reportReadLabel),
+            ],
+          ),
+          const SizedBox(height: 12),
+          if (s.topics.isNotEmpty)
+            for (final topic in s.topics.take(5))
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(topic.topic,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.bodySmall),
+                    ),
+                    Expanded(
+                      flex: 5,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(1.5),
+                        child: SizedBox(
+                          height: 8,
+                          child: Stack(
+                            children: [
+                              Container(color: VerlaColors.linha),
+                              FractionallySizedBox(
+                                widthFactor: topic.total == 0
+                                    ? 0
+                                    : topic.read / topic.total,
+                                child: Container(color: VerlaColors.acento),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      '${topic.read}/${topic.total}',
+                      style: tabular.merge(Theme.of(context).textTheme.bodySmall),
+                    ),
+                  ],
+                ),
+              ),
+        ],
+      ),
+    );
+  }
+
+  Widget _stat(BuildContext context, String label, int value, int total) {
+    return Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('$value',
+              style: const TextStyle(
+                  fontFamily: 'Lora',
+                  fontSize: 22,
+                  fontWeight: FontWeight.w600,
+                  color: VerlaColors.tinta)),
+          Text(label, style: Theme.of(context).textTheme.bodySmall),
+        ],
+      ),
+    );
+  }
+
+  Widget _legend(BuildContext context, Color color, String label) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(width: 8, height: 8, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(1.5))),
+        const SizedBox(width: 6),
+        Text(label, style: Theme.of(context).textTheme.bodySmall),
+      ],
     );
   }
 }

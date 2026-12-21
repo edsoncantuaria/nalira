@@ -35,6 +35,7 @@ class Source {
         feedUrl = _s(json['feedUrl']),
         logo = _s(json['logo']),
         topic = _s(json['topic']),
+        folderId = _s(json['folderId']),
         lastFetchAt = json['lastFetchAt'] as String?,
         lastError = _s(json['lastError']),
         articleCount = _i(json['articleCount']);
@@ -45,9 +46,21 @@ class Source {
   final String feedUrl;
   final String logo;
   final String topic;
+  final String folderId;
   final String? lastFetchAt;
   final String lastError;
   final int articleCount;
+}
+
+class Folder {
+  Folder.fromJson(Json json)
+      : id = _s(json['id']),
+        name = _s(json['name']),
+        sourceCount = _i(json['sourceCount']);
+
+  final String id;
+  final String name;
+  final int sourceCount;
 }
 
 class SuggestedSource {
@@ -187,4 +200,76 @@ class Payment {
 String money(int cents) {
   final value = (cents / 100).toStringAsFixed(2).replaceAll('.', ',');
   return 'R\$ $value';
+}
+
+/// The scope the river shows: the whole edition, one pasta, one topic or
+/// one source.
+class Scope {
+  const Scope.edition()
+      : type = 'edition',
+        id = '',
+        label = '';
+  const Scope.folder(this.id, this.label)
+      : type = 'folder';
+  const Scope.topic(this.label)
+      : type = 'topic',
+        id = '';
+  const Scope.source(this.id, this.label)
+      : type = 'source';
+
+  final String type;
+  final String id;
+  final String label;
+
+  bool get isEdition => type == 'edition';
+}
+
+/// Numbers of the reading report shown in the account.
+class ReadingStats {
+  ReadingStats.fromJson(Json json)
+      : articles = _i(json['articles']),
+        read = _i(json['read']),
+        unread = _i(json['unread']),
+        favorites = _i(json['favorites']),
+        offline = _i(json['offline']),
+        sources = _i(json['sources']),
+        folders = _i(json['folders']),
+        last7 = (json['last7'] as List<dynamic>? ?? [])
+            .map((d) => DayStat.fromJson(d as Json))
+            .toList(),
+        topics = (json['topics'] as List<dynamic>? ?? [])
+            .map((t) => TopicStat.fromJson(t as Json))
+            .toList();
+
+  final int articles;
+  final int read;
+  final int unread;
+  final int favorites;
+  final int offline;
+  final int sources;
+  final int folders;
+  final List<DayStat> last7;
+  final List<TopicStat> topics;
+}
+
+class DayStat {
+  DayStat.fromJson(Json json)
+      : date = _s(json['date']),
+        collected = _i(json['collected']),
+        read = _i(json['read']);
+
+  final String date;
+  final int collected;
+  final int read;
+}
+
+class TopicStat {
+  TopicStat.fromJson(Json json)
+      : topic = _s(json['topic']),
+        total = _i(json['total']),
+        read = _i(json['read']);
+
+  final String topic;
+  final int total;
+  final int read;
 }

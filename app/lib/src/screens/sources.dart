@@ -5,10 +5,14 @@ import '../models.dart';
 import '../store.dart';
 import '../theme.dart';
 import '../article_widgets.dart';
+import '../download.dart';
 import '../widgets.dart';
+import 'topics.dart';
 
-/// My sources as a structured table-like list, with real feed validation
-/// before saving and a logo photo per source.
+/// Sources management: pastas, followed topics, my sources with real
+/// feed validation, and OPML import/export. The phone reaches this
+/// screen from the bottom bar; on the web the indigo column mirrors the
+/// same tree for navigation.
 class SourcesScreen extends StatefulWidget {
   const SourcesScreen({super.key, required this.state});
 
@@ -28,6 +32,8 @@ class _SourcesScreenState extends State<SourcesScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       try {
         await widget.state.loadSources();
+        await widget.state.loadFolders();
+        await widget.state.loadTopics();
       } on Exception {
         // The list stays empty and I can retry by adding a source.
       }
@@ -50,6 +56,7 @@ class _SourcesScreenState extends State<SourcesScreen> {
       }
       await widget.state.loadSources();
       await widget.state.loadEdition();
+      await widget.state.loadFolders();
       if (mounted) {
         setState(() => _selectedSuggested.clear());
         showToast(context, l10n.saved);
@@ -59,21 +66,106 @@ class _SourcesScreenState extends State<SourcesScreen> {
     }
   }
 
+  Future<void> _exportOpml() async {
+    final l10n = AppLocalizations.of(context);
+    try {
+      final xml = await widget.state.exportOpml();
+      final saved = await downloadFile('verla-fontes.opml', xml,
+          mime: 'text/x-opml');
+      if (mounted) showToast(context, l10n.opmlExported(saved ?? 'verla-fontes.opml'));
+    } on Exception catch (error) {
+      if (mounted) showToast(context, errorMessage(context, error), error: true);
+    }
+  }
+
+  Future<void> _importOpml({String? picked}) async {
+    final l10n = AppLocalizations.of(context);
+    String? xml = picked;
+    try {
+      xml ??= await pickTextFile();
+      if (xml == null || xml.isEmpty) {
+        xml = await _askOpmlPaste();
+        if (xml == null || xml.isEmpty) return;
+      }
+      final res = await widget.state.importOpml(xml);
+      if (mounted) {
+        showToast(context, l10n.opmlImported(res.imported, res.duplicated),
+            error: res.imported == 0 && res.failed.isNotEmpty);
+      }
+    } on Exception catch (error) {
+      if (mounted) showToast(context, errorMessage(context, error), error: true);
+    }
+  }
+
+  /// Own paste field for the OPML content (works without a file picker).
+  Future<String?> _askOpmlPaste() {
+    final l10n = AppLocalizations.of(context);
+    final controller = TextEditingController();
+    return showDialog<String>(
+      context: context,
+      builder: (context) => Dialog(
+        backgroundColor: VerlaColors.leitura,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 520),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 22, 24, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.opmlPasteTitle,
+                    style: Theme.of(context).textTheme.headlineMedium),
+                const SizedBox(height: 8),
+                Text(l10n.opmlPasteBody,
+                    style: Theme.of(context).textTheme.bodyMedium),
+                const SizedBox(height: 14),
+                TextField(
+                  controller: controller,
+                  maxLines: 6,
+                  style: const TextStyle(fontFamily: 'Mulish', fontSize: 12.5),
+                  decoration: InputDecoration(
+                    hintText: '<?xml version="1.0"?>…',
+                  ),
+                ),
+                const SizedBox(height: 18),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: Text(l10n.cancel),
+                    ),
+                    const SizedBox(width: 8),
+                    FilledButton(
+                      onPressed: () => Navigator.pop(context, controller.text),
+                      child: Text(l10n.opmlImport),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return ListenableBuilder(
       listenable: widget.state,
       builder: (context, _) {
-        final added = widget.state.sources.map((s) => s.feedUrl).toSet();
-        final available = widget.state.suggested
-            .where((s) => !added.contains(s.feedUrl))
-            .toList();
+        final state = widget.state;
+        final added = state.sources.map((s) => s.feedUrl).toSet();
+        final available =
+            state.suggested.where((s) => !added.contains(s.feedUrl)).toList();
         return Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 880),
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+              padding: const EdgeInsets.fromLTRB(24, 20, 24, 28),
               children: [
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -83,8 +175,7 @@ class _SourcesScreenState extends State<SourcesScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(l10n.sourcesTitle,
-                              style:
-                                  Theme.of(context).textTheme.headlineLarge),
+                              style: Theme.of(context).textTheme.headlineLarge),
                           const SizedBox(height: 3),
                           Text(l10n.sourcesSub,
                               style: Theme.of(context).textTheme.bodySmall),
@@ -92,31 +183,92 @@ class _SourcesScreenState extends State<SourcesScreen> {
                       ),
                     ),
                     FilledButton.icon(
-                      onPressed: () => showSourceForm(context, widget.state),
+                      onPressed: () => showSourceForm(context, state),
                       icon: const Icon(Icons.add, size: 17),
                       label: Text(l10n.addSource),
                     ),
                   ],
                 ),
-                const SizedBox(height: 14),
-                EditionRule(
-                    marker: l10n.sourcesCount(widget.state.sources.length)),
-                const SizedBox(height: 10),
-                if (widget.state.sources.isEmpty)
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    OutlinedButton.icon(
+                      onPressed: _exportOpml,
+                      icon: const Icon(Icons.file_download_outlined, size: 18),
+                      label: Text(l10n.opmlExport),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () => _importOpml(),
+                      icon: const Icon(Icons.file_upload_outlined, size: 18),
+                      label: Text(l10n.opmlImport),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 22),
+                MarkerTab(label: l10n.folders),
+                const SizedBox(height: 8),
+                if (state.folders.isEmpty)
+                  Text(l10n.foldersEmpty,
+                      style: Theme.of(context).textTheme.bodySmall)
+                else
+                  for (final folder in state.folders)
+                    _FolderRow(state: state, folder: folder),
+                TextButton.icon(
+                  onPressed: () => showFolderForm(context, state),
+                  icon: const Icon(Icons.create_new_folder_outlined, size: 18),
+                  label: Text(l10n.newFolder),
+                ),
+                const SizedBox(height: 22),
+                const Divider(height: 1),
+                const SizedBox(height: 18),
+                FollowedTopicsSection(state: state),
+                const SizedBox(height: 22),
+                const Divider(height: 1),
+                const SizedBox(height: 18),
+                MarkerTab(label: l10n.mySources),
+                const SizedBox(height: 4),
+                Text(l10n.sourcesCount(state.sources.length),
+                    style: Theme.of(context).textTheme.bodySmall),
+                const SizedBox(height: 8),
+                if (state.sources.isEmpty)
                   EmptyState(
                     title: l10n.sourcesEmptyTitle,
                     body: l10n.sourcesEmptyBody,
                     actionLabel: l10n.addSource,
-                    onAction: () => showSourceForm(context, widget.state),
+                    onAction: () => showSourceForm(context, state),
                   )
-                else
-                  for (final source in widget.state.sources)
-                    _SourceRow(state: widget.state, source: source),
+                else ...[
+                  for (final folder in state.folders) ...[
+                    if ((state.sources
+                            .where((s) => s.folderId == folder.id))
+                        .isNotEmpty) ...[
+                      Padding(
+                        padding: const EdgeInsets.only(top: 12, bottom: 2),
+                        child: Text(
+                          folder.name,
+                          style: const TextStyle(
+                              fontFamily: 'Mulish',
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                              color: VerlaColors.tintaSecundaria),
+                        ),
+                      ),
+                      for (final source in state.sources
+                          .where((s) => s.folderId == folder.id))
+                        _SourceRow(state: state, source: source),
+                    ],
+                  ],
+                  for (final source in state.sources
+                      .where((s) => s.folderId.isEmpty))
+                    _SourceRow(state: state, source: source),
+                ],
                 if (available.isNotEmpty) ...[
                   const SizedBox(height: 26),
                   InkWell(
-                    onTap: () => setState(
-                        () => _showSuggested = !_showSuggested),
+                    onTap: () =>
+                        setState(() => _showSuggested = !_showSuggested),
                     child: Row(
                       children: [
                         MarkerTab(label: l10n.suggested, icon: Icons.rss_feed),
@@ -158,7 +310,6 @@ class _SourcesScreenState extends State<SourcesScreen> {
                               Checkbox(
                                 value: _selectedSuggested
                                     .contains(suggested.feedUrl),
-                                activeColor: VerlaColors.acento,
                                 onChanged: (_) => setState(() {
                                   if (_selectedSuggested
                                       .contains(suggested.feedUrl)) {
@@ -180,7 +331,8 @@ class _SourcesScreenState extends State<SourcesScreen> {
                                   children: [
                                     Text(suggested.name,
                                         style: const TextStyle(
-                                            fontSize: 14,
+                                            fontFamily: 'Lora',
+                                            fontSize: 14.5,
                                             fontWeight: FontWeight.w600)),
                                     Text(
                                       '${suggested.topic} · ${suggested.feedUrl}',
@@ -217,6 +369,149 @@ class _SourcesScreenState extends State<SourcesScreen> {
   }
 }
 
+/// Own folder form (create or rename) in a modal.
+Future<void> showFolderForm(BuildContext context, AppState state,
+    {Folder? folder}) async {
+  final l10n = AppLocalizations.of(context);
+  final controller = TextEditingController(text: folder?.name ?? '');
+  final saved = await confirmNameModal(context,
+      folder == null ? l10n.newFolder : l10n.renameFolder, l10n.saveFolder,
+      controller: controller);
+  if (saved != true) return;
+  try {
+    if (folder == null) {
+      await state.createFolder(controller.text.trim());
+    } else {
+      await state.renameFolder(folder.id, controller.text.trim());
+    }
+    if (context.mounted) showToast(context, l10n.saved);
+  } on Exception catch (error) {
+    if (context.mounted) showToast(context, errorMessage(context, error), error: true);
+  }
+}
+
+/// Own single-name modal (pastas).
+Future<bool> confirmNameModal(
+  BuildContext context,
+  String title,
+  String confirmLabel, {
+  required TextEditingController controller,
+}) async {
+  final l10n = AppLocalizations.of(context);
+  return await showDialog<bool>(
+    context: context,
+    builder: (context) => Dialog(
+      backgroundColor: VerlaColors.leitura,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 440),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 22, 24, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: Theme.of(context).textTheme.headlineMedium),
+              const SizedBox(height: 14),
+              VerlaField(controller: controller, label: l10n.folderName),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(context, false),
+                    child: Text(l10n.cancel),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton(
+                    onPressed: () => Navigator.pop(context, true),
+                    child: Text(confirmLabel),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  ) ?? false;
+}
+
+class _FolderRow extends StatelessWidget {
+  const _FolderRow({required this.state, required this.folder});
+
+  final AppState state;
+  final Folder folder;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 9),
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: VerlaColors.linha)),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.folder_outlined, size: 18, color: VerlaColors.indigo),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              folder.name,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                  fontFamily: 'Mulish', fontSize: 13.5, fontWeight: FontWeight.w600),
+            ),
+          ),
+          Text(
+            l10n.sourcesInFolder(folder.sourceCount),
+            style: tabular.merge(Theme.of(context).textTheme.bodySmall),
+          ),
+          const SizedBox(width: 6),
+          IconButton(
+            tooltip: l10n.moreActions,
+            icon: const Icon(Icons.more_vert, size: 18),
+            onPressed: () async {
+              final action = await pickOption<String>(
+                context,
+                title: folder.name,
+                options: [
+                  (value: 'rename', label: l10n.renameFolder, icon: Icons.edit_outlined),
+                  (value: 'delete', label: l10n.deleteFolder, icon: Icons.delete_outline),
+                ],
+              );
+              if (action == null || !context.mounted) return;
+              if (action == 'rename') {
+                if (context.mounted) {
+                  await showFolderForm(context, state, folder: folder);
+                }
+              } else {
+                final confirmed = await confirmModal(
+                  context,
+                  title: l10n.deleteFolder,
+                  body: l10n.deleteFolderConfirm(folder.name),
+                  confirmLabel: l10n.delete,
+                  destructive: true,
+                );
+                if (confirmed) {
+                  try {
+                    await state.deleteFolder(folder.id);
+                    if (context.mounted) showToast(context, l10n.folderDeleted);
+                  } on Exception catch (error) {
+                    if (context.mounted) {
+                      showToast(context, errorMessage(context, error), error: true);
+                    }
+                  }
+                }
+              }
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _SourceRow extends StatelessWidget {
   const _SourceRow({required this.state, required this.source});
 
@@ -226,14 +521,59 @@ class _SourceRow extends StatelessWidget {
   Future<void> _collect(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
     try {
-      final res =
-          await state.api.post('/api/sources/${source.id}/collect');
+      final res = await state.api.post('/api/sources/${source.id}/collect');
       await state.loadSources();
       await state.loadEdition();
       if (context.mounted) {
         showToast(
             context, l10n.collectedNew((res['inserted'] as num).toInt()));
       }
+    } on Exception catch (error) {
+      if (context.mounted) {
+        showToast(context, errorMessage(context, error), error: true);
+      }
+    }
+  }
+
+  Future<void> _moveFolder(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
+    final picked = await pickOption<String>(
+      context,
+      title: l10n.moveToFolder,
+      current: source.folderId.isEmpty ? '' : source.folderId,
+      options: [
+        (value: '', label: l10n.noFolder, icon: Icons.folder_open),
+        for (final folder in state.folders)
+          (value: folder.id, label: folder.name, icon: Icons.folder_outlined),
+        (value: '__new__', label: l10n.newFolder, icon: Icons.create_new_folder_outlined),
+      ],
+    );
+    if (picked == null || !context.mounted) return;
+    if (picked == '__new__') {
+      await showFolderForm(context, state);
+      if (state.folders.isEmpty || !context.mounted) return;
+      final second = await pickOption<String>(
+        context,
+        title: l10n.moveToFolder,
+        current: source.folderId,
+        options: [
+          (value: '', label: l10n.noFolder, icon: Icons.folder_open),
+          for (final folder in state.folders)
+            (value: folder.id, label: folder.name, icon: Icons.folder_outlined),
+        ],
+      );
+      if (second == null) return;
+      try {
+        await state.setSourceFolder(source.id, second);
+      } on Exception catch (error) {
+        if (context.mounted) {
+          showToast(context, errorMessage(context, error), error: true);
+        }
+      }
+      return;
+    }
+    try {
+      await state.setSourceFolder(source.id, picked);
     } on Exception catch (error) {
       if (context.mounted) {
         showToast(context, errorMessage(context, error), error: true);
@@ -254,7 +594,9 @@ class _SourceRow extends StatelessWidget {
     try {
       await state.api.delete('/api/sources/${source.id}');
       await state.loadSources();
+      await state.loadFolders();
       await state.loadEdition();
+      if (context.mounted) showToast(context, l10n.sourceDeleted);
     } on Exception catch (error) {
       if (context.mounted) {
         showToast(context, errorMessage(context, error), error: true);
@@ -289,7 +631,8 @@ class _SourceRow extends StatelessWidget {
                       child: Text(source.name,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                              fontSize: 14.5, fontWeight: FontWeight.w600)),
+                              fontFamily: 'Lora',
+                              fontSize: 15, fontWeight: FontWeight.w600)),
                     ),
                     if (source.topic.isNotEmpty) ...[
                       const SizedBox(width: 8),
@@ -331,14 +674,16 @@ class _SourceRow extends StatelessWidget {
                 if (context.mounted) {
                   await showSourceForm(context, state, source: source);
                 }
+              } else if (value == 'folder') {
+                await _moveFolder(context);
               } else if (value == 'delete') {
                 await _delete(context);
               }
             },
             itemBuilder: (context) => [
-              PopupMenuItem(
-                  value: 'collect', child: Text(l10n.collectNow)),
+              PopupMenuItem(value: 'collect', child: Text(l10n.collectNow)),
               PopupMenuItem(value: 'edit', child: Text(l10n.editSource)),
+              PopupMenuItem(value: 'folder', child: Text(l10n.moveToFolder)),
               PopupMenuItem(
                   value: 'delete', child: Text(l10n.deleteSource)),
             ],
@@ -349,15 +694,14 @@ class _SourceRow extends StatelessWidget {
   }
 }
 
-/// Add or edit a source in a modal, reusing the confirmation modal style.
-/// Feed validation stays inside the modal.
+/// Add or edit a source in a modal, with feed validation inside and the
+/// pasta picker.
 Future<void> showSourceForm(BuildContext context, AppState state,
     {Source? source}) {
   return showDialog<void>(
     context: context,
-    barrierColor: VerlaColors.tinta.withValues(alpha: 0.45),
     builder: (context) => Dialog(
-      backgroundColor: VerlaColors.superficie,
+      backgroundColor: VerlaColors.leitura,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 560),
@@ -383,6 +727,8 @@ class _SourceFormState extends State<_SourceForm> {
   late final _name = TextEditingController(text: widget.source?.name ?? '');
   final _topicDisplay = TextEditingController();
   final _newTopic = TextEditingController();
+  String _folderId = '';
+  String _folderLabel = '';
   bool _topicIsNew = false;
   late String _logo = widget.source?.logo ?? '';
   String? _validation;
@@ -410,6 +756,11 @@ class _SourceFormState extends State<_SourceForm> {
     } else {
       _topicDisplay.text = topic;
     }
+    _folderId = widget.source?.folderId ?? '';
+    _folderLabel = widget.state.folders
+        .where((f) => f.id == _folderId)
+        .map((f) => f.name)
+        .firstOrNull ?? '';
   }
 
   @override
@@ -447,6 +798,40 @@ class _SourceFormState extends State<_SourceForm> {
         _topicDisplay.text = picked;
       });
     }
+  }
+
+  Future<void> _pickFolder() async {
+    final l10n = AppLocalizations.of(context);
+    final picked = await pickOption<String>(
+      context,
+      title: l10n.folder,
+      current: _folderId,
+      options: [
+        (value: '', label: l10n.noFolder, icon: Icons.folder_open),
+        for (final folder in widget.state.folders)
+          (value: folder.id, label: folder.name, icon: Icons.folder_outlined),
+        (value: '__new__', label: l10n.newFolder,
+            icon: Icons.create_new_folder_outlined),
+      ],
+    );
+    if (picked == null) return;
+    if (picked == '__new__') {
+      await showFolderForm(context, widget.state);
+      final fresh = widget.state.folders;
+      if (!mounted || fresh.isEmpty) return;
+      setState(() {
+        _folderId = fresh.last.id;
+        _folderLabel = fresh.last.name;
+      });
+      return;
+    }
+    setState(() {
+      _folderId = picked;
+      _folderLabel = widget.state.folders
+          .where((f) => f.id == picked)
+          .map((f) => f.name)
+          .firstOrNull ?? '';
+    });
   }
 
   Future<void> _validate() async {
@@ -488,16 +873,19 @@ class _SourceFormState extends State<_SourceForm> {
           'name': _name.text.trim(),
           'topic': topic,
           'logo': _logo,
+          'folderId': _folderId,
         });
       } else {
         await widget.state.api.post('/api/sources', {
           'feedUrl': _feedUrl.text.trim(),
           'name': _name.text.trim(),
           'topic': topic,
+          'folderId': _folderId,
           if (_logo.startsWith('data:')) 'logo': _logo,
         });
       }
       await widget.state.loadSources();
+      await widget.state.loadFolders();
       await widget.state.loadEdition();
       if (mounted) {
         showToast(context, l10n.saved);
@@ -535,9 +923,7 @@ class _SourceFormState extends State<_SourceForm> {
                 ),
               ],
             ),
-            const SizedBox(height: 12),
-            const EditionRule(),
-            const SizedBox(height: 20),
+            const SizedBox(height: 16),
             VerlaField(
               controller: _feedUrl, label: l10n.feedUrl,
               keyboardType: TextInputType.url,
@@ -577,7 +963,8 @@ class _SourceFormState extends State<_SourceForm> {
               controller: _topicDisplay,
               readOnly: true,
               onTap: _pickTopic,
-              style: const TextStyle(fontSize: 14, color: VerlaColors.tinta),
+              style: const TextStyle(
+                  fontFamily: 'Mulish', fontSize: 14, color: VerlaColors.tinta),
               decoration: InputDecoration(
                 labelText: l10n.sourceTopic,
                 hintText: l10n.chooseTopic,
@@ -588,6 +975,19 @@ class _SourceFormState extends State<_SourceForm> {
               const SizedBox(height: 14),
               VerlaField(controller: _newTopic, label: l10n.newTopic),
             ],
+            const SizedBox(height: 14),
+            TextField(
+              controller: TextEditingController(text: _folderLabel),
+              readOnly: true,
+              onTap: _pickFolder,
+              style: const TextStyle(
+                  fontFamily: 'Mulish', fontSize: 14, color: VerlaColors.tinta),
+              decoration: InputDecoration(
+                labelText: l10n.folder,
+                hintText: l10n.noFolder,
+                suffixIcon: const Icon(Icons.arrow_drop_down),
+              ),
+            ),
             const SizedBox(height: 18),
             PhotoField(
               photo: _logo,

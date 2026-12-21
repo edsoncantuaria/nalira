@@ -48,6 +48,14 @@ class Api {
   Future<Json> get(String path) async => _decode(
       await _client.get(Uri.parse('$_effectiveBase$path'), headers: _headers));
 
+  /// Raw text body (OPML export).
+  Future<String> getRaw(String path) async {
+    final res = await _client.get(
+        Uri.parse('$_effectiveBase$path'), headers: _headers);
+    if (res.statusCode >= 400) throw ApiException(res.statusCode, 'erro');
+    return res.body;
+  }
+
   Future<Json> post(String path, [Json body = const {}]) async => _decode(
       await _client.post(Uri.parse('$_effectiveBase$path'),
           headers: _headers, body: jsonEncode(body)));
