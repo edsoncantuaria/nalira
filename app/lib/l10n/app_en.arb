@@ -266,7 +266,7 @@
     }
   },
   "moveToFolder": "Move to pasta",
-  "mySources": "My sources",
+  "mySources": "Sources",
   "topicsFollowed": "Followed topics",
   "topicsFollowedEmpty": "Follow a topic on the sources screen to lift it in the edition.",
   "sourcesTreeEmpty": "No source yet. Add one to start the edition.",

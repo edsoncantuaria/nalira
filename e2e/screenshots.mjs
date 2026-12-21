@@ -49,9 +49,12 @@ async function login(page) {
 
 async function clickText(page, text) {
   await page.evaluate((label) => {
-    const node = [...document.querySelectorAll('flt-semantics')]
-      .find((el) => (el.getAttribute('aria-label') ?? '').includes(label));
-    node?.click();
+    const nodes = [...document.querySelectorAll('flt-semantics')].filter((el) =>
+      (el.getAttribute('aria-label') ?? '').includes(label)
+      || (el.textContent ?? '').includes(label));
+    const leaf = nodes.find((el) => !el.querySelector('flt-semantics'))
+      ?? nodes[nodes.length - 1];
+    leaf?.click();
   }, text);
   await page.waitForTimeout(1100);
 }
@@ -66,17 +69,17 @@ await shot('leitura', 390, 844, async (page) => {
 });
 await shot('fontes', 1440, 900, async (page) => {
   await login(page);
-  await page.mouse.click(42, 155);
+  await clickText(page, 'Fontes');
   await page.waitForTimeout(1200);
 });
 await shot('salvos', 390, 844, async (page) => {
   await login(page);
-  await page.mouse.click(195, 812);
+  await clickText(page, 'Salvos');
   await page.waitForTimeout(1200);
 });
 await shot('conta', 1440, 900, async (page) => {
   await login(page);
-  await page.mouse.click(42, 335);
+  await clickText(page, 'Conta');
   await page.waitForTimeout(1200);
 });
 

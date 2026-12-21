@@ -593,7 +593,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get moveToFolder => 'Mover para pasta';
 
   @override
-  String get mySources => 'Minhas fontes';
+  String get mySources => 'Fontes';
 
   @override
   String get topicsFollowed => 'Tópicos seguidos';
@@ -1444,7 +1444,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get moveToFolder => 'Mover para pasta';
 
   @override
-  String get mySources => 'Minhas fontes';
+  String get mySources => 'Fontes';
 
   @override
   String get topicsFollowed => 'Tópicos seguidos';

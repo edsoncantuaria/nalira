@@ -23,8 +23,12 @@ the source link) and an e-mail digest at the chosen hour.
 - The edition opens with the lead story from followed topics, then
   sections by topic, unread markers and search over stories.
 - Reading the collected text, favorites, offline saving (the app caches
-  the edition and saved stories), read/unread marking and opening the
-  original.
+  the edition and saved stories), read/unread marking, mark-all-read with
+  undo and opening the original.
+- Folders group sources in the source column; OPML export and import move
+  the source list in and out with real feed validation on import.
+- Reading report on the account screen (read/unread, favorites, offline,
+  last 7 days, by topic) and a full data export of the account.
 - Summary on demand: the server sends only the collected text to
   OpenRouter (key and model by environment) and returns the summary with
   the source link. Without a key it fails with a clear error — it never
@@ -40,7 +44,9 @@ the source link) and an e-mail digest at the chosen hour.
 
 ## Stack
 
-- App: Flutter (Android + Web, iOS project included), Inter, gen-l10n
+- App: Flutter (Android + Web, iOS project included), Lora for headlines
+  and reading text plus Mulish for the interface (both embedded, OFL),
+  gen-l10n
   with `app_en.arb` (template), `app_pt_BR.arb` and `app_es.arb`.
 - Backend: Hono on Node 22+ with `node:sqlite`, a real RSS 2.0 / Atom /
   RDF parser (CDATA, namespaces, media, enclosures), nodemailer for SMTP.
@@ -92,6 +98,6 @@ and keep `DB_PATH` on persistent storage.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Inter is licensed under the SIL Open Font
-License (`app/assets/fonts/OFL.txt`). News content belongs to its sources;
+MIT — see [LICENSE](LICENSE). Lora and Mulish are licensed under the SIL
+Open Font License (`app/assets/fonts/`). News content belongs to its sources;
 Verla stores what the feeds publish and always links back to the original.

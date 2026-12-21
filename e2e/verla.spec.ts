@@ -45,20 +45,25 @@ async function fillByLabel(page: Page, label: RegExp, value: string) {
   }
 }
 
+/** Clicks the deepest semantics node whose label contains the text. */
 async function clickLabel(page: Page, label: string) {
   await page.evaluate((text) => {
-    const node = [...document.querySelectorAll('flt-semantics')]
-      .find((el) => (el.getAttribute('aria-label') ?? '').includes(text));
-    node?.click();
+    const nodes = [...document.querySelectorAll('flt-semantics')].filter((el) =>
+      (el.getAttribute('aria-label') ?? '').includes(text) ||
+      (el.textContent ?? '').includes(text));
+    const leaf = nodes.find((el) => !el.querySelector('flt-semantics'))
+      ?? nodes[nodes.length - 1];
+    leaf?.click();
   }, label);
-  await page.waitForTimeout(900);
+  await page.waitForTimeout(1000);
 }
-
 
 async function expectLabel(page: Page, label: string) {
   await page.waitForFunction(
-    (text) => [...document.querySelectorAll('flt-semantics')]
-      .some((el) => (el.getAttribute('aria-label') ?? '').includes(text) || (el.textContent ?? '').includes(text)),
+    (text) => [...document.querySelectorAll('[aria-label]')]
+      .some((el) => (el.getAttribute('aria-label') ?? '').includes(text)) ||
+      [...document.querySelectorAll('flt-semantics')]
+        .some((el) => (el.textContent ?? '').includes(text)),
     label, { timeout: 30_000 },
   );
 }
@@ -74,8 +79,8 @@ test('full flow: register, add source, read, summary error, pix checkout', async
   await page.getByRole('button', { name: 'Criar conta' }).click();
   await expectLabel(page, 'Edição do dia');
 
-  await page.mouse.click(42, 155); await page.waitForTimeout(1000);
-  await expectLabel(page, 'Fontes');
+  await clickLabel(page, 'Fontes');
+  await expectLabel(page, 'Adicionar fonte');
   await page.getByRole('button', { name: 'Adicionar fonte' }).first().click();
   await expect(page.getByRole('textbox', { name: /Endereço do feed/ })).toBeVisible();
   await page.waitForTimeout(500);
@@ -94,18 +99,19 @@ test('full flow: register, add source, read, summary error, pix checkout', async
   await page.mouse.move(720, 300);
   await page.waitForTimeout(800);
 
-  await page.mouse.click(42, 95); await page.waitForTimeout(1000);
+  await clickLabel(page, 'Edição');
   await expectLabel(page, 'Feira do centro abre');
   await clickLabel(page, 'Feira do centro abre');
   await expect(page.getByRole('button', { name: 'Resumir' })).toBeVisible();
   await page.getByRole('button', { name: 'Resumir' }).click();
   await expectLabel(page, 'resumos ainda não estão configurados');
+  await clickLabel(page, 'Fechar leitura');
+  await page.waitForTimeout(600);
 
-  await page.goBack();
-  await page.waitForTimeout(800);
-  await page.mouse.click(42, 335); await page.waitForTimeout(1000);
-  await expectLabel(page, 'Conta');
-  await page.getByRole('button', { name: /Plano e pagamentos/ }).click(); await page.waitForTimeout(1000);
+  await clickLabel(page, 'Conta');
+  await expectLabel(page, 'Plano e pagamentos');
+  await page.getByRole('button', { name: /Plano e pagamentos/ }).click();
+  await page.waitForTimeout(1000);
   await expectLabel(page, 'Forma de pagamento');
   await page.getByRole('button', { name: 'Começar pagamento' }).click();
   await expect(page.getByRole('button', { name: 'Copiar' })).toBeVisible({ timeout: 30_000 });
@@ -124,14 +130,14 @@ test('fontes: menu por linha, sugeridas recolhíveis e badge de não lidas', asy
   await clickLabel(page, 'não lidas');
   await page.waitForTimeout(900);
   await expectLabel(page, 'Cúpula fecha acordo');
-  await page.mouse.click(42, 155); await page.waitForTimeout(1000);
-  await expectLabel(page, 'Fontes');
-  await expect(page.getByRole('button', { name: 'Mais ações' }).first()).toBeVisible();
+  await clickLabel(page, 'Fontes');
+  await expectLabel(page, 'Mais ações');
   await page.getByRole('button', { name: 'Mais ações' }).first().click();
   await expectLabel(page, 'Coletar agora');
   await expectLabel(page, 'Editar');
   await expectLabel(page, 'Remover fonte');
   await page.keyboard.press('Escape');
+  await page.waitForTimeout(600);
   await expectLabel(page, 'FONTES PARA ADICIONAR NUM TOQUE');
 });
 

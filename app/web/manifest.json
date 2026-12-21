@@ -1,11 +1,11 @@
 {
-    "name": "verla",
-    "short_name": "verla",
+    "name": "Verla",
+    "short_name": "Verla",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#EEF0F4",
+    "theme_color": "#232946",
+    "description": "Verla: personalized news reader. Chosen sources, followed topics, one edition a day.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

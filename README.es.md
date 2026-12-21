@@ -23,8 +23,12 @@ el enlace de la fuente) y resumen por correo a la hora elegida.
 - La edición abre con el titular de los temas seguidos, luego secciones
   por tema, marcadores de no leída y búsqueda en las notas.
 - Lectura del texto recopilado, favoritos, guardado sin conexión (la app
-  guarda la edición y las notas guardadas), leída/no leída y apertura del
-  original.
+  guarda la edición y las notas guardadas), leída/no leída, marcar todo
+  como leído con deshacer y apertura del original.
+- Las carpetas agrupan fuentes en la columna de fuentes; la exportación e
+  importación OPML mueve la lista de fuentes con validación real al importar.
+- Informe de lectura en la cuenta (leídas/no leídas, favoritas, sin
+  conexión, últimos 7 días, por tema) y exportación completa de datos.
 - Resumen bajo demanda: el servidor envía solo el texto recopilado a OpenRouter
   (clave y modelo por entorno) y devuelve el resumen con el enlace de la
   fuente. Sin clave, falla con un error claro — nunca inventa un resumen.
@@ -39,7 +43,8 @@ el enlace de la fuente) y resumen por correo a la hora elegida.
 
 ## Stack
 
-- App: Flutter (Android + Web, proyecto iOS incluido), Inter, gen-l10n con
+- App: Flutter (Android + Web, proyecto iOS incluido), Lora en titulares
+  y texto de lectura y Mulish en la interfaz (incrustadas, OFL), gen-l10n con
   `app_en.arb` (template), `app_pt_BR.arb` y `app_es.arb`.
 - Backend: Hono en Node 22+ con `node:sqlite`, parser real de RSS 2.0 /
   Atom / RDF (CDATA, namespaces, medios, enclosures), nodemailer en SMTP.
@@ -91,7 +96,7 @@ y mantener `DB_PATH` en almacenamiento persistente.
 
 ## Licencia
 
-MIT — ver [LICENSE](LICENSE). Inter está licenciada bajo la SIL Open Font
+MIT — ver [LICENSE](LICENSE). Lora y Mulish están licenciadas bajo la SIL Open Font
 License (`app/assets/fonts/OFL.txt`). El contenido de las noticias es de
 sus fuentes; Verla guarda lo que los feeds publican y siempre enlaza el
 original.

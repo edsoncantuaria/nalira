@@ -42,7 +42,10 @@ class LandingScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _TopBar(state: state, onLogin: () => _openAuth(context, AuthMode.login)),
+                    _TopBar(
+                      state: state,
+                      onLogin: () => _openAuth(context, AuthMode.login),
+                    ),
                     SizedBox(height: wide ? 54 : 36),
                     wide
                         ? Row(
@@ -51,21 +54,20 @@ class LandingScreen extends StatelessWidget {
                               Expanded(
                                 flex: 10,
                                 child: _Hero(
-                                  onStart: () => _openAuth(context, AuthMode.register),
+                                  onStart: () =>
+                                      _openAuth(context, AuthMode.register),
                                 ),
                               ),
                               const SizedBox(width: 40),
-                              Expanded(
-                                flex: 11,
-                                child: _ProofFrame(),
-                              ),
+                              Expanded(flex: 11, child: _ProofFrame()),
                             ],
                           )
                         : Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               _Hero(
-                                onStart: () => _openAuth(context, AuthMode.register),
+                                onStart: () =>
+                                    _openAuth(context, AuthMode.register),
                               ),
                               const SizedBox(height: 36),
                               const _ProofFrame(),
@@ -99,44 +101,48 @@ class _TopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final narrow = MediaQuery.sizeOf(context).width < 420;
     return Row(
       children: [
         Container(
-          width: 28, height: 28,
+          width: 28,
+          height: 28,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: VerlaColors.acento,
             borderRadius: BorderRadius.circular(6),
           ),
-          child: const Icon(Icons.menu_book, size: 17, color: VerlaColors.leitura),
-        ),
-        const SizedBox(width: 9),
-        const Text(
-          'Verla',
-          style: TextStyle(
-            fontFamily: 'Lora',
-            fontSize: 17.5,
-            fontWeight: FontWeight.w600,
-            color: VerlaColors.tinta,
+          child: const Icon(
+            Icons.menu_book,
+            size: 17,
+            color: VerlaColors.leitura,
           ),
         ),
-        const Spacer(),
-        Flexible(
-          child: LangSwitch(
-            localeCode: state.localeCode,
-            label: l10n.language,
-            onChanged: state.setLocale,
-          ),
-        ),
-        Flexible(
-          child: TextButton(
-            style: TextButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 6),
-              minimumSize: const Size(0, 44),
+        if (!narrow) ...[
+          const SizedBox(width: 9),
+          const Text(
+            'Verla',
+            style: TextStyle(
+              fontFamily: 'Lora',
+              fontSize: 17.5,
+              fontWeight: FontWeight.w600,
+              color: VerlaColors.tinta,
             ),
-            onPressed: onLogin,
-            child: Text(l10n.landingHaveAccount, overflow: TextOverflow.ellipsis, maxLines: 1),
           ),
+        ],
+        const Spacer(),
+        LangSwitch(
+          localeCode: state.localeCode,
+          label: l10n.language,
+          onChanged: state.setLocale,
+        ),
+        TextButton(
+          style: TextButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            minimumSize: const Size(0, 44),
+          ),
+          onPressed: onLogin,
+          child: Text(l10n.landingHaveAccount, maxLines: 1),
         ),
       ],
     );
@@ -190,7 +196,10 @@ class _Hero extends StatelessWidget {
             minimumSize: const Size(0, 50),
             padding: const EdgeInsets.symmetric(horizontal: 26),
             textStyle: const TextStyle(
-                fontFamily: 'Mulish', fontSize: 14.5, fontWeight: FontWeight.w600),
+              fontFamily: 'Mulish',
+              fontSize: 14.5,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           onPressed: onStart,
           child: Text(l10n.landingStart),
@@ -225,9 +234,13 @@ class _ProofFrameState extends State<_ProofFrame> {
   bool get _reduce =>
       MediaQuery.of(context).disableAnimations ||
       WidgetsBinding
-          .instance.platformDispatcher.accessibilityFeatures.reduceMotion;
+          .instance
+          .platformDispatcher
+          .accessibilityFeatures
+          .reduceMotion;
 
-  Duration get _anim => _reduce ? Duration.zero : const Duration(milliseconds: 240);
+  Duration get _anim =>
+      _reduce ? Duration.zero : const Duration(milliseconds: 240);
 
   void _reset() {
     setState(() {
@@ -281,14 +294,18 @@ class _ProofFrameState extends State<_ProofFrame> {
                   child: Column(
                     children: [
                       Container(
-                        width: 24, height: 24,
+                        width: 24,
+                        height: 24,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           color: VerlaColors.acento,
                           borderRadius: BorderRadius.circular(5),
                         ),
-                        child: const Icon(Icons.menu_book,
-                            size: 14, color: VerlaColors.leitura),
+                        child: const Icon(
+                          Icons.menu_book,
+                          size: 14,
+                          color: VerlaColors.leitura,
+                        ),
                       ),
                       const SizedBox(height: 18),
                       for (final (icon, active) in [
@@ -367,9 +384,15 @@ class _ProofFrameState extends State<_ProofFrame> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.proofTopicsTitle, style: Theme.of(context).textTheme.headlineMedium),
+                Text(
+                  l10n.proofTopicsTitle,
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
                 const SizedBox(height: 6),
-                Text(l10n.proofTopicsBody, style: Theme.of(context).textTheme.bodySmall),
+                Text(
+                  l10n.proofTopicsBody,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
                 const SizedBox(height: 18),
                 MarkerTab(label: l10n.proofTopicsLabel),
                 const SizedBox(height: 10),
@@ -406,7 +429,9 @@ class _ProofFrameState extends State<_ProofFrame> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Icon(
-                                _topics.contains(topic) ? Icons.check : Icons.label_outline,
+                                _topics.contains(topic)
+                                    ? Icons.check
+                                    : Icons.label_outline,
                                 size: 15,
                                 color: _topics.contains(topic)
                                     ? VerlaColors.leitura
@@ -439,7 +464,10 @@ class _ProofFrameState extends State<_ProofFrame> {
           child: Text(l10n.proofAssemble),
         ),
         const SizedBox(height: 8),
-        Text(l10n.proofAssembleNote, style: Theme.of(context).textTheme.bodySmall),
+        Text(
+          l10n.proofAssembleNote,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
       ],
     );
   }
@@ -476,7 +504,9 @@ class _ProofFrameState extends State<_ProofFrame> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 11),
                     decoration: const BoxDecoration(
-                      border: Border(bottom: BorderSide(color: VerlaColors.linha)),
+                      border: Border(
+                        bottom: BorderSide(color: VerlaColors.linha),
+                      ),
                     ),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -484,7 +514,8 @@ class _ProofFrameState extends State<_ProofFrame> {
                         SizedBox(
                           width: 14,
                           child: Container(
-                            width: 6, height: 6,
+                            width: 6,
+                            height: 6,
                             margin: const EdgeInsets.only(top: 7),
                             decoration: BoxDecoration(
                               color: VerlaColors.acento,
@@ -534,7 +565,10 @@ class _ProofFrameState extends State<_ProofFrame> {
             ],
           ),
         ),
-        Text(l10n.proofEditionNote, style: Theme.of(context).textTheme.bodySmall),
+        Text(
+          l10n.proofEditionNote,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
       ],
     );
   }
@@ -577,7 +611,9 @@ class _ProofFrameState extends State<_ProofFrame> {
                       icon: Icon(
                         _favorite ? Icons.star : Icons.star_border,
                         size: 17,
-                        color: _favorite ? VerlaColors.acento : VerlaColors.tintaSecundaria,
+                        color: _favorite
+                            ? VerlaColors.acento
+                            : VerlaColors.tintaSecundaria,
                       ),
                       label: Text(l10n.proofFavorite),
                     ),
@@ -585,9 +621,13 @@ class _ProofFrameState extends State<_ProofFrame> {
                     OutlinedButton.icon(
                       onPressed: () => setState(() => _offline = !_offline),
                       icon: Icon(
-                        _offline ? Icons.download_done : Icons.download_outlined,
+                        _offline
+                            ? Icons.download_done
+                            : Icons.download_outlined,
                         size: 17,
-                        color: _offline ? VerlaColors.ok : VerlaColors.tintaSecundaria,
+                        color: _offline
+                            ? VerlaColors.ok
+                            : VerlaColors.tintaSecundaria,
                       ),
                       label: Text(l10n.proofOffline),
                     ),
@@ -627,10 +667,15 @@ class _ProofFrameState extends State<_ProofFrame> {
               children: [
                 MarkerTab(label: l10n.proofDigestTitle),
                 const SizedBox(height: 6),
-                Text(l10n.proofDigestHeading,
-                    style: Theme.of(context).textTheme.headlineMedium),
+                Text(
+                  l10n.proofDigestHeading,
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
                 const SizedBox(height: 6),
-                Text(l10n.proofDigestBody, style: Theme.of(context).textTheme.bodySmall),
+                Text(
+                  l10n.proofDigestBody,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
                 const SizedBox(height: 16),
                 Wrap(
                   spacing: 8,
@@ -684,16 +729,23 @@ class _ProofFrameState extends State<_ProofFrame> {
                           ),
                           child: Row(
                             children: [
-                              const Icon(Icons.mail_outline, size: 17, color: VerlaColors.ok),
+                              const Icon(
+                                Icons.mail_outline,
+                                size: 17,
+                                color: VerlaColors.ok,
+                              ),
                               const SizedBox(width: 9),
                               Expanded(
                                 child: Text(
-                                  l10n.proofDigestSent(_digestHour.toString().padLeft(2, '0')),
+                                  l10n.proofDigestSent(
+                                    _digestHour.toString().padLeft(2, '0'),
+                                  ),
                                   style: const TextStyle(
-                                      fontFamily: 'Mulish',
-                                      fontSize: 12.5,
-                                      fontWeight: FontWeight.w600,
-                                      color: VerlaColors.tinta),
+                                    fontFamily: 'Mulish',
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.w600,
+                                    color: VerlaColors.tinta,
+                                  ),
                                 ),
                               ),
                             ],
@@ -712,10 +764,7 @@ class _ProofFrameState extends State<_ProofFrame> {
               child: Text(l10n.proofBackReading),
             ),
             const Spacer(),
-            TextButton(
-              onPressed: _reset,
-              child: Text(l10n.proofReset),
-            ),
+            TextButton(onPressed: _reset, child: Text(l10n.proofReset)),
           ],
         ),
       ],
@@ -750,15 +799,17 @@ class _HowItWorks extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(
+                const SizedBox(
                   width: 30,
-                  child: Text(
-                    '0${i + 1}',
-                    style: const TextStyle(
-                      fontFamily: 'Mulish',
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: VerlaColors.acento,
+                  child: Padding(
+                    padding: EdgeInsets.only(top: 7),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: SizedBox(
+                        width: 9,
+                        height: 9,
+                        child: ColoredBox(color: VerlaColors.acento),
+                      ),
                     ),
                   ),
                 ),
@@ -766,11 +817,15 @@ class _HowItWorks extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(steps[i].$1,
-                          style: Theme.of(context).textTheme.titleMedium),
+                      Text(
+                        steps[i].$1,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
                       const SizedBox(height: 3),
-                      Text(steps[i].$2,
-                          style: Theme.of(context).textTheme.bodyMedium),
+                      Text(
+                        steps[i].$2,
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
                     ],
                   ),
                 ),
@@ -962,13 +1017,18 @@ class _Footer extends StatelessWidget {
         Row(
           children: [
             Container(
-              width: 22, height: 22,
+              width: 22,
+              height: 22,
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: VerlaColors.acento,
                 borderRadius: BorderRadius.circular(5),
               ),
-              child: const Icon(Icons.menu_book, size: 13, color: VerlaColors.leitura),
+              child: const Icon(
+                Icons.menu_book,
+                size: 13,
+                color: VerlaColors.leitura,
+              ),
             ),
             const SizedBox(width: 8),
             const Text(
@@ -988,7 +1048,10 @@ class _Footer extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 8),
-        Text(l10n.landingFooterNote, style: Theme.of(context).textTheme.bodySmall),
+        Text(
+          l10n.landingFooterNote,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
       ],
     );
   }

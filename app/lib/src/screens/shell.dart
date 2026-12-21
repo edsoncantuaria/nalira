@@ -54,19 +54,28 @@ class _ShellScreenState extends State<ShellScreen> {
       (icon: Icons.person_outline, label: l10n.navAccount),
     ];
     Widget pageFor(int index) => switch (index) {
-          0 => EditionScreen(state: widget.state),
-          1 => SourcesScreen(state: widget.state),
-          2 => SavedScreen(state: widget.state),
-          3 => SearchScreen(state: widget.state),
-          _ => AccountScreen(state: widget.state),
-        };
+      0 => EditionScreen(state: widget.state),
+      1 => SourcesScreen(state: widget.state),
+      2 => SavedScreen(state: widget.state),
+      3 => SearchScreen(state: widget.state),
+      _ => AccountScreen(state: widget.state),
+    };
 
     final width = MediaQuery.sizeOf(context).width;
     if (width < 1100) {
       return Scaffold(
-        body: SafeArea(child: IndexedStack(index: _index, children: [
-          pageFor(0), pageFor(1), pageFor(2), pageFor(3), pageFor(4),
-        ])),
+        body: SafeArea(
+          child: IndexedStack(
+            index: _index,
+            children: [
+              pageFor(0),
+              pageFor(1),
+              pageFor(2),
+              pageFor(3),
+              pageFor(4),
+            ],
+          ),
+        ),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _index,
           onDestinationSelected: (i) => setState(() => _index = i),
@@ -141,7 +150,6 @@ class _SourcesColumn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final collapsed = state.columnCollapsed;
     return ListenableBuilder(
       listenable: state,
       builder: (context, _) {
@@ -155,18 +163,24 @@ class _SourcesColumn extends StatelessWidget {
               children: [
                 const SizedBox(height: 16),
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: collapsedNow ? 10 : 16),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: collapsedNow ? 10 : 16,
+                  ),
                   child: Row(
                     children: [
                       Container(
-                        width: 28, height: 28,
+                        width: 28,
+                        height: 28,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           color: VerlaColors.acento,
                           borderRadius: BorderRadius.circular(6),
                         ),
-                        child: const Icon(Icons.menu_book,
-                            size: 17, color: VerlaColors.leitura),
+                        child: const Icon(
+                          Icons.menu_book,
+                          size: 17,
+                          color: VerlaColors.leitura,
+                        ),
                       ),
                       if (!collapsedNow) ...[
                         const SizedBox(width: 9),
@@ -203,23 +217,31 @@ class _SourcesColumn extends StatelessWidget {
                 ),
                 Padding(
                   padding: EdgeInsets.symmetric(
-                      horizontal: collapsedNow ? 8 : 12, vertical: 8),
+                    horizontal: collapsedNow ? 8 : 12,
+                    vertical: 8,
+                  ),
                   child: collapsedNow
                       ? IconButton(
                           tooltip: l10n.expandColumn,
-                          icon: const Icon(Icons.chevron_right,
-                              size: 22, color: VerlaColors.indigoTexto),
+                          icon: const Icon(
+                            Icons.chevron_right,
+                            size: 22,
+                            color: VerlaColors.indigoTexto,
+                          ),
                           onPressed: () => state.setColumnCollapsed(false),
                         )
                       : TextButton.icon(
                           onPressed: () => state.setColumnCollapsed(true),
                           icon: const Icon(Icons.chevron_left, size: 18),
-                          label: Text(l10n.collapseColumn,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                  fontFamily: 'Mulish',
-                                  fontSize: 12.5,
-                                  color: VerlaColors.indigoTexto)),
+                          label: Text(
+                            l10n.collapseColumn,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontFamily: 'Mulish',
+                              fontSize: 12.5,
+                              color: VerlaColors.indigoTexto,
+                            ),
+                          ),
                         ),
                 ),
               ],
@@ -274,7 +296,9 @@ class _NavItem extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: 'Mulish',
                         fontSize: 13.5,
-                        fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                        fontWeight: selected
+                            ? FontWeight.w600
+                            : FontWeight.w500,
                         color: color,
                       ),
                     ),
@@ -287,9 +311,7 @@ class _NavItem extends StatelessWidget {
       button: true,
       selected: selected,
       label: label,
-      child: collapsed
-          ? Tooltip(message: label, child: row)
-          : row,
+      child: collapsed ? Tooltip(message: label, child: row) : row,
     );
   }
 }
@@ -313,8 +335,12 @@ class _SourceTree extends StatelessWidget {
     if (action == null || !context.mounted) return;
     if (action == 'rename') {
       final controller = TextEditingController(text: folder.name);
-      final saved = await confirmNameModal(context, l10n.renameFolder, l10n.saveFolder,
-          controller: controller);
+      final saved = await confirmNameModal(
+        context,
+        l10n.renameFolder,
+        l10n.saveFolder,
+        controller: controller,
+      );
       if (saved == true) {
         try {
           await state.renameFolder(folder.id, controller.text.trim());
@@ -348,8 +374,7 @@ class _SourceTree extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final followedTopics =
-        state.topics.where((t) => t.followed).toList();
+    final followedTopics = state.topics.where((t) => t.followed).toList();
     final sourcesByFolder = <String, List<Source>>{};
     for (final source in state.sources) {
       sourcesByFolder.putIfAbsent(source.folderId, () => []).add(source);
@@ -382,7 +407,10 @@ class _SourceTree extends StatelessWidget {
           child: Text(
             l10n.foldersEmpty,
             style: const TextStyle(
-                fontFamily: 'Mulish', fontSize: 12, color: VerlaColors.indigoTexto),
+              fontFamily: 'Mulish',
+              fontSize: 12,
+              color: VerlaColors.indigoTexto,
+            ),
           ),
         ),
       const SizedBox(height: 14),
@@ -397,7 +425,10 @@ class _SourceTree extends StatelessWidget {
           child: Text(
             l10n.topicsFollowedEmpty,
             style: const TextStyle(
-                fontFamily: 'Mulish', fontSize: 12, color: VerlaColors.indigoTexto),
+              fontFamily: 'Mulish',
+              fontSize: 12,
+              color: VerlaColors.indigoTexto,
+            ),
           ),
         )
       else
@@ -405,7 +436,8 @@ class _SourceTree extends StatelessWidget {
           _TreeNode(
             icon: Icons.label_outline,
             label: topic.topic,
-            selected: state.scope.type == 'topic' && state.scope.label == topic.topic,
+            selected:
+                state.scope.type == 'topic' && state.scope.label == topic.topic,
             onTap: () => state.setScope(Scope.topic(topic.topic)),
           ),
       const SizedBox(height: 14),
@@ -420,7 +452,10 @@ class _SourceTree extends StatelessWidget {
           child: Text(
             l10n.sourcesTreeEmpty,
             style: const TextStyle(
-                fontFamily: 'Mulish', fontSize: 12, color: VerlaColors.indigoTexto),
+              fontFamily: 'Mulish',
+              fontSize: 12,
+              color: VerlaColors.indigoTexto,
+            ),
           ),
         )
       else ...[
@@ -432,10 +467,11 @@ class _SourceTree extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                  fontFamily: 'Mulish',
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w600,
-                  color: VerlaColors.indigoTexto),
+                fontFamily: 'Mulish',
+                fontSize: 11.5,
+                fontWeight: FontWeight.w600,
+                color: VerlaColors.indigoTexto,
+              ),
             ),
           ),
           for (final source in sourcesByFolder[folder.id] ?? const <Source>[])
@@ -448,10 +484,7 @@ class _SourceTree extends StatelessWidget {
       ],
       const SizedBox(height: 12),
     ];
-    return ListView(
-      padding: EdgeInsets.zero,
-      children: children,
-    );
+    return ListView(padding: EdgeInsets.zero, children: children);
   }
 }
 
@@ -482,9 +515,11 @@ class _TreeNode extends StatelessWidget {
         color: selected ? VerlaColors.indigoLinha : Colors.transparent,
         child: Row(
           children: [
-            Icon(icon,
-                size: 15,
-                color: selected ? VerlaColors.leitura : VerlaColors.indigoTexto),
+            Icon(
+              icon,
+              size: 15,
+              color: selected ? VerlaColors.leitura : VerlaColors.indigoTexto,
+            ),
             const SizedBox(width: 9),
             Expanded(
               child: Text(
@@ -495,7 +530,9 @@ class _TreeNode extends StatelessWidget {
                   fontFamily: 'Mulish',
                   fontSize: 13,
                   fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                  color: selected ? VerlaColors.leitura : VerlaColors.indigoTexto,
+                  color: selected
+                      ? VerlaColors.leitura
+                      : VerlaColors.indigoTexto,
                 ),
               ),
             ),
@@ -505,7 +542,11 @@ class _TreeNode extends StatelessWidget {
                 borderRadius: BorderRadius.circular(4),
                 child: Padding(
                   padding: const EdgeInsets.all(4),
-                  child: Icon(trailing, size: 15, color: VerlaColors.indigoTexto),
+                  child: Icon(
+                    trailing,
+                    size: 15,
+                    color: VerlaColors.indigoTexto,
+                  ),
                 ),
               ),
           ],
@@ -533,7 +574,12 @@ class _TreeSource extends StatelessWidget {
             : Colors.transparent,
         child: Row(
           children: [
-            PhotoAvatar(photo: source.logo, name: source.name, size: 18, radius: 4),
+            PhotoAvatar(
+              photo: source.logo,
+              name: source.name,
+              size: 18,
+              radius: 4,
+            ),
             const SizedBox(width: 9),
             Expanded(
               child: Text(
@@ -544,14 +590,20 @@ class _TreeSource extends StatelessWidget {
                   fontFamily: 'Mulish',
                   fontSize: 12.5,
                   fontWeight: FontWeight.w500,
-                  color: state.scope.type == 'source' && state.scope.id == source.id
+                  color:
+                      state.scope.type == 'source' &&
+                          state.scope.id == source.id
                       ? VerlaColors.leitura
                       : VerlaColors.indigoTexto,
                 ),
               ),
             ),
             if (source.lastError.isNotEmpty)
-              const Icon(Icons.error_outline, size: 13, color: Color(0xFFF2A493)),
+              const Icon(
+                Icons.error_outline,
+                size: 13,
+                color: Color(0xFFF2A493),
+              ),
           ],
         ),
       ),

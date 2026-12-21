@@ -2,10 +2,11 @@
 
 ## Não publicada
 
-- Layout da edição em coluna de jornal: manchete principal no topo e
-  seções em 2 colunas de manchetes com filete vertical no web (coluna
-  única no celular); na landing, as promessas viram uma folha de jornal
-  em 2 colunas com filete vertical, sem cartões empilhados.
+- Renovação mesa de leitura: coluna de fontes/pastas índigo colapsável,
+  rio de artigos em papel frio, leitura limpa em Lora com Mulish na
+  interface, vermelho editorial contido e landing com prova viva da
+  interface. Pastas de fontes, OPML importar/exportar, marcar tudo como
+  lido com desfazer, relatório de leitura e exportação de dados.
 
 ## 1.0.0 — 2026-12-12
 

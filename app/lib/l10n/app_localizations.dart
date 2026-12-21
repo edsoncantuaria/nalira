@@ -1178,7 +1178,7 @@ abstract class AppLocalizations {
   /// No description provided for @mySources.
   ///
   /// In en, this message translates to:
-  /// **'My sources'**
+  /// **'Sources'**
   String get mySources;
 
   /// No description provided for @topicsFollowed.

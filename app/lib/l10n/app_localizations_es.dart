@@ -595,7 +595,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get moveToFolder => 'Mover a carpeta';
 
   @override
-  String get mySources => 'Mis fuentes';
+  String get mySources => 'Fuentes';
 
   @override
   String get topicsFollowed => 'Temas seguidos';
