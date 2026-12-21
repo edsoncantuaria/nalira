@@ -99,10 +99,10 @@ class _AuthScreenState extends State<AuthScreen> {
                           onPressed: () => Navigator.of(context).maybePop(),
                         ),
                         const Text(
-                          'Verla',
+                          'Nalira',
                           style: TextStyle(
                             fontSize: 18, fontWeight: FontWeight.w600,
-                            color: VerlaColors.tinta,
+                            color: NaliraColors.tinta,
                           ),
                         ),
                       ],
@@ -114,14 +114,14 @@ class _AuthScreenState extends State<AuthScreen> {
                         style: Theme.of(context).textTheme.headlineLarge),
                     const SizedBox(height: 24),
                     if (_mode == AuthMode.register) ...[
-                      VerlaField(
+                      NaliraField(
                         controller: _name, label: l10n.name,
                         autofillHints: const [AutofillHints.name],
                       ),
                       const SizedBox(height: 14),
                     ],
                     if (_mode != AuthMode.reset) ...[
-                      VerlaField(
+                      NaliraField(
                         controller: _email, label: l10n.email,
                         keyboardType: TextInputType.emailAddress,
                         autofillHints: const [AutofillHints.email],
@@ -129,7 +129,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       const SizedBox(height: 14),
                     ],
                     if (_mode != AuthMode.forgot)
-                      VerlaField(
+                      NaliraField(
                         controller: _password,
                         label: _mode == AuthMode.reset
                             ? l10n.newPassword

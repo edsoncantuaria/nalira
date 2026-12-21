@@ -12,7 +12,7 @@ class ApiException implements Exception {
   String toString() => 'ApiException($status, $code)';
 }
 
-/// HTTP client for the Verla API. Base URL comes from --dart-define=API_URL
+/// HTTP client for the Nalira API. Base URL comes from --dart-define=API_URL
 /// and defaults to the same origin that served the web build.
 class Api {
   Api({String? baseUrl, http.Client? client})

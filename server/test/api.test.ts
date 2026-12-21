@@ -37,7 +37,7 @@ function makeDeps(env: Record<string, string> = {}): AppDeps {
   const config = loadConfig({
     ALLOW_PRIVATE_FEEDS: '1',
     PIX_KEY: 'leitor@exemplo.com',
-    PIX_NAME: 'VERLA',
+    PIX_NAME: 'NALIRA',
     PIX_CITY: 'RIO',
     PIX_WEBHOOK_SECRET: 'pix-secret',
     STRIPE_WEBHOOK_SECRET: 'whsec_test',

@@ -91,7 +91,7 @@ class _ShellScreenState extends State<ShellScreen> {
     final readerPane = widget.state.reading;
     final showPane = readerPane != null && (_index == 0 || _index == 3);
     return Scaffold(
-      backgroundColor: VerlaColors.papel,
+      backgroundColor: NaliraColors.papel,
       body: Row(
         children: [
           _SourcesColumn(
@@ -110,9 +110,9 @@ class _ShellScreenState extends State<ShellScreen> {
                           width: 470,
                           margin: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: VerlaColors.leitura,
+                            color: NaliraColors.leitura,
                             borderRadius: BorderRadius.circular(6),
-                            border: Border.all(color: VerlaColors.linha),
+                            border: Border.all(color: NaliraColors.linha),
                           ),
                           clipBehavior: Clip.antiAlias,
                           child: ReaderView(
@@ -156,7 +156,7 @@ class _SourcesColumn extends StatelessWidget {
         final collapsedNow = state.columnCollapsed;
         return Container(
           width: collapsedNow ? 64 : 236,
-          color: VerlaColors.indigo,
+          color: NaliraColors.indigo,
           child: SafeArea(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -173,23 +173,23 @@ class _SourcesColumn extends StatelessWidget {
                         height: 28,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: VerlaColors.acento,
+                          color: NaliraColors.acento,
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: const Icon(
                           Icons.menu_book,
                           size: 17,
-                          color: VerlaColors.leitura,
+                          color: NaliraColors.leitura,
                         ),
                       ),
                       if (!collapsedNow) ...[
                         const SizedBox(width: 9),
                         const Expanded(
                           child: Text(
-                            'Verla',
+                            'Nalira',
                             style: TextStyle(
                               fontFamily: 'Lora',
-                              color: VerlaColors.leitura,
+                              color: NaliraColors.leitura,
                               fontSize: 17,
                               fontWeight: FontWeight.w600,
                             ),
@@ -209,7 +209,7 @@ class _SourcesColumn extends StatelessWidget {
                     onTap: () => onSelect(i),
                   ),
                 const SizedBox(height: 6),
-                const Divider(height: 1, color: VerlaColors.indigoLinha),
+                const Divider(height: 1, color: NaliraColors.indigoLinha),
                 Expanded(
                   child: collapsedNow
                       ? const SizedBox.shrink()
@@ -226,7 +226,7 @@ class _SourcesColumn extends StatelessWidget {
                           icon: const Icon(
                             Icons.chevron_right,
                             size: 22,
-                            color: VerlaColors.indigoTexto,
+                            color: NaliraColors.indigoTexto,
                           ),
                           onPressed: () => state.setColumnCollapsed(false),
                         )
@@ -239,7 +239,7 @@ class _SourcesColumn extends StatelessWidget {
                             style: const TextStyle(
                               fontFamily: 'Mulish',
                               fontSize: 12.5,
-                              color: VerlaColors.indigoTexto,
+                              color: NaliraColors.indigoTexto,
                             ),
                           ),
                         ),
@@ -270,7 +270,7 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? VerlaColors.leitura : VerlaColors.indigoTexto;
+    final color = selected ? NaliraColors.leitura : NaliraColors.indigoTexto;
     final row = InkWell(
       onTap: onTap,
       child: Container(
@@ -279,7 +279,7 @@ class _NavItem extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: collapsed ? 0 : 10),
         alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
-          color: selected ? VerlaColors.indigoLinha : Colors.transparent,
+          color: selected ? NaliraColors.indigoLinha : Colors.transparent,
           borderRadius: BorderRadius.circular(6),
         ),
         child: collapsed
@@ -409,7 +409,7 @@ class _SourceTree extends StatelessWidget {
             style: const TextStyle(
               fontFamily: 'Mulish',
               fontSize: 12,
-              color: VerlaColors.indigoTexto,
+              color: NaliraColors.indigoTexto,
             ),
           ),
         ),
@@ -427,7 +427,7 @@ class _SourceTree extends StatelessWidget {
             style: const TextStyle(
               fontFamily: 'Mulish',
               fontSize: 12,
-              color: VerlaColors.indigoTexto,
+              color: NaliraColors.indigoTexto,
             ),
           ),
         )
@@ -454,7 +454,7 @@ class _SourceTree extends StatelessWidget {
             style: const TextStyle(
               fontFamily: 'Mulish',
               fontSize: 12,
-              color: VerlaColors.indigoTexto,
+              color: NaliraColors.indigoTexto,
             ),
           ),
         )
@@ -470,7 +470,7 @@ class _SourceTree extends StatelessWidget {
                 fontFamily: 'Mulish',
                 fontSize: 11.5,
                 fontWeight: FontWeight.w600,
-                color: VerlaColors.indigoTexto,
+                color: NaliraColors.indigoTexto,
               ),
             ),
           ),
@@ -512,13 +512,13 @@ class _TreeNode extends StatelessWidget {
       child: Container(
         height: 36,
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        color: selected ? VerlaColors.indigoLinha : Colors.transparent,
+        color: selected ? NaliraColors.indigoLinha : Colors.transparent,
         child: Row(
           children: [
             Icon(
               icon,
               size: 15,
-              color: selected ? VerlaColors.leitura : VerlaColors.indigoTexto,
+              color: selected ? NaliraColors.leitura : NaliraColors.indigoTexto,
             ),
             const SizedBox(width: 9),
             Expanded(
@@ -531,8 +531,8 @@ class _TreeNode extends StatelessWidget {
                   fontSize: 13,
                   fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                   color: selected
-                      ? VerlaColors.leitura
-                      : VerlaColors.indigoTexto,
+                      ? NaliraColors.leitura
+                      : NaliraColors.indigoTexto,
                 ),
               ),
             ),
@@ -545,7 +545,7 @@ class _TreeNode extends StatelessWidget {
                   child: Icon(
                     trailing,
                     size: 15,
-                    color: VerlaColors.indigoTexto,
+                    color: NaliraColors.indigoTexto,
                   ),
                 ),
               ),
@@ -570,7 +570,7 @@ class _TreeSource extends StatelessWidget {
         height: 36,
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
         color: state.scope.type == 'source' && state.scope.id == source.id
-            ? VerlaColors.indigoLinha
+            ? NaliraColors.indigoLinha
             : Colors.transparent,
         child: Row(
           children: [
@@ -593,8 +593,8 @@ class _TreeSource extends StatelessWidget {
                   color:
                       state.scope.type == 'source' &&
                           state.scope.id == source.id
-                      ? VerlaColors.leitura
-                      : VerlaColors.indigoTexto,
+                      ? NaliraColors.leitura
+                      : NaliraColors.indigoTexto,
                 ),
               ),
             ),

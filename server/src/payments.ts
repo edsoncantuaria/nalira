@@ -44,9 +44,9 @@ export function pixPayload(config: Config, amountCents: number, txid: string): s
     emv('53', '986') +
     emv('54', amount) +
     emv('58', 'BR') +
-    emv('59', ascii(config.pixName || 'VERLA', 25)) +
+    emv('59', ascii(config.pixName || 'NALIRA', 25)) +
     emv('60', ascii(config.pixCity || 'BRASIL', 15)) +
-    emv('62', emv('05', ascii(txid, 25) || 'VERLA'));
+    emv('62', emv('05', ascii(txid, 25) || 'NALIRA'));
   const withCrcTag = `${body}6304`;
   return withCrcTag + crc16(withCrcTag);
 }

@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'Verla';
+  String get appName => 'Nalira';
 
   @override
   String get landingKicker => 'A daily edition, from chosen sources';
@@ -20,7 +20,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get landingSub =>
-      'Trusted RSS and Atom feeds, followed topics, and Verla collects, deduplicates and lays out the edition — with favorites, offline reading and an e-mail digest.';
+      'Trusted RSS and Atom feeds, followed topics, and Nalira collects, deduplicates and lays out the edition — with favorites, offline reading and an e-mail digest.';
 
   @override
   String get landingStart => 'Start edition';
@@ -165,7 +165,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editionEmptyBody =>
-      'Add the first source for Verla to collect the first edition.';
+      'Add the first source for Nalira to collect the first edition.';
 
   @override
   String get addSource => 'Add a source';
@@ -254,7 +254,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sourcesEmptyBody =>
-      'Add a first source so Verla can collect a first edition.';
+      'Add a first source so Nalira can collect a first edition.';
 
   @override
   String get addSelected => 'Add selected';
@@ -487,7 +487,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get verlaConfirm => 'Confirm';
+  String get naliraConfirm => 'Confirm';
 
   @override
   String get undo => 'Undo';
@@ -844,7 +844,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get landingFooterNote =>
-      'News content belongs to its sources; Verla stores what the feeds publish and always links back to the original. Domains and payment providers are configured by environment at deploy time.';
+      'News content belongs to its sources; Nalira stores what the feeds publish and always links back to the original. Domains and payment providers are configured by environment at deploy time.';
 
   @override
   String get planNote =>

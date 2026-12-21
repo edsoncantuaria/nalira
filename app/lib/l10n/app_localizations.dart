@@ -104,7 +104,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'Verla'**
+  /// **'Nalira'**
   String get appName;
 
   /// No description provided for @landingKicker.
@@ -122,7 +122,7 @@ abstract class AppLocalizations {
   /// No description provided for @landingSub.
   ///
   /// In en, this message translates to:
-  /// **'Trusted RSS and Atom feeds, followed topics, and Verla collects, deduplicates and lays out the edition — with favorites, offline reading and an e-mail digest.'**
+  /// **'Trusted RSS and Atom feeds, followed topics, and Nalira collects, deduplicates and lays out the edition — with favorites, offline reading and an e-mail digest.'**
   String get landingSub;
 
   /// No description provided for @landingStart.
@@ -386,7 +386,7 @@ abstract class AppLocalizations {
   /// No description provided for @editionEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Add the first source for Verla to collect the first edition.'**
+  /// **'Add the first source for Nalira to collect the first edition.'**
   String get editionEmptyBody;
 
   /// No description provided for @addSource.
@@ -548,7 +548,7 @@ abstract class AppLocalizations {
   /// No description provided for @sourcesEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Add a first source so Verla can collect a first edition.'**
+  /// **'Add a first source so Nalira can collect a first edition.'**
   String get sourcesEmptyBody;
 
   /// No description provided for @addSelected.
@@ -983,11 +983,11 @@ abstract class AppLocalizations {
   /// **'by {author}'**
   String byAuthor(String author);
 
-  /// No description provided for @verlaConfirm.
+  /// No description provided for @naliraConfirm.
   ///
   /// In en, this message translates to:
   /// **'Confirm'**
-  String get verlaConfirm;
+  String get naliraConfirm;
 
   /// No description provided for @undo.
   ///
@@ -1622,7 +1622,7 @@ abstract class AppLocalizations {
   /// No description provided for @landingFooterNote.
   ///
   /// In en, this message translates to:
-  /// **'News content belongs to its sources; Verla stores what the feeds publish and always links back to the original. Domains and payment providers are configured by environment at deploy time.'**
+  /// **'News content belongs to its sources; Nalira stores what the feeds publish and always links back to the original. Domains and payment providers are configured by environment at deploy time.'**
   String get landingFooterNote;
 
   /// No description provided for @planNote.

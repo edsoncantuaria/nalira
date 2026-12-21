@@ -10,7 +10,7 @@ class AppLocalizationsPt extends AppLocalizations {
   AppLocalizationsPt([String locale = 'pt']) : super(locale);
 
   @override
-  String get appName => 'Verla';
+  String get appName => 'Nalira';
 
   @override
   String get landingKicker => 'Edição diária, a partir das fontes escolhidas';
@@ -20,7 +20,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get landingSub =>
-      'Feeds RSS e Atom de confiança, tópicos seguidos e a Verla coleta, deduplica e monta a edição — com favoritos, leitura offline e resumo por e-mail.';
+      'Feeds RSS e Atom de confiança, tópicos seguidos e a Nalira coleta, deduplica e monta a edição — com favoritos, leitura offline e resumo por e-mail.';
 
   @override
   String get landingStart => 'Começar edição';
@@ -165,7 +165,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get editionEmptyBody =>
-      'Cadastrar a primeira fonte para a Verla coletar a primeira edição.';
+      'Cadastrar a primeira fonte para a Nalira coletar a primeira edição.';
 
   @override
   String get addSource => 'Adicionar fonte';
@@ -254,7 +254,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get sourcesEmptyBody =>
-      'Adicionar a primeira fonte para a Verla coletar a primeira edição.';
+      'Adicionar a primeira fonte para a Nalira coletar a primeira edição.';
 
   @override
   String get addSelected => 'Adicionar selecionadas';
@@ -489,7 +489,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get verlaConfirm => 'Confirmar';
+  String get naliraConfirm => 'Confirmar';
 
   @override
   String get undo => 'Desfazer';
@@ -849,7 +849,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get landingFooterNote =>
-      'O conteúdo das notícias é das fontes; a Verla guarda o que os feeds publicam e sempre linka o original. Domínios e provedores de pagamento são configurados por ambiente no deploy.';
+      'O conteúdo das notícias é das fontes; a Nalira guarda o que os feeds publicam e sempre linka o original. Domínios e provedores de pagamento são configurados por ambiente no deploy.';
 
   @override
   String get planNote =>
@@ -861,7 +861,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   AppLocalizationsPtBr() : super('pt_BR');
 
   @override
-  String get appName => 'Verla';
+  String get appName => 'Nalira';
 
   @override
   String get landingKicker => 'Edição diária, a partir das fontes escolhidas';
@@ -871,7 +871,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get landingSub =>
-      'Feeds RSS e Atom de confiança, tópicos seguidos e a Verla coleta, deduplica e monta a edição — com favoritos, leitura offline e resumo por e-mail.';
+      'Feeds RSS e Atom de confiança, tópicos seguidos e a Nalira coleta, deduplica e monta a edição — com favoritos, leitura offline e resumo por e-mail.';
 
   @override
   String get landingStart => 'Começar edição';
@@ -1016,7 +1016,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get editionEmptyBody =>
-      'Cadastrar a primeira fonte para a Verla coletar a primeira edição.';
+      'Cadastrar a primeira fonte para a Nalira coletar a primeira edição.';
 
   @override
   String get addSource => 'Adicionar fonte';
@@ -1105,7 +1105,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get sourcesEmptyBody =>
-      'Adicionar a primeira fonte para a Verla coletar a primeira edição.';
+      'Adicionar a primeira fonte para a Nalira coletar a primeira edição.';
 
   @override
   String get addSelected => 'Adicionar selecionadas';
@@ -1340,7 +1340,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
-  String get verlaConfirm => 'Confirmar';
+  String get naliraConfirm => 'Confirmar';
 
   @override
   String get undo => 'Desfazer';
@@ -1700,7 +1700,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get landingFooterNote =>
-      'O conteúdo das notícias é das fontes; a Verla guarda o que os feeds publicam e sempre linka o original. Domínios e provedores de pagamento são configurados por ambiente no deploy.';
+      'O conteúdo das notícias é das fontes; a Nalira guarda o que os feeds publicam e sempre linka o original. Domínios e provedores de pagamento são configurados por ambiente no deploy.';
 
   @override
   String get planNote =>

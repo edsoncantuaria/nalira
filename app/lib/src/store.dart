@@ -44,7 +44,7 @@ class AppState extends ChangeNotifier {
     localeCode = prefs.getString('locale') ?? 'en';
     columnCollapsed = prefs.getBool('column_collapsed') ?? false;
     try {
-      final token = await _secure.read(key: 'verla_token');
+      final token = await _secure.read(key: 'nalira_token');
       if (token != null && token.isNotEmpty) {
         api.token = token;
         final res = await api.get('/api/auth/me');
@@ -69,7 +69,7 @@ class AppState extends ChangeNotifier {
   Future<void> _saveSession(String token, User signedUser) async {
     user = signedUser;
     localeCode = signedUser.locale;
-    await _secure.write(key: 'verla_token', value: token);
+    await _secure.write(key: 'nalira_token', value: token);
     notifyListeners();
   }
 
@@ -85,7 +85,7 @@ class AppState extends ChangeNotifier {
 
   Future<void> signOut() async {
     await api.logout();
-    await _secure.delete(key: 'verla_token');
+    await _secure.delete(key: 'nalira_token');
     user = null;
     edition = null;
     sources = [];

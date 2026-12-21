@@ -57,16 +57,16 @@ class LangSwitch extends StatelessWidget {
         style: OutlinedButton.styleFrom(
           minimumSize: const Size(0, 36),
           padding: const EdgeInsets.symmetric(horizontal: 8),
-          foregroundColor: onField ? VerlaColors.leitura : VerlaColors.tinta,
+          foregroundColor: onField ? NaliraColors.leitura : NaliraColors.tinta,
           side: BorderSide(
               color: onField
-                  ? VerlaColors.leitura.withValues(alpha: 0.5)
+                  ? NaliraColors.leitura.withValues(alpha: 0.5)
                   : const Color(0xFFC9D1D9)),
         ),
         onPressed: () async {
           final picked = await showModalBottomSheet<String>(
             context: context,
-            backgroundColor: VerlaColors.superficie,
+            backgroundColor: NaliraColors.superficie,
             shape: const RoundedRectangleBorder(
               borderRadius: BorderRadius.vertical(top: Radius.circular(6)),
             ),
@@ -99,12 +99,12 @@ class LangSwitch extends StatelessWidget {
                         subtitle: Text(
                           option.short,
                           style: const TextStyle(
-                            color: VerlaColors.tintaSecundaria,
+                            color: NaliraColors.tintaSecundaria,
                             fontSize: 12,
                           ),
                         ),
                         trailing: option.code == localeCode
-                            ? const Icon(Icons.check, color: VerlaColors.acento)
+                            ? const Icon(Icons.check, color: NaliraColors.acento)
                             : null,
                         selected: option.code == localeCode,
                         onTap: () => Navigator.pop(context, option.code),
@@ -132,7 +132,7 @@ class LangSwitch extends StatelessWidget {
             Icon(
               Icons.expand_more,
               size: 16,
-              color: onField ? VerlaColors.leitura : VerlaColors.tintaSecundaria,
+              color: onField ? NaliraColors.leitura : NaliraColors.tintaSecundaria,
             ),
           ],
         ),

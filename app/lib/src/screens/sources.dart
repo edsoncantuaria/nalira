@@ -70,9 +70,9 @@ class _SourcesScreenState extends State<SourcesScreen> {
     final l10n = AppLocalizations.of(context);
     try {
       final xml = await widget.state.exportOpml();
-      final saved = await downloadFile('verla-fontes.opml', xml,
+      final saved = await downloadFile('nalira-fontes.opml', xml,
           mime: 'text/x-opml');
-      if (mounted) showToast(context, l10n.opmlExported(saved ?? 'verla-fontes.opml'));
+      if (mounted) showToast(context, l10n.opmlExported(saved ?? 'nalira-fontes.opml'));
     } on Exception catch (error) {
       if (mounted) showToast(context, errorMessage(context, error), error: true);
     }
@@ -104,7 +104,7 @@ class _SourcesScreenState extends State<SourcesScreen> {
     return showDialog<String>(
       context: context,
       builder: (context) => Dialog(
-        backgroundColor: VerlaColors.leitura,
+        backgroundColor: NaliraColors.leitura,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 520),
@@ -252,7 +252,7 @@ class _SourcesScreenState extends State<SourcesScreen> {
                               fontFamily: 'Mulish',
                               fontSize: 12.5,
                               fontWeight: FontWeight.w600,
-                              color: VerlaColors.tintaSecundaria),
+                              color: NaliraColors.tintaSecundaria),
                         ),
                       ),
                       for (final source in state.sources
@@ -281,7 +281,7 @@ class _SourcesScreenState extends State<SourcesScreen> {
                               ? Icons.expand_less
                               : Icons.expand_more,
                           size: 18,
-                          color: VerlaColors.tintaSecundaria,
+                          color: NaliraColors.tintaSecundaria,
                         ),
                       ],
                     ),
@@ -303,7 +303,7 @@ class _SourcesScreenState extends State<SourcesScreen> {
                           decoration: const BoxDecoration(
                             border: Border(
                                 bottom:
-                                    BorderSide(color: VerlaColors.linha)),
+                                    BorderSide(color: NaliraColors.linha)),
                           ),
                           child: Row(
                             children: [
@@ -401,7 +401,7 @@ Future<bool> confirmNameModal(
   return await showDialog<bool>(
     context: context,
     builder: (context) => Dialog(
-      backgroundColor: VerlaColors.leitura,
+      backgroundColor: NaliraColors.leitura,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 440),
@@ -413,7 +413,7 @@ Future<bool> confirmNameModal(
             children: [
               Text(title, style: Theme.of(context).textTheme.headlineMedium),
               const SizedBox(height: 14),
-              VerlaField(controller: controller, label: l10n.folderName),
+              NaliraField(controller: controller, label: l10n.folderName),
               const SizedBox(height: 20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
@@ -449,11 +449,11 @@ class _FolderRow extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 9),
       decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: VerlaColors.linha)),
+        border: Border(bottom: BorderSide(color: NaliraColors.linha)),
       ),
       child: Row(
         children: [
-          const Icon(Icons.folder_outlined, size: 18, color: VerlaColors.indigo),
+          const Icon(Icons.folder_outlined, size: 18, color: NaliraColors.indigo),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
@@ -614,7 +614,7 @@ class _SourceRow extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 11),
       decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: VerlaColors.linha)),
+        border: Border(bottom: BorderSide(color: NaliraColors.linha)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -652,12 +652,12 @@ class _SourceRow extends StatelessWidget {
                   Row(
                     children: [
                       const Icon(Icons.error_outline,
-                          size: 14, color: VerlaColors.erro),
+                          size: 14, color: NaliraColors.erro),
                       const SizedBox(width: 5),
                       Expanded(
                         child: Text(source.lastError,
                             style: const TextStyle(
-                                fontSize: 12, color: VerlaColors.erro)),
+                                fontSize: 12, color: NaliraColors.erro)),
                       ),
                     ],
                   ),
@@ -701,7 +701,7 @@ Future<void> showSourceForm(BuildContext context, AppState state,
   return showDialog<void>(
     context: context,
     builder: (context) => Dialog(
-      backgroundColor: VerlaColors.leitura,
+      backgroundColor: NaliraColors.leitura,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 560),
@@ -924,7 +924,7 @@ class _SourceFormState extends State<_SourceForm> {
               ],
             ),
             const SizedBox(height: 16),
-            VerlaField(
+            NaliraField(
               controller: _feedUrl, label: l10n.feedUrl,
               keyboardType: TextInputType.url,
             ),
@@ -945,7 +945,7 @@ class _SourceFormState extends State<_SourceForm> {
                         ? Icons.check_circle_outline
                         : Icons.error_outline,
                     size: 18,
-                    color: _valid ? VerlaColors.ok : VerlaColors.erro,
+                    color: _valid ? NaliraColors.ok : NaliraColors.erro,
                   ),
                   const SizedBox(width: 8),
                   Expanded(
@@ -957,14 +957,14 @@ class _SourceFormState extends State<_SourceForm> {
               ),
             ],
             const SizedBox(height: 18),
-            VerlaField(controller: _name, label: l10n.sourceName),
+            NaliraField(controller: _name, label: l10n.sourceName),
             const SizedBox(height: 14),
             TextField(
               controller: _topicDisplay,
               readOnly: true,
               onTap: _pickTopic,
               style: const TextStyle(
-                  fontFamily: 'Mulish', fontSize: 14, color: VerlaColors.tinta),
+                  fontFamily: 'Mulish', fontSize: 14, color: NaliraColors.tinta),
               decoration: InputDecoration(
                 labelText: l10n.sourceTopic,
                 hintText: l10n.chooseTopic,
@@ -973,7 +973,7 @@ class _SourceFormState extends State<_SourceForm> {
             ),
             if (_topicIsNew) ...[
               const SizedBox(height: 14),
-              VerlaField(controller: _newTopic, label: l10n.newTopic),
+              NaliraField(controller: _newTopic, label: l10n.newTopic),
             ],
             const SizedBox(height: 14),
             TextField(
@@ -981,7 +981,7 @@ class _SourceFormState extends State<_SourceForm> {
               readOnly: true,
               onTap: _pickFolder,
               style: const TextStyle(
-                  fontFamily: 'Mulish', fontSize: 14, color: VerlaColors.tinta),
+                  fontFamily: 'Mulish', fontSize: 14, color: NaliraColors.tinta),
               decoration: InputDecoration(
                 labelText: l10n.folder,
                 hintText: l10n.noFolder,

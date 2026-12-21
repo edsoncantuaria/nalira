@@ -95,7 +95,7 @@ export async function startStack() {
   });
   await new Promise((resolve) => feedServer.listen(FEED_PORT, resolve));
 
-  const dir = mkdtempSync(join(tmpdir(), 'verla-e2e-'));
+  const dir = mkdtempSync(join(tmpdir(), 'nalira-e2e-'));
   const webRoot = new URL('../app/build/web', import.meta.url).pathname;
   const server = spawn('npx', ['tsx', 'src/index.ts'], {
     cwd: new URL('../server', import.meta.url).pathname,
@@ -105,7 +105,7 @@ export async function startStack() {
       DB_PATH: join(dir, 'e2e.db'),
       ALLOW_PRIVATE_FEEDS: '1',
       PIX_KEY: 'leitor@exemplo.com',
-      PIX_NAME: 'VERLA',
+      PIX_NAME: 'NALIRA',
       PIX_CITY: 'RIO',
       PUBLIC_BASE_URL: API,
       WEB_ROOT: webRoot,

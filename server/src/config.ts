@@ -24,7 +24,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   const smtpHost = env.SMTP_HOST ?? '';
   return {
     port: Number(env.PORT ?? 8787),
-    dbPath: env.DB_PATH ?? 'data/verla.db',
+    dbPath: env.DB_PATH ?? 'data/nalira.db',
     publicBaseUrl: (env.PUBLIC_BASE_URL ?? 'http://localhost:8787').replace(/\/$/, ''),
     smtp: smtpHost
       ? {
@@ -32,7 +32,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
           port: Number(env.SMTP_PORT ?? 587),
           user: env.SMTP_USER ?? '',
           pass: env.SMTP_PASS ?? '',
-          from: env.SMTP_FROM ?? env.SMTP_USER ?? 'verla@localhost',
+          from: env.SMTP_FROM ?? env.SMTP_USER ?? 'nalira@localhost',
         }
       : null,
     openRouterKey: env.OPENROUTER_API_KEY ?? '',
@@ -45,7 +45,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     stripeWebhookSecret: env.STRIPE_WEBHOOK_SECRET ?? '',
     stripeBaseUrl: (env.STRIPE_BASE_URL ?? 'https://api.stripe.com').replace(/\/$/, ''),
     pixKey: env.PIX_KEY ?? '',
-    pixName: env.PIX_NAME ?? 'VERLA',
+    pixName: env.PIX_NAME ?? 'NALIRA',
     pixCity: env.PIX_CITY ?? 'BRASIL',
     pixWebhookSecret: env.PIX_WEBHOOK_SECRET ?? '',
     // Only for automated tests with a local feed double; never set in production.

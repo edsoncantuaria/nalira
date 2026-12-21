@@ -2,6 +2,9 @@
 
 ## Não publicada
 
+- Nome Nalira (na-LI-ra) adotado no produto, no repositório e nos
+  identificadores; capturas e imagem social regeneradas.
+
 - Renovação mesa de leitura: coluna de fontes/pastas índigo colapsável,
   rio de artigos em papel frio, leitura limpa em Lora com Mulish na
   interface, vermelho editorial contido e landing com prova viva da

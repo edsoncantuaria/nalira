@@ -118,7 +118,7 @@ class _BillingScreenState extends State<BillingScreen> {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: VerlaColors.superficie,
+        backgroundColor: NaliraColors.superficie,
         surfaceTintColor: Colors.transparent,
         title: Text(l10n.billingTitle,
             style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
@@ -234,7 +234,7 @@ class _BillingScreenState extends State<BillingScreen> {
                         ),
                         if (_payPart) ...[
                           const SizedBox(height: 8),
-                          VerlaField(
+                          NaliraField(
                             controller: _amount,
                             label: l10n.amountNow,
                             keyboardType: const TextInputType.numberWithOptions(
@@ -267,8 +267,8 @@ class _BillingScreenState extends State<BillingScreen> {
                           Container(
                             padding: const EdgeInsets.all(14),
                             decoration: BoxDecoration(
-                              color: VerlaColors.superficie,
-                              border: Border.all(color: VerlaColors.linha),
+                              color: NaliraColors.superficie,
+                              border: Border.all(color: NaliraColors.linha),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: SelectableText(
@@ -309,7 +309,7 @@ class _BillingScreenState extends State<BillingScreen> {
                               decoration: const BoxDecoration(
                                 border: Border(
                                     bottom:
-                                        BorderSide(color: VerlaColors.linha)),
+                                        BorderSide(color: NaliraColors.linha)),
                               ),
                               child: Row(
                                 children: [
@@ -321,8 +321,8 @@ class _BillingScreenState extends State<BillingScreen> {
                                             : Icons.schedule_outlined,
                                     size: 19,
                                     color: payment.status == 'paid'
-                                        ? VerlaColors.ok
-                                        : VerlaColors.aviso,
+                                        ? NaliraColors.ok
+                                        : NaliraColors.aviso,
                                   ),
                                   const SizedBox(width: 10),
                                   Expanded(
@@ -392,9 +392,9 @@ class _PlanBox extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: VerlaColors.superficie,
+        color: NaliraColors.superficie,
         border: Border.all(
-          color: current ? VerlaColors.acento : VerlaColors.linha,
+          color: current ? NaliraColors.acento : NaliraColors.linha,
           width: current ? 1.6 : 1,
         ),
         borderRadius: BorderRadius.circular(6),
@@ -411,13 +411,13 @@ class _PlanBox extends StatelessWidget {
                   text: price,
                   style: tabular.copyWith(
                     fontSize: 24, fontWeight: FontWeight.w600,
-                    color: VerlaColors.tinta,
+                    color: NaliraColors.tinta,
                   ),
                 ),
                 TextSpan(
                   text: perMonth,
                   style: const TextStyle(
-                    fontSize: 13, color: VerlaColors.tintaSecundaria,
+                    fontSize: 13, color: NaliraColors.tintaSecundaria,
                   ),
                 ),
               ],
@@ -456,10 +456,10 @@ class _Choice extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(
             color: selected
-                ? VerlaColors.acentoSuave
-                : VerlaColors.superficie,
+                ? NaliraColors.acentoSuave
+                : NaliraColors.superficie,
             border: Border.all(
-              color: selected ? VerlaColors.acento : VerlaColors.linha,
+              color: selected ? NaliraColors.acento : NaliraColors.linha,
               width: selected ? 1.6 : 1,
             ),
             borderRadius: BorderRadius.circular(6),
@@ -468,7 +468,7 @@ class _Choice extends StatelessWidget {
             label,
             style: TextStyle(
               fontSize: 13.5, fontWeight: FontWeight.w600,
-              color: selected ? VerlaColors.tinta : VerlaColors.tintaSecundaria,
+              color: selected ? NaliraColors.tinta : NaliraColors.tintaSecundaria,
             ),
           ),
         ),

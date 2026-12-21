@@ -1,9 +1,9 @@
 {
   "@@locale": "en",
-  "appName": "Verla",
+  "appName": "Nalira",
   "landingKicker": "A daily edition, from chosen sources",
   "landingHeadline": "Chosen news, in one edition a day.",
-  "landingSub": "Trusted RSS and Atom feeds, followed topics, and Verla collects, deduplicates and lays out the edition — with favorites, offline reading and an e-mail digest.",
+  "landingSub": "Trusted RSS and Atom feeds, followed topics, and Nalira collects, deduplicates and lays out the edition — with favorites, offline reading and an e-mail digest.",
   "landingStart": "Start edition",
   "landingHaveAccount": "Already have an account",
   "landingRule1Title": "Sources, validated",
@@ -68,7 +68,7 @@
     }
   },
   "editionEmptyTitle": "Edition is empty",
-  "editionEmptyBody": "Add the first source for Verla to collect the first edition.",
+  "editionEmptyBody": "Add the first source for Nalira to collect the first edition.",
   "addSource": "Add a source",
   "offlineBanner": "Offline — showing the saved edition",
   "read": "Read",
@@ -112,7 +112,7 @@
   "saveSource": "Save source",
   "suggested": "Sources to add in one tap",
   "sourcesEmptyTitle": "No sources yet",
-  "sourcesEmptyBody": "Add a first source so Verla can collect a first edition.",
+  "sourcesEmptyBody": "Add a first source so Nalira can collect a first edition.",
   "addSelected": "Add selected",
   "newTopic": "New topic",
   "chooseTopic": "Choose a topic",
@@ -213,7 +213,7 @@
       }
     }
   },
-  "verlaConfirm": "Confirm",
+  "naliraConfirm": "Confirm",
   "undo": "Undo",
   "markAllRead": "Mark all as read",
   "markedAllRead": "Stories marked as read",
@@ -371,6 +371,6 @@
   "faq3A": "R$ 19.90 a month, with Pix, Mercado Pago or Stripe, in 1 to 12 installments. Part can be paid now and the rest later; the plan turns on only when fully paid.",
   "faq4Q": "Where does the reading happen?",
   "faq4A": "On Android, on the web and on iOS. The edition caches for offline reading, and every account state (sources, pastas, favorites, read marks) syncs on sign-in.",
-  "landingFooterNote": "News content belongs to its sources; Verla stores what the feeds publish and always links back to the original. Domains and payment providers are configured by environment at deploy time.",
+  "landingFooterNote": "News content belongs to its sources; Nalira stores what the feeds publish and always links back to the original. Domains and payment providers are configured by environment at deploy time.",
   "planNote": "Payment providers are configured by environment at deploy; a provider without a key fails with a clear error."
 }

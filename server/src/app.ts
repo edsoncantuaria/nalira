@@ -27,7 +27,7 @@ const MIME: Record<string, string> = {
 export function createApp(deps: AppDeps): Hono<Env> {
   const app = new Hono<Env>();
   app.use('/api/*', cors());
-  app.get('/api/health', (c) => c.json({ ok: true, service: 'verla' }));
+  app.get('/api/health', (c) => c.json({ ok: true, service: 'nalira' }));
   // Signed webhooks first: they carry no reader session.
   app.route('/api/webhooks', webhookRoutes(deps));
   app.route('/api/auth', authRoutes(deps));
@@ -43,7 +43,7 @@ export function createApp(deps: AppDeps): Hono<Env> {
     if (c.req.path.startsWith('/api/')) return c.json({ error: 'nao_encontrado' }, 404);
     const index = join(webRoot, 'index.html');
     if (!existsSync(index)) {
-      return c.text('Verla API. Build the web app with: npm run build:web', 200);
+      return c.text('Nalira API. Build the web app with: npm run build:web', 200);
     }
     const requested = normalize(join(webRoot, c.req.path));
     if (requested.startsWith(webRoot) && existsSync(requested) && statSync(requested).isFile()) {

@@ -4,17 +4,17 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:verla/l10n/app_localizations.dart';
-import 'package:verla/src/models.dart';
-import 'package:verla/src/screens/landing.dart';
-import 'package:verla/src/store.dart';
-import 'package:verla/src/theme.dart';
-import 'package:verla/src/article_widgets.dart';
-import 'package:verla/src/widgets.dart';
+import 'package:nalira/l10n/app_localizations.dart';
+import 'package:nalira/src/models.dart';
+import 'package:nalira/src/screens/landing.dart';
+import 'package:nalira/src/store.dart';
+import 'package:nalira/src/theme.dart';
+import 'package:nalira/src/article_widgets.dart';
+import 'package:nalira/src/widgets.dart';
 
 Widget wrap(Widget child, {Locale locale = const Locale('en')}) {
   return MaterialApp(
-    theme: verlaTheme(),
+    theme: naliraTheme(),
     locale: locale,
     supportedLocales: const [Locale('en'), Locale('pt', 'BR'), Locale('es')],
     localizationsDelegates: const [

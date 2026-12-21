@@ -196,7 +196,7 @@ export async function fetchFeed(feedUrl: string, options: FetchFeedOptions): Pro
     const res = await doFetch(url.toString(), {
       signal: controller.signal,
       headers: {
-        'user-agent': 'Verla/1.0 (+https://verla.local) feed reader',
+        'user-agent': 'Nalira/1.0 (+https://nalira.local) feed reader',
         accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml',
       },
       redirect: 'follow',

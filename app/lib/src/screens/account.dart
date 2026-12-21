@@ -52,11 +52,11 @@ class _AccountScreenState extends State<AccountScreen> {
     try {
       final res = await widget.state.api.get('/api/export');
       final saved = await downloadFile(
-        'verla-dados.json',
+        'nalira-dados.json',
         const JsonEncoder.withIndent('  ').convert(res),
         mime: 'application/json',
       );
-      if (mounted) showToast(context, l10n.exportDone(saved ?? 'verla-dados.json'));
+      if (mounted) showToast(context, l10n.exportDone(saved ?? 'nalira-dados.json'));
     } on Exception catch (error) {
       if (mounted) showToast(context, errorMessage(context, error), error: true);
     }
@@ -114,9 +114,9 @@ class _AccountScreenState extends State<AccountScreen> {
     final next = TextEditingController();
     final confirmed = await showDialog<bool>(
       context: context,
-      barrierColor: VerlaColors.tinta.withValues(alpha: 0.45),
+      barrierColor: NaliraColors.tinta.withValues(alpha: 0.45),
       builder: (context) => Dialog(
-        backgroundColor: VerlaColors.superficie,
+        backgroundColor: NaliraColors.superficie,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 440),
@@ -131,12 +131,12 @@ class _AccountScreenState extends State<AccountScreen> {
                 Text(l10n.changePassword,
                     style: Theme.of(context).textTheme.headlineMedium),
                 const SizedBox(height: 16),
-                VerlaField(
+                NaliraField(
                     controller: current,
                     label: l10n.currentPassword,
                     obscure: true),
                 const SizedBox(height: 12),
-                VerlaField(
+                NaliraField(
                     controller: next, label: l10n.newPassword, obscure: true),
                 const SizedBox(height: 20),
                 Row(
@@ -177,9 +177,9 @@ class _AccountScreenState extends State<AccountScreen> {
     final password = TextEditingController();
     final confirmed = await showDialog<bool>(
       context: context,
-      barrierColor: VerlaColors.tinta.withValues(alpha: 0.45),
+      barrierColor: NaliraColors.tinta.withValues(alpha: 0.45),
       builder: (context) => Dialog(
-        backgroundColor: VerlaColors.superficie,
+        backgroundColor: NaliraColors.superficie,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 440),
@@ -197,7 +197,7 @@ class _AccountScreenState extends State<AccountScreen> {
                 Text(l10n.deleteAccountConfirm,
                     style: Theme.of(context).textTheme.bodyMedium),
                 const SizedBox(height: 16),
-                VerlaField(
+                NaliraField(
                     controller: password, label: l10n.password, obscure: true),
                 const SizedBox(height: 20),
                 Row(
@@ -210,7 +210,7 @@ class _AccountScreenState extends State<AccountScreen> {
                     const SizedBox(width: 8),
                     FilledButton(
                       style: FilledButton.styleFrom(
-                          backgroundColor: VerlaColors.erro),
+                          backgroundColor: NaliraColors.erro),
                       onPressed: () => Navigator.pop(context, true),
                       child: Text(l10n.deleteAccount),
                     ),
@@ -260,7 +260,7 @@ class _AccountScreenState extends State<AccountScreen> {
                   onChanged: (value) => setState(() => _avatar = value),
                 ),
                 const SizedBox(height: 14),
-                VerlaField(controller: _name, label: l10n.name),
+                NaliraField(controller: _name, label: l10n.name),
                 const SizedBox(height: 10),
                 Text(user.email, style: Theme.of(context).textTheme.bodySmall),
                 const SizedBox(height: 14),
@@ -300,10 +300,10 @@ class _AccountScreenState extends State<AccountScreen> {
                         try {
                           final xml = await widget.state.exportOpml();
                           final saved = await downloadFile(
-                              'verla-fontes.opml', xml, mime: 'text/x-opml');
+                              'nalira-fontes.opml', xml, mime: 'text/x-opml');
                           if (mounted) {
                             showToast(context,
-                                l10n.opmlExported(saved ?? 'verla-fontes.opml'));
+                                l10n.opmlExported(saved ?? 'nalira-fontes.opml'));
                           }
                         } on Exception catch (error) {
                           if (mounted) {
@@ -406,7 +406,7 @@ class _AccountScreenState extends State<AccountScreen> {
                     ),
                     TextButton.icon(
                       style: TextButton.styleFrom(
-                          foregroundColor: VerlaColors.erro),
+                          foregroundColor: NaliraColors.erro),
                       onPressed: _deleteAccount,
                       icon: const Icon(Icons.delete_outline, size: 17),
                       label: Text(l10n.deleteAccount),
@@ -443,9 +443,9 @@ class _ReadingReport extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: VerlaColors.leitura,
+        color: NaliraColors.leitura,
         borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: VerlaColors.linha),
+        border: Border.all(color: NaliraColors.linha),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -479,7 +479,7 @@ class _ReadingReport extends StatelessWidget {
                               height: maxDay == 0
                                   ? 2
                                   : 6 + 54 * day.collected / maxDay,
-                              color: VerlaColors.indigo
+                              color: NaliraColors.indigo
                                   .withValues(alpha: 0.35),
                             ),
                           ),
@@ -488,7 +488,7 @@ class _ReadingReport extends StatelessWidget {
                         Container(
                           width: 14,
                           height: day.read == 0 ? 2 : (6 + 54 * day.read / maxDay).clamp(4.0, 56.0),
-                          color: VerlaColors.acento,
+                          color: NaliraColors.acento,
                         ),
                       ],
                     ),
@@ -501,9 +501,9 @@ class _ReadingReport extends StatelessWidget {
           const SizedBox(height: 10),
           Row(
             children: [
-              _legend(context, VerlaColors.indigo.withValues(alpha: 0.35), l10n.reportCollected),
+              _legend(context, NaliraColors.indigo.withValues(alpha: 0.35), l10n.reportCollected),
               const SizedBox(width: 14),
-              _legend(context, VerlaColors.acento, l10n.reportReadLabel),
+              _legend(context, NaliraColors.acento, l10n.reportReadLabel),
             ],
           ),
           const SizedBox(height: 12),
@@ -527,12 +527,12 @@ class _ReadingReport extends StatelessWidget {
                           height: 8,
                           child: Stack(
                             children: [
-                              Container(color: VerlaColors.linha),
+                              Container(color: NaliraColors.linha),
                               FractionallySizedBox(
                                 widthFactor: topic.total == 0
                                     ? 0
                                     : topic.read / topic.total,
-                                child: Container(color: VerlaColors.acento),
+                                child: Container(color: NaliraColors.acento),
                               ),
                             ],
                           ),
@@ -562,7 +562,7 @@ class _ReadingReport extends StatelessWidget {
                   fontFamily: 'Lora',
                   fontSize: 22,
                   fontWeight: FontWeight.w600,
-                  color: VerlaColors.tinta)),
+                  color: NaliraColors.tinta)),
           Text(label, style: Theme.of(context).textTheme.bodySmall),
         ],
       ),

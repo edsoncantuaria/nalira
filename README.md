@@ -1,7 +1,7 @@
-# Verla
+# Nalira
 
-Chosen news, in one edition a day. Verla is a personalized news reader:
-trusted RSS and Atom feeds and followed topics, and Verla collects,
+Chosen news, in one edition a day. Nalira is a personalized news reader:
+trusted RSS and Atom feeds and followed topics, and Nalira collects,
 deduplicates and lays out the edition of the day — with favorites,
 offline reading, summaries that only use the collected text (always with
 the source link) and an e-mail digest at the chosen hour.
@@ -14,7 +14,7 @@ the source link) and an e-mail digest at the chosen hour.
 
 ## What it does
 
-- Sources are added by feed address; Verla validates the feed for real
+- Sources are added by feed address; Nalira validates the feed for real
   (fetch + parse) before saving, and suggested public feeds can be added
   in one tap. Each source has a logo photo, a topic and a collection state.
 - The backend collects sources on an interval and on demand,
@@ -100,4 +100,4 @@ and keep `DB_PATH` on persistent storage.
 
 MIT — see [LICENSE](LICENSE). Lora and Mulish are licensed under the SIL
 Open Font License (`app/assets/fonts/`). News content belongs to its sources;
-Verla stores what the feeds publish and always links back to the original.
+Nalira stores what the feeds publish and always links back to the original.

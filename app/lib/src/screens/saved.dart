@@ -108,10 +108,10 @@ class _Tab extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
             color: selected
-                ? VerlaColors.acentoSuave
-                : VerlaColors.superficie,
+                ? NaliraColors.acentoSuave
+                : NaliraColors.superficie,
             border: Border.all(
-              color: selected ? VerlaColors.acento : VerlaColors.linha,
+              color: selected ? NaliraColors.acento : NaliraColors.linha,
               width: selected ? 1.6 : 1,
             ),
             borderRadius: BorderRadius.circular(6),
@@ -121,7 +121,7 @@ class _Tab extends StatelessWidget {
             style: TextStyle(
               fontSize: 13.5,
               fontWeight: FontWeight.w600,
-              color: selected ? VerlaColors.tinta : VerlaColors.tintaSecundaria,
+              color: selected ? NaliraColors.tinta : NaliraColors.tintaSecundaria,
             ),
           ),
         ),

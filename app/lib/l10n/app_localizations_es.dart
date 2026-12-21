@@ -10,7 +10,7 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get appName => 'Verla';
+  String get appName => 'Nalira';
 
   @override
   String get landingKicker => 'Edición diaria, desde las fuentes elegidas';
@@ -20,7 +20,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get landingSub =>
-      'Feeds RSS y Atom de confianza, temas seguidos y Verla recopila, deduplica y arma la edición — con favoritos, lectura sin conexión y resumen por correo.';
+      'Feeds RSS y Atom de confianza, temas seguidos y Nalira recopila, deduplica y arma la edición — con favoritos, lectura sin conexión y resumen por correo.';
 
   @override
   String get landingStart => 'Empezar edición';
@@ -165,7 +165,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get editionEmptyBody =>
-      'Registrar la primera fuente para que Verla recopile la primera edición.';
+      'Registrar la primera fuente para que Nalira recopile la primera edición.';
 
   @override
   String get addSource => 'Agregar fuente';
@@ -254,7 +254,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sourcesEmptyBody =>
-      'Agrega una primera fuente para que Verla recoja una primera edición.';
+      'Agrega una primera fuente para que Nalira recoja una primera edición.';
 
   @override
   String get addSelected => 'Añadir seleccionadas';
@@ -490,7 +490,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get verlaConfirm => 'Confirmar';
+  String get naliraConfirm => 'Confirmar';
 
   @override
   String get undo => 'Deshacer';
@@ -851,7 +851,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get landingFooterNote =>
-      'El contenido de las noticias es de las fuentes; Verla guarda lo que los feeds publican y siempre enlaza el original. Dominios y proveedores de pago se configuran por entorno en el despliegue.';
+      'El contenido de las noticias es de las fuentes; Nalira guarda lo que los feeds publican y siempre enlaza el original. Dominios y proveedores de pago se configuran por entorno en el despliegue.';
 
   @override
   String get planNote =>

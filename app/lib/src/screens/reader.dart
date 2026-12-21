@@ -103,7 +103,7 @@ class _ReaderViewState extends State<ReaderView> {
         .where((p) => p.trim().isNotEmpty)
         .toList();
     return Container(
-      color: VerlaColors.leitura,
+      color: NaliraColors.leitura,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -126,8 +126,8 @@ class _ReaderViewState extends State<ReaderView> {
                     _article.favorite ? Icons.star : Icons.star_border,
                     size: 20,
                     color: _article.favorite
-                        ? VerlaColors.acento
-                        : VerlaColors.tintaSecundaria,
+                        ? NaliraColors.acento
+                        : NaliraColors.tintaSecundaria,
                   ),
                   onPressed: () => _toggle(favorite: !_article.favorite),
                 ),
@@ -136,7 +136,7 @@ class _ReaderViewState extends State<ReaderView> {
                   icon: Icon(
                     _article.offline ? Icons.download_done : Icons.download_outlined,
                     size: 20,
-                    color: _article.offline ? VerlaColors.ok : VerlaColors.tintaSecundaria,
+                    color: _article.offline ? NaliraColors.ok : NaliraColors.tintaSecundaria,
                   ),
                   onPressed: () => _toggle(offline: !_article.offline),
                 ),
@@ -145,7 +145,7 @@ class _ReaderViewState extends State<ReaderView> {
                   icon: Icon(
                     _article.read ? Icons.markunread_outlined : Icons.done_all,
                     size: 20,
-                    color: VerlaColors.tintaSecundaria,
+                    color: NaliraColors.tintaSecundaria,
                   ),
                   onPressed: () => _toggle(read: !_article.read),
                 ),
@@ -174,7 +174,7 @@ class _ReaderViewState extends State<ReaderView> {
                           fontFamily: 'Lora',
                           fontSize: 22, height: 1.3,
                           fontWeight: FontWeight.w600,
-                          color: VerlaColors.tinta,
+                          color: NaliraColors.tinta,
                         ),
                       ),
                       const SizedBox(height: 12),
@@ -232,15 +232,15 @@ class _ReaderViewState extends State<ReaderView> {
                         Container(
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: VerlaColors.leitura,
-                            border: Border.all(color: VerlaColors.linha),
+                            color: NaliraColors.leitura,
+                            border: Border.all(color: NaliraColors.linha),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const Icon(Icons.info_outline,
-                                  size: 18, color: VerlaColors.aviso),
+                                  size: 18, color: NaliraColors.aviso),
                               const SizedBox(width: 9),
                               Expanded(
                                 child: Text(_summaryError!,
@@ -255,9 +255,9 @@ class _ReaderViewState extends State<ReaderView> {
                         Container(
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
-                            color: VerlaColors.acentoSuave,
+                            color: NaliraColors.acentoSuave,
                             borderRadius: BorderRadius.circular(6),
-                            border: Border.all(color: VerlaColors.acento.withValues(alpha: 0.35)),
+                            border: Border.all(color: NaliraColors.acento.withValues(alpha: 0.35)),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -290,7 +290,7 @@ class _ReaderViewState extends State<ReaderView> {
                             fontFamily: 'Lora',
                             fontSize: 15.5, height: 1.7,
                             fontWeight: FontWeight.w500,
-                            color: VerlaColors.tinta,
+                            color: NaliraColors.tinta,
                           ),
                         ),
                         const SizedBox(height: 14),
@@ -333,7 +333,7 @@ class ReaderScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: VerlaColors.leitura,
+      backgroundColor: NaliraColors.leitura,
       body: SafeArea(
         child: ReaderView(state: state, article: article),
       ),

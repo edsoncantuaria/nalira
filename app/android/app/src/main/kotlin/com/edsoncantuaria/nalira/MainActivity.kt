@@ -1,4 +1,4 @@
-package com.edsoncantuaria.verla
+package com.edsoncantuaria.nalira
 
 import io.flutter.embedding.android.FlutterActivity
 

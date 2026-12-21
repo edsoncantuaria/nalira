@@ -33,7 +33,7 @@ describe('opml', () => {
     const xml = buildOpml([
       { name: 'Jornal <da> Cidade', feedUrl: 'https://cidade.example.com/rss', siteUrl: 'https://cidade.example.com', folder: 'Rotina' },
       { name: 'Circuito', feedUrl: 'https://tech.example.com/atom', siteUrl: '', folder: '' },
-    ], 'Verla sources');
+    ], 'Nalira sources');
     expect(xml).toContain('<opml version="2.0">');
     expect(xml).toContain('text="Jornal &lt;da&gt; Cidade"');
     expect(xml).toContain('text="Rotina"');

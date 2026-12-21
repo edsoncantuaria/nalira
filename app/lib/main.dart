@@ -16,7 +16,7 @@ Future<void> main() async {
   }
   final state = AppState();
   await state.restore();
-  runApp(VerlaApp(state: state));
+  runApp(NaliraApp(state: state));
 }
 
 Locale localeOf(String code) => switch (code) {
@@ -25,8 +25,8 @@ Locale localeOf(String code) => switch (code) {
       _ => const Locale('en'),
     };
 
-class VerlaApp extends StatelessWidget {
-  const VerlaApp({super.key, required this.state});
+class NaliraApp extends StatelessWidget {
+  const NaliraApp({super.key, required this.state});
 
   final AppState state;
 
@@ -35,9 +35,9 @@ class VerlaApp extends StatelessWidget {
     return ListenableBuilder(
       listenable: state,
       builder: (context, _) => MaterialApp(
-        title: 'Verla',
+        title: 'Nalira',
         debugShowCheckedModeBanner: false,
-        theme: verlaTheme(),
+        theme: naliraTheme(),
         locale: localeOf(state.localeCode),
         supportedLocales: const [Locale('en'), Locale('pt', 'BR'), Locale('es')],
         localizationsDelegates: const [

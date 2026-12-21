@@ -28,7 +28,7 @@ class LandingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= 1000;
     return Scaffold(
-      backgroundColor: VerlaColors.papel,
+      backgroundColor: NaliraColors.papel,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Center(
@@ -109,24 +109,24 @@ class _TopBar extends StatelessWidget {
           height: 28,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: VerlaColors.acento,
+            color: NaliraColors.acento,
             borderRadius: BorderRadius.circular(6),
           ),
           child: const Icon(
             Icons.menu_book,
             size: 17,
-            color: VerlaColors.leitura,
+            color: NaliraColors.leitura,
           ),
         ),
         if (!narrow) ...[
           const SizedBox(width: 9),
           const Text(
-            'Verla',
+            'Nalira',
             style: TextStyle(
               fontFamily: 'Lora',
               fontSize: 17.5,
               fontWeight: FontWeight.w600,
-              color: VerlaColors.tinta,
+              color: NaliraColors.tinta,
             ),
           ),
         ],
@@ -169,7 +169,7 @@ class _Hero extends StatelessWidget {
             l10n.landingHeadline,
             style: TextStyle(
               fontFamily: 'Lora',
-              color: VerlaColors.tinta,
+              color: NaliraColors.tinta,
               fontSize: wide ? 46 : 34,
               height: 1.12,
               fontWeight: FontWeight.w600,
@@ -184,7 +184,7 @@ class _Hero extends StatelessWidget {
             l10n.landingSub,
             style: TextStyle(
               fontFamily: 'Mulish',
-              color: VerlaColors.tintaSecundaria,
+              color: NaliraColors.tintaSecundaria,
               fontSize: 16,
               height: 1.6,
             ),
@@ -258,9 +258,9 @@ class _ProofFrameState extends State<_ProofFrame> {
     final l10n = AppLocalizations.of(context);
     return Container(
       decoration: BoxDecoration(
-        color: VerlaColors.leitura,
+        color: NaliraColors.leitura,
         borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: VerlaColors.linha),
+        border: Border.all(color: NaliraColors.linha),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -289,7 +289,7 @@ class _ProofFrameState extends State<_ProofFrame> {
                 // The indigo sources column, as in the real product.
                 Container(
                   width: 56,
-                  color: VerlaColors.indigo,
+                  color: NaliraColors.indigo,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   child: Column(
                     children: [
@@ -298,13 +298,13 @@ class _ProofFrameState extends State<_ProofFrame> {
                         height: 24,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: VerlaColors.acento,
+                          color: NaliraColors.acento,
                           borderRadius: BorderRadius.circular(5),
                         ),
                         child: const Icon(
                           Icons.menu_book,
                           size: 14,
-                          color: VerlaColors.leitura,
+                          color: NaliraColors.leitura,
                         ),
                       ),
                       const SizedBox(height: 18),
@@ -321,8 +321,8 @@ class _ProofFrameState extends State<_ProofFrame> {
                             icon,
                             size: 17,
                             color: active
-                                ? VerlaColors.leitura
-                                : VerlaColors.indigoTexto,
+                                ? NaliraColors.leitura
+                                : NaliraColors.indigoTexto,
                           ),
                         ),
                     ],
@@ -416,13 +416,13 @@ class _ProofFrameState extends State<_ProofFrame> {
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: _topics.contains(topic)
-                                ? VerlaColors.indigo
-                                : VerlaColors.papel,
+                                ? NaliraColors.indigo
+                                : NaliraColors.papel,
                             borderRadius: BorderRadius.circular(6),
                             border: Border.all(
                               color: _topics.contains(topic)
-                                  ? VerlaColors.indigo
-                                  : VerlaColors.linha,
+                                  ? NaliraColors.indigo
+                                  : NaliraColors.linha,
                             ),
                           ),
                           child: Row(
@@ -434,8 +434,8 @@ class _ProofFrameState extends State<_ProofFrame> {
                                     : Icons.label_outline,
                                 size: 15,
                                 color: _topics.contains(topic)
-                                    ? VerlaColors.leitura
-                                    : VerlaColors.tintaSecundaria,
+                                    ? NaliraColors.leitura
+                                    : NaliraColors.tintaSecundaria,
                               ),
                               const SizedBox(width: 7),
                               Text(
@@ -445,8 +445,8 @@ class _ProofFrameState extends State<_ProofFrame> {
                                   fontSize: 13,
                                   fontWeight: FontWeight.w600,
                                   color: _topics.contains(topic)
-                                      ? VerlaColors.leitura
-                                      : VerlaColors.tinta,
+                                      ? NaliraColors.leitura
+                                      : NaliraColors.tinta,
                                 ),
                               ),
                             ],
@@ -505,7 +505,7 @@ class _ProofFrameState extends State<_ProofFrame> {
                     padding: const EdgeInsets.symmetric(vertical: 11),
                     decoration: const BoxDecoration(
                       border: Border(
-                        bottom: BorderSide(color: VerlaColors.linha),
+                        bottom: BorderSide(color: NaliraColors.linha),
                       ),
                     ),
                     child: Row(
@@ -518,7 +518,7 @@ class _ProofFrameState extends State<_ProofFrame> {
                             height: 6,
                             margin: const EdgeInsets.only(top: 7),
                             decoration: BoxDecoration(
-                              color: VerlaColors.acento,
+                              color: NaliraColors.acento,
                               borderRadius: BorderRadius.circular(1.5),
                             ),
                           ),
@@ -534,7 +534,7 @@ class _ProofFrameState extends State<_ProofFrame> {
                                   fontSize: 14.5,
                                   height: 1.3,
                                   fontWeight: FontWeight.w600,
-                                  color: VerlaColors.tinta,
+                                  color: NaliraColors.tinta,
                                 ),
                               ),
                               const SizedBox(height: 4),
@@ -550,7 +550,7 @@ class _ProofFrameState extends State<_ProofFrame> {
                                     fontFamily: 'Mulish',
                                     fontSize: 11.5,
                                     fontWeight: FontWeight.w600,
-                                    color: VerlaColors.ok,
+                                    color: NaliraColors.ok,
                                   ),
                                 ),
                               ],
@@ -600,7 +600,7 @@ class _ProofFrameState extends State<_ProofFrame> {
                     fontSize: 14,
                     height: 1.65,
                     fontWeight: FontWeight.w500,
-                    color: VerlaColors.tinta,
+                    color: NaliraColors.tinta,
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -612,8 +612,8 @@ class _ProofFrameState extends State<_ProofFrame> {
                         _favorite ? Icons.star : Icons.star_border,
                         size: 17,
                         color: _favorite
-                            ? VerlaColors.acento
-                            : VerlaColors.tintaSecundaria,
+                            ? NaliraColors.acento
+                            : NaliraColors.tintaSecundaria,
                       ),
                       label: Text(l10n.proofFavorite),
                     ),
@@ -626,8 +626,8 @@ class _ProofFrameState extends State<_ProofFrame> {
                             : Icons.download_outlined,
                         size: 17,
                         color: _offline
-                            ? VerlaColors.ok
-                            : VerlaColors.tintaSecundaria,
+                            ? NaliraColors.ok
+                            : NaliraColors.tintaSecundaria,
                       ),
                       label: Text(l10n.proofOffline),
                     ),
@@ -691,13 +691,13 @@ class _ProofFrameState extends State<_ProofFrame> {
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: _digestHour == hour
-                                ? VerlaColors.indigo
-                                : VerlaColors.papel,
+                                ? NaliraColors.indigo
+                                : NaliraColors.papel,
                             borderRadius: BorderRadius.circular(6),
                             border: Border.all(
                               color: _digestHour == hour
-                                  ? VerlaColors.indigo
-                                  : VerlaColors.linha,
+                                  ? NaliraColors.indigo
+                                  : NaliraColors.linha,
                             ),
                           ),
                           child: Text(
@@ -707,8 +707,8 @@ class _ProofFrameState extends State<_ProofFrame> {
                               fontSize: 13.5,
                               fontWeight: FontWeight.w600,
                               color: _digestHour == hour
-                                  ? VerlaColors.leitura
-                                  : VerlaColors.tinta,
+                                  ? NaliraColors.leitura
+                                  : NaliraColors.tinta,
                             ),
                           ),
                         ),
@@ -723,16 +723,16 @@ class _ProofFrameState extends State<_ProofFrame> {
                           key: const ValueKey<int>(1),
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: VerlaColors.papel,
+                            color: NaliraColors.papel,
                             borderRadius: BorderRadius.circular(6),
-                            border: Border.all(color: VerlaColors.linha),
+                            border: Border.all(color: NaliraColors.linha),
                           ),
                           child: Row(
                             children: [
                               const Icon(
                                 Icons.mail_outline,
                                 size: 17,
-                                color: VerlaColors.ok,
+                                color: NaliraColors.ok,
                               ),
                               const SizedBox(width: 9),
                               Expanded(
@@ -744,7 +744,7 @@ class _ProofFrameState extends State<_ProofFrame> {
                                     fontFamily: 'Mulish',
                                     fontSize: 12.5,
                                     fontWeight: FontWeight.w600,
-                                    color: VerlaColors.tinta,
+                                    color: NaliraColors.tinta,
                                   ),
                                 ),
                               ),
@@ -794,7 +794,7 @@ class _HowItWorks extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(vertical: 14),
             decoration: const BoxDecoration(
-              border: Border(bottom: BorderSide(color: VerlaColors.linha)),
+              border: Border(bottom: BorderSide(color: NaliraColors.linha)),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -808,7 +808,7 @@ class _HowItWorks extends StatelessWidget {
                       child: SizedBox(
                         width: 9,
                         height: 9,
-                        child: ColoredBox(color: VerlaColors.acento),
+                        child: ColoredBox(color: NaliraColors.acento),
                       ),
                     ),
                   ),
@@ -886,9 +886,9 @@ class _PlanLine extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 4),
       decoration: BoxDecoration(
         border: Border(
-          bottom: BorderSide(color: VerlaColors.linha),
+          bottom: BorderSide(color: NaliraColors.linha),
           left: BorderSide(
-            color: highlight ? VerlaColors.acento : Colors.transparent,
+            color: highlight ? NaliraColors.acento : Colors.transparent,
             width: 3,
           ),
         ),
@@ -904,7 +904,7 @@ class _PlanLine extends StatelessWidget {
                 fontFamily: 'Lora',
                 fontSize: 17,
                 fontWeight: FontWeight.w600,
-                color: VerlaColors.tinta,
+                color: NaliraColors.tinta,
               ),
             ),
           ),
@@ -916,7 +916,7 @@ class _PlanLine extends StatelessWidget {
                 fontFamily: 'Mulish',
                 fontSize: 17,
                 fontWeight: FontWeight.w600,
-                color: VerlaColors.tinta,
+                color: NaliraColors.tinta,
               ),
             ),
           ),
@@ -957,7 +957,7 @@ class _FaqState extends State<_Faq> {
         for (var i = 0; i < items.length; i++)
           Container(
             decoration: const BoxDecoration(
-              border: Border(bottom: BorderSide(color: VerlaColors.linha)),
+              border: Border(bottom: BorderSide(color: NaliraColors.linha)),
             ),
             child: Column(
               children: [
@@ -974,14 +974,14 @@ class _FaqState extends State<_Faq> {
                               fontFamily: 'Mulish',
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
-                              color: VerlaColors.tinta,
+                              color: NaliraColors.tinta,
                             ),
                           ),
                         ),
                         Icon(
                           _open == i ? Icons.expand_less : Icons.expand_more,
                           size: 20,
-                          color: VerlaColors.tintaSecundaria,
+                          color: NaliraColors.tintaSecundaria,
                         ),
                       ],
                     ),
@@ -1021,29 +1021,33 @@ class _Footer extends StatelessWidget {
               height: 22,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: VerlaColors.acento,
+                color: NaliraColors.acento,
                 borderRadius: BorderRadius.circular(5),
               ),
               child: const Icon(
                 Icons.menu_book,
                 size: 13,
-                color: VerlaColors.leitura,
+                color: NaliraColors.leitura,
               ),
             ),
             const SizedBox(width: 8),
             const Text(
-              'Verla',
+              'Nalira',
               style: TextStyle(
                 fontFamily: 'Lora',
                 fontSize: 14.5,
                 fontWeight: FontWeight.w600,
-                color: VerlaColors.tinta,
+                color: NaliraColors.tinta,
               ),
             ),
-            const Spacer(),
-            Text(
-              'MIT · Lora · Mulish',
-              style: Theme.of(context).textTheme.bodySmall,
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                'MIT · Lora · Mulish',
+                textAlign: TextAlign.end,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
             ),
           ],
         ),

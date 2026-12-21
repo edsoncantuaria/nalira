@@ -12,7 +12,7 @@ const deps: AppDeps = { config, db: new Db(config.dbPath), mailer: createMailer(
 const app = createApp(deps);
 
 serve({ fetch: app.fetch, port: config.port }, (info) => {
-  process.stdout.write(`verla listening on ${info.port}\n`);
+  process.stdout.write(`nalira listening on ${info.port}\n`);
 });
 
 // Background collection of every reader source on a fixed interval.

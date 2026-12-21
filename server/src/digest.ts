@@ -38,13 +38,13 @@ export function digestArticles(deps: AppDeps, userId: string, limit = 12): Diges
 export async function sendDigest(deps: AppDeps, user: Row): Promise<number> {
   const articles = digestArticles(deps, String(user.id));
   const date = new Date().toISOString().slice(0, 10);
-  const subject = `Verla — edition of ${date}`;
+  const subject = `Nalira — edition of ${date}`;
   const lines = articles.map(
     (a, i) => `${i + 1}. [${a.topic || a.source}] ${a.title}\n   ${a.source} — ${a.url}`,
   );
   const text = articles.length
-    ? `Verla edition of ${date}:\n\n${lines.join('\n\n')}\n\nOpen Verla to read offline and mark stories as read.`
-    : `Verla edition of ${date} is empty: no unread stories. Add a source or collect again.`;
+    ? `Nalira edition of ${date}:\n\n${lines.join('\n\n')}\n\nOpen Nalira to read offline and mark stories as read.`
+    : `Nalira edition of ${date} is empty: no unread stories. Add a source or collect again.`;
   const items = articles
     .map(
       (a) =>
@@ -53,7 +53,7 @@ export async function sendDigest(deps: AppDeps, user: Row): Promise<number> {
         `<small>${escapeHtml(a.source)}</small></li>`,
     )
     .join('');
-  const html = `<h1>Verla edition of ${date}</h1><ol>${items}</ol>`;
+  const html = `<h1>Nalira edition of ${date}</h1><ol>${items}</ol>`;
   await deps.mailer.send(String(user.email), subject, text, html);
   deps.db.run('UPDATE users SET last_digest_on = ? WHERE id = ?', date, String(user.id));
   return articles.length;

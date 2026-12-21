@@ -234,10 +234,10 @@ class _FilterChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 10),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: selected ? VerlaColors.acento : VerlaColors.leitura,
+          color: selected ? NaliraColors.acento : NaliraColors.leitura,
           borderRadius: BorderRadius.circular(6),
           border: Border.all(
-            color: selected ? VerlaColors.acento : VerlaColors.linha,
+            color: selected ? NaliraColors.acento : NaliraColors.linha,
           ),
         ),
         child: Row(
@@ -249,14 +249,14 @@ class _FilterChip extends StatelessWidget {
                 fontFamily: 'Mulish',
                 fontWeight: FontWeight.w600,
                 fontSize: 12.5,
-                color: selected ? VerlaColors.leitura : VerlaColors.tinta,
+                color: selected ? NaliraColors.leitura : NaliraColors.tinta,
               ),
             ),
             const SizedBox(width: 5),
             Icon(
               selected ? Icons.close : Icons.expand_more,
               size: 14,
-              color: selected ? VerlaColors.leitura : VerlaColors.tintaSecundaria,
+              color: selected ? NaliraColors.leitura : NaliraColors.tintaSecundaria,
             ),
           ],
         ),

@@ -4,7 +4,7 @@ import 'dart:io';
 /// message the reader sees (the path where it landed).
 Future<String?> downloadFile(String filename, String content,
     {String mime = 'text/plain'}) async {
-  final dir = await Directory.systemTemp.createTemp('verla');
+  final dir = await Directory.systemTemp.createTemp('nalira');
   final file = File('${dir.path}/$filename');
   await file.writeAsString(content);
   return file.path;

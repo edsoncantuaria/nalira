@@ -1,6 +1,6 @@
 # Contributing
 
-I keep Verla small and verifiable. Before I open a change I run:
+I keep Nalira small and verifiable. Before I open a change I run:
 
 ```bash
 npm run check

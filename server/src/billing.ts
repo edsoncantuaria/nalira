@@ -101,7 +101,7 @@ export function billingRoutes(deps: AppDeps): Hono<Env> {
       return fail(c, 422, 'provedor_invalido');
     }
     const paymentId = id('pay');
-    const description = `Verla ${plan.id} — 30 days`;
+    const description = `Nalira ${plan.id} — 30 days`;
     let externalId = '';
     let checkoutUrl = '';
     let pix = '';

@@ -206,10 +206,10 @@ class _EditionScreenState extends State<EditionScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: 10),
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: _unreadOnly ? VerlaColors.acento : VerlaColors.leitura,
+                          color: _unreadOnly ? NaliraColors.acento : NaliraColors.leitura,
                           borderRadius: BorderRadius.circular(6),
                           border: Border.all(
-                            color: _unreadOnly ? VerlaColors.acento : VerlaColors.linha,
+                            color: _unreadOnly ? NaliraColors.acento : NaliraColors.linha,
                           ),
                         ),
                         child: Text(
@@ -218,7 +218,7 @@ class _EditionScreenState extends State<EditionScreen> {
                             fontFamily: 'Mulish',
                             fontWeight: FontWeight.w600,
                             fontSize: 12.5,
-                            color: _unreadOnly ? VerlaColors.leitura : VerlaColors.tinta,
+                            color: _unreadOnly ? NaliraColors.leitura : NaliraColors.tinta,
                           ),
                         ),
                       ),
@@ -234,14 +234,14 @@ class _EditionScreenState extends State<EditionScreen> {
             if (state.editionFromCache && !scoped) ...[
               Row(
                 children: [
-                  const Icon(Icons.cloud_off_outlined, size: 16, color: VerlaColors.aviso),
+                  const Icon(Icons.cloud_off_outlined, size: 16, color: NaliraColors.aviso),
                   const SizedBox(width: 7),
                   Expanded(
                     child: Text(l10n.offlineBanner,
                         style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
-                            color: VerlaColors.aviso)),
+                            color: NaliraColors.aviso)),
                   ),
                 ],
               ),

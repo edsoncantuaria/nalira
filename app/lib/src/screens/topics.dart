@@ -49,7 +49,7 @@ class _FollowedTopicsSectionState extends State<FollowedTopicsSection> {
                   padding: const EdgeInsets.symmetric(vertical: 9),
                   decoration: const BoxDecoration(
                     border: Border(
-                        bottom: BorderSide(color: VerlaColors.linha)),
+                        bottom: BorderSide(color: NaliraColors.linha)),
                   ),
                   child: Row(
                     children: [
@@ -58,8 +58,8 @@ class _FollowedTopicsSectionState extends State<FollowedTopicsSection> {
                         margin: const EdgeInsets.only(right: 12),
                         decoration: BoxDecoration(
                           color: topic.followed
-                              ? VerlaColors.acento
-                              : VerlaColors.linha,
+                              ? NaliraColors.acento
+                              : NaliraColors.linha,
                           borderRadius: BorderRadius.circular(1.5),
                         ),
                       ),

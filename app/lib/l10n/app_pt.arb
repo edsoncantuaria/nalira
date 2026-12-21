@@ -1,9 +1,9 @@
 {
   "@@locale": "pt",
-  "appName": "Verla",
+  "appName": "Nalira",
   "landingKicker": "Edição diária, a partir das fontes escolhidas",
   "landingHeadline": "Notícias escolhidas, numa edição por dia.",
-  "landingSub": "Feeds RSS e Atom de confiança, tópicos seguidos e a Verla coleta, deduplica e monta a edição — com favoritos, leitura offline e resumo por e-mail.",
+  "landingSub": "Feeds RSS e Atom de confiança, tópicos seguidos e a Nalira coleta, deduplica e monta a edição — com favoritos, leitura offline e resumo por e-mail.",
   "landingStart": "Começar edição",
   "landingHaveAccount": "Já tem conta",
   "landingRule1Title": "Fontes validadas",
@@ -68,7 +68,7 @@
     }
   },
   "editionEmptyTitle": "Edição vazia",
-  "editionEmptyBody": "Cadastrar a primeira fonte para a Verla coletar a primeira edição.",
+  "editionEmptyBody": "Cadastrar a primeira fonte para a Nalira coletar a primeira edição.",
   "addSource": "Adicionar fonte",
   "offlineBanner": "Sem conexão — mostrando a edição salva",
   "read": "Lida",
@@ -112,7 +112,7 @@
   "saveSource": "Salvar fonte",
   "suggested": "Fontes para adicionar num toque",
   "sourcesEmptyTitle": "Nenhuma fonte ainda",
-  "sourcesEmptyBody": "Adicionar a primeira fonte para a Verla coletar a primeira edição.",
+  "sourcesEmptyBody": "Adicionar a primeira fonte para a Nalira coletar a primeira edição.",
   "addSelected": "Adicionar selecionadas",
   "newTopic": "Novo tópico",
   "chooseTopic": "Escolher tópico",
@@ -213,7 +213,7 @@
       }
     }
   },
-  "verlaConfirm": "Confirmar",
+  "naliraConfirm": "Confirmar",
   "undo": "Desfazer",
   "markAllRead": "Marcar tudo como lido",
   "markedAllRead": "Matérias marcadas como lidas",
@@ -371,6 +371,6 @@
   "faq3A": "R$ 19,90 por mês, com Pix, Mercado Pago ou Stripe, em 1 a 12 parcelas. Uma parte pode ser paga agora e o resto depois; o plano só liga quando está totalmente pago.",
   "faq4Q": "Onde a leitura acontece?",
   "faq4A": "No Android, na web e no iOS. A edição fica em cache para leitura offline, e todo o estado da conta (fontes, pastas, favoritos, lidas) sincroniza ao entrar.",
-  "landingFooterNote": "O conteúdo das notícias é das fontes; a Verla guarda o que os feeds publicam e sempre linka o original. Domínios e provedores de pagamento são configurados por ambiente no deploy.",
+  "landingFooterNote": "O conteúdo das notícias é das fontes; a Nalira guarda o que os feeds publicam e sempre linka o original. Domínios e provedores de pagamento são configurados por ambiente no deploy.",
   "planNote": "Os provedores de pagamento são configurados por ambiente no deploy; provedor sem chave falha com erro claro."
 }

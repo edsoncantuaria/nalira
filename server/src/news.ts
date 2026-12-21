@@ -191,12 +191,12 @@ export function newsRoutes(deps: AppDeps): Hono<Env> {
         name: String(row.name), feedUrl: String(row.feed_url),
         siteUrl: String(row.site_url), folder: String(row.folder_name ?? ''),
       })),
-      'Verla sources',
+      'Nalira sources',
     );
     return new Response(xml, {
       headers: {
         'content-type': 'text/x-opml; charset=utf-8',
-        'content-disposition': 'attachment; filename="verla-fontes.opml"',
+        'content-disposition': 'attachment; filename="nalira-fontes.opml"',
       },
     });
   });

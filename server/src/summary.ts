@@ -4,7 +4,7 @@ import { nowIso } from './util.js';
 
 /**
  * Summary of one collected article via OpenRouter. The model only receives
- * the text Verla collected from the feed, and the response always carries
+ * the text Nalira collected from the feed, and the response always carries
  * the original source link. Without OPENROUTER_API_KEY the endpoint fails
  * with a clear, named error instead of inventing a summary.
  */
@@ -47,7 +47,7 @@ export function summaryRoutes(deps: AppDeps): Hono<Env> {
         headers: {
           'content-type': 'application/json',
           authorization: `Bearer ${deps.config.openRouterKey}`,
-          'x-title': 'Verla',
+          'x-title': 'Nalira',
         },
         body: JSON.stringify({
           model: deps.config.openRouterModel,

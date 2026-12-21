@@ -47,8 +47,8 @@ class ArticleRow extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
           decoration: BoxDecoration(
-            border: Border(bottom: BorderSide(color: VerlaColors.linha)),
-            color: selected ? VerlaColors.acentoSuave : Colors.transparent,
+            border: Border(bottom: BorderSide(color: NaliraColors.linha)),
+            color: selected ? NaliraColors.acentoSuave : Colors.transparent,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -61,7 +61,7 @@ class ArticleRow extends StatelessWidget {
                         width: 6, height: 6,
                         margin: const EdgeInsets.only(top: 7),
                         decoration: BoxDecoration(
-                          color: VerlaColors.acento,
+                          color: NaliraColors.acento,
                           borderRadius: BorderRadius.circular(1.5),
                         ),
                       ),
@@ -78,8 +78,8 @@ class ArticleRow extends StatelessWidget {
                         height: 1.3,
                         fontWeight: FontWeight.w600,
                         color: article.read
-                            ? VerlaColors.tintaSecundaria
-                            : VerlaColors.tinta,
+                            ? NaliraColors.tintaSecundaria
+                            : NaliraColors.tinta,
                       ),
                     ),
                     if (article.summary.isNotEmpty) ...[
@@ -91,7 +91,7 @@ class ArticleRow extends StatelessWidget {
                         style: const TextStyle(
                           fontFamily: 'Mulish',
                           fontSize: 12.5,
-                          color: VerlaColors.tintaSecundaria,
+                          color: NaliraColors.tintaSecundaria,
                         ),
                       ),
                     ],
@@ -115,7 +115,7 @@ class ArticleRow extends StatelessWidget {
                         if (article.offline) ...[
                           const SizedBox(width: 6),
                           const Icon(Icons.download_done,
-                              size: 15, color: VerlaColors.ok),
+                              size: 15, color: NaliraColors.ok),
                         ],
                       ],
                     ),
@@ -128,8 +128,8 @@ class ArticleRow extends StatelessWidget {
                   article.favorite ? Icons.star : Icons.star_border,
                   size: 19,
                   color: article.favorite
-                      ? VerlaColors.acento
-                      : VerlaColors.tintaSecundaria,
+                      ? NaliraColors.acento
+                      : NaliraColors.tintaSecundaria,
                 ),
                 onPressed: onFavorite,
               ),
@@ -162,7 +162,7 @@ class EmptyState extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          MarkerTab(label: 'Verla'),
+          MarkerTab(label: 'Nalira'),
           const SizedBox(height: 16),
           Text(title, style: Theme.of(context).textTheme.headlineMedium),
           const SizedBox(height: 8),
